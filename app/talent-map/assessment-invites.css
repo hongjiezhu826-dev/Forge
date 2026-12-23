@@ -1,0 +1,72 @@
+.tm-invites .tm-invite-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, .6fr);
+  gap: 12px;
+}
+.tm-invites .tm-invite-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 20px 8px;
+  color: var(--hr-text-secondary);
+}
+.tm-invites .tm-invite-summary > div { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-1); }
+.tm-invites .tm-invite-summary > span { font-variant-numeric: tabular-nums; font-size: 14px; }
+.tm-invites .tm-invite-person {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(200px, .6fr);
+  align-items: center;
+  gap: 4px 12px;
+  padding-block: 14px;
+  border-top: 1px solid var(--hr-border);
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.tm-invites .tm-invite-person small {
+  display: block;
+  font-size: 14px;
+  color: var(--hr-text-secondary);
+}
+.tm-invites .tm-invite-state { text-align: end; }
+.tm-invites .tm-invite-state > span { color: var(--hr-text-secondary); }
+.tm-invites .tm-send { min-width: 144px; }
+.tm-invites .tm-send[data-status="success"] {
+  color: var(--hr-success);
+  border-color: transparent;
+  background: var(--hr-success-bg);
+  box-shadow: none;
+  opacity: 1;
+}
+.tm-invites .ui-overlay-footer .ui-action-bar__actions { flex: 1; align-items: center; }
+.tm-invites .ui-overlay-footer :is([role="status"], [role="alert"]) {
+  flex: 1 1 200px;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.tm-invites .tm-invite-receipt[role="alert"] { color: var(--hr-danger); }
+@media (prefers-reduced-motion: no-preference) {
+  .tm-invites .tm-send[data-status="success"] .ui-button__icon {
+    animation: forge-confirm-check var(--motion-transition) var(--ease-ui);
+  }
+  .tm-invites .tm-send[data-loading="true"] .ui-button__label,
+  .tm-invites .tm-invite-receipt { animation: forge-motion-backdrop-in var(--motion-feedback) var(--ease-ui); }
+}
+.tm-invites .tm-invite-person input {
+  inline-size: 18px;
+  block-size: 18px;
+  accent-color: var(--hr-brand);
+}
+@media (max-width: 640px) {
+  .tm-invites .ui-overlay-footer .ui-action-bar__actions > :is([role="status"], [role="alert"]) { flex-basis: 100%; }
+  .tm-invites .tm-invite-fields { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .tm-invites .tm-invite-fields > :has(input) { grid-column: 1 / -1; }
+  .tm-invites :is(.ui-choice-trigger,.ui-button,.ui-field__control) { min-height: var(--control-height-touch); }
+  .tm-invites .tm-invite-summary { gap: 4px; }
+  .tm-invites .tm-invite-summary > div { width: 100%; justify-content: space-between; }
+  .tm-invites .tm-invite-person { grid-template-columns: auto minmax(0,1fr); }
+  .tm-invites .tm-invite-person .tm-invite-state { grid-column: 2; text-align: start; }
+  .tm-invites .tm-send { min-width: 0; padding-inline: var(--space-1); gap: var(--space-1); }
+}

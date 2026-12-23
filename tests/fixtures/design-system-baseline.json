@@ -1,0 +1,906 @@
+{
+  "app/admin/employees/employees.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/admin/users/users.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/administration/administration.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/administration/item-import.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/administration/purchases.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/ai/aiDock.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/components/access/access-state.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/components/access/module-construction-cover.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/components/confirm-dialog.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/components/ui/choice-select.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/components/ui/content-transitions.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/components/ui/menu.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/components/ui/overlay-motion.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/components/ui/selection-motion.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/components/ui/smooth-motion.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/components/ui/toast-motion.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/delivery/delivery.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/design-system/components.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/design-system/foundations.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/design-system/hr-workflow-accents.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/design-system/index.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/design-system/legacy.css": {
+    "rootTokens": [
+      "--paper",
+      "--paper-deep",
+      "--paper-strong",
+      "--ink",
+      "--black",
+      "--white",
+      "--gray-700",
+      "--gray-500",
+      "--gray-300",
+      "--muted",
+      "--line",
+      "--forge",
+      "--forge-deep",
+      "--destructive",
+      "--success",
+      "--warning",
+      "--info",
+      "--status-cool",
+      "--status-ok",
+      "--status-warn",
+      "--status-risk",
+      "--state-draft",
+      "--state-focus",
+      "--state-progress",
+      "--state-attention",
+      "--state-danger",
+      "--state-success",
+      "--radius-sm",
+      "--radius-md",
+      "--control-height",
+      "--sans",
+      "--mono",
+      "--forge-grid",
+      "--forge-shadow",
+      "--motion-fast",
+      "--motion-standard",
+      "--motion-slow",
+      "--motion-ease"
+    ],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/design-system/mobile-foundations.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/design-system/mobile-layout.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/design-system/motion.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/design-system/patterns.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/design-system/tokens.css": {
+    "rootTokens": [
+      "--hr-bg",
+      "--hr-surface",
+      "--hr-surface-subtle",
+      "--hr-surface-hover",
+      "--hr-text",
+      "--hr-text-secondary",
+      "--hr-text-tertiary",
+      "--hr-border",
+      "--hr-control-border",
+      "--hr-border-strong",
+      "--hr-brand",
+      "--hr-brand-hover",
+      "--hr-brand-active",
+      "--hr-brand-soft",
+      "--hr-on-brand",
+      "--hr-selected-bg",
+      "--hr-selected-text",
+      "--hr-focus",
+      "--hr-disabled-bg",
+      "--hr-disabled-text",
+      "--hr-disabled-border",
+      "--hr-success",
+      "--hr-success-bg",
+      "--hr-warning",
+      "--hr-warning-bg",
+      "--hr-danger",
+      "--hr-danger-bg",
+      "--hr-info",
+      "--hr-info-bg",
+      "--td-canvas",
+      "--td-subtle",
+      "--td-ink",
+      "--td-muted",
+      "--td-line",
+      "--td-line-strong",
+      "--td-accent",
+      "--td-accent-strong",
+      "--td-accent-soft",
+      "--td-success",
+      "--td-success-soft",
+      "--td-warning",
+      "--td-warning-soft",
+      "--td-danger",
+      "--td-danger-soft",
+      "--hr-evidence",
+      "--hr-performance",
+      "--hr-potential",
+      "--color-canvas",
+      "--color-surface",
+      "--color-surface-subtle",
+      "--color-surface-muted",
+      "--color-ink",
+      "--color-ink-inverse",
+      "--color-text-muted",
+      "--color-text-subtle",
+      "--color-line",
+      "--color-line-muted",
+      "--color-accent",
+      "--color-accent-deep",
+      "--color-destructive",
+      "--color-success",
+      "--color-project-urgent",
+      "--color-project-healthy",
+      "--color-warning",
+      "--color-info",
+      "--color-status-cool",
+      "--color-state-draft",
+      "--color-state-danger",
+      "--color-state-blocked",
+      "--color-grid",
+      "--color-overlay",
+      "--map-channel",
+      "--map-benchmark",
+      "--map-organization",
+      "--map-role",
+      "--map-role-highlight",
+      "--map-channel-line",
+      "--map-benchmark-line",
+      "--map-organization-line",
+      "--map-sourcing-relationship",
+      "--map-sourcing-public",
+      "--map-sourcing-company",
+      "--map-sourcing-role",
+      "--space-0",
+      "--space-1",
+      "--space-2",
+      "--space-3",
+      "--space-4",
+      "--space-5",
+      "--space-6",
+      "--space-8",
+      "--space-10",
+      "--space-11",
+      "--space-12",
+      "--space-16",
+      "--space-20",
+      "--space-control",
+      "--control-height-sm",
+      "--control-height-md",
+      "--control-height-touch",
+      "--control-padding-inline",
+      "--panel-padding-sm",
+      "--panel-padding-md",
+      "--section-gap",
+      "--field-gap",
+      "--table-cell-padding-inline",
+      "--table-cell-padding-block",
+      "--home-header-height",
+      "--hr-nav-width",
+      "--hr-nav-collapsed-width",
+      "--type-family-sans",
+      "--type-family-mono",
+      "--type-display-xl",
+      "--type-display-lg",
+      "--type-title-xl",
+      "--type-title-lg",
+      "--type-title",
+      "--type-title-sm",
+      "--type-body",
+      "--type-body-lg",
+      "--type-support",
+      "--type-label",
+      "--type-micro",
+      "--type-leading-tight",
+      "--type-leading-body",
+      "--line-hairline",
+      "--line-emphasis",
+      "--line-focus",
+      "--radius-tag",
+      "--radius-control",
+      "--radius-surface",
+      "--radius-sheet",
+      "--radius-round",
+      "--shadow-none",
+      "--shadow-hard-sm",
+      "--shadow-hard-md",
+      "--shadow-hard-lg",
+      "--shadow-card",
+      "--shadow-popover",
+      "--shadow-overlay",
+      "--shadow-ambient",
+      "--z-base",
+      "--z-raised",
+      "--z-sticky",
+      "--z-navigation",
+      "--z-overlay",
+      "--z-ai-dock",
+      "--z-toast",
+      "--motion-feedback",
+      "--motion-transition",
+      "--motion-ceremony",
+      "--ease-ui",
+      "--ease-drawer",
+      "--motion-immersive",
+      "--ease-swiss-snap",
+      "--ease-swiss-dramatic",
+      "--ease-swiss-spring"
+    ],
+    "rawColors": [
+      "#f6f6f4",
+      "#ffffff",
+      "#fafaf8",
+      "#f0f0ec",
+      "#1f2328",
+      "#596069",
+      "#7c848e",
+      "#e3e4df",
+      "#c5c8c2",
+      "#9ca3af",
+      "#c2410c",
+      "#9a3412",
+      "#7c2d12",
+      "#fff2eb",
+      "#ffffff",
+      "#fff2eb",
+      "#9a3412",
+      "#c2410c",
+      "#eeefe9",
+      "#8c929a",
+      "#dcddd7",
+      "#166534",
+      "#eefaf2",
+      "#9a5409",
+      "#fef7e8",
+      "#b42318",
+      "#fef2f2",
+      "#1d4ed8",
+      "#eff6ff",
+      "rgba(31, 35, 40, 0.04)",
+      "rgba(31, 35, 40, 0.08)",
+      "rgba(31, 35, 40, 0.04)",
+      "rgba(31, 35, 40, 0.14)",
+      "rgba(31, 35, 40, 0.06)"
+    ],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/feishu/assistant/[id]/assistant-result.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/globals.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/knowledge-hub/knowledge-hub.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/knowledge/case-comments.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/knowledge/knowledge.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/login/login.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/messages/message-governance.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/messages/messages.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/method/method.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/navigation/navigation.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/operations/operations.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/operations/ProbationWorkItems.module.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/probation/probation.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/probation/workbench.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/professional-workspace.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/profile/assessment/assessment.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/profile/feishu-task-sync.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/profile/hr-bot/hr-bot.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/profile/profile.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/projects/collaboration.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/projects/delivery.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/projects/diff/deliverable-lens.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/projects/project-create.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/projects/projectPlanImport.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/projects/projects.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/projects/stakeholders/stakeholders.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/qualification/qualification-center.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/qualification/qualification-probation-source.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/qualification/qualification.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/qualification/reviews/[id]/source.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/quickstart/quickstart.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/recruitment/candidate-workflow.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/recruitment/recruitment-analytics.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/recruitment/recruitment-background-check.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/recruitment/recruitment-intake-review.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/recruitment/recruitment-intake.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/recruitment/recruitment-library.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/recruitment/recruitment-offer-delivery.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/recruitment/recruitment-offer-preparation.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/recruitment/recruitment-recommendation.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/recruitment/recruitment-review.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/recruitment/recruitment-standalone-offer.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/recruitment/recruitment-workbench.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/recruitment/recruitment.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/register/register.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/rookie/rookie.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/specialists/resume-inbox-workspace.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/specialists/specialists.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/talent-development/talent-center.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/talent-map/analysis-review.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/talent-map/atlas-browser.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/talent-map/atlas.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/talent-map/company-contacts.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/talent-map/internal-record.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/talent-map/internal.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/talent-map/market-research.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/talent-map/nine-box.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/talent-map/role-setup.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/talent-map/role-skills.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/talent-map/sourcing-ledger.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/talent-map/sourcing-workbench.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/talent-map/succession-bench.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/talent-map/talent-center.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/talent-map/talent-map.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/talent-map/workbench.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/today/today.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/visual-system.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/workbench/AiWorkspaceNavigation.module.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  },
+  "app/workbench/workbench.css": {
+    "rootTokens": [],
+    "rawColors": [],
+    "important": 0,
+    "transitionAll": 0,
+    "layoutMotion": []
+  }
+}

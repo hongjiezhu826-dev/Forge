@@ -1,0 +1,26 @@
+.qualification-shell .qr-probation-source {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 8px;
+  align-items: center;
+  padding: var(--space-2);
+  border-radius: var(--radius-surface);
+  background: var(--hr-surface-subtle);
+}
+.qualification-shell .qr-probation-source .ui-button { max-width: 100%; height: auto; }
+.qualification-shell .qr-probation-source .ui-button__label { white-space: normal; overflow-wrap: anywhere; }
+.qualification-shell .qr-evidence-view .ui-overlay-body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  overflow-wrap: anywhere;
+}
+.qualification-shell .qr-evidence-view :is(p, label) { margin: 0; padding: var(--space-3); border-radius: var(--radius-surface); background: var(--hr-surface-subtle); }
+.qualification-shell .qr-evidence-view label { display: grid; min-width: 0; gap: var(--space-2); }
+.qualification-shell .qr-evidence-view select { width: 100%; min-width: 0; min-height: 44px; }
+.qualification-shell .qr-evidence-view a { color: var(--hr-brand); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 767px) {
+  .qualification-shell .qr-probation-source { flex-direction: column; align-items: flex-start; }
+  .qualification-shell .qr-probation-source .ui-button { min-height: var(--control-height-touch); }
+}

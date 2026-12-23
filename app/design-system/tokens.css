@@ -1,0 +1,249 @@
+:root {
+  accent-color: var(--hr-brand);
+
+  /* Semantic aliases shared by authenticated pages, public entries and exported reports */
+  --hr-bg: var(--tone-bg);
+  --hr-surface: var(--tone-bg-surface);
+  --hr-surface-subtle: var(--tone-bg-subtle);
+  --hr-surface-hover: var(--tone-bg-hover);
+  --hr-text: var(--tone-ink);
+  --hr-text-secondary: var(--tone-ink-muted);
+  --hr-text-tertiary: var(--tone-ink-faint);
+  --hr-border: var(--tone-border);
+  --hr-control-border: var(--tone-border-control);
+  --hr-border-strong: var(--tone-border-strong);
+  --hr-brand: var(--tone-primary);
+  --hr-brand-hover: var(--tone-primary-hover);
+  --hr-brand-active: var(--tone-primary-active);
+  --hr-brand-soft: var(--tone-bg-selected);
+  --hr-on-brand: var(--tone-ink-on-primary);
+  --hr-selected-bg: var(--tone-bg-subtle);
+  --hr-selected-text: var(--tone-ink);
+  --hr-focus: var(--tone-accent);
+  --hr-disabled-bg: var(--tone-bg-disabled);
+  --hr-disabled-text: var(--tone-ink-disabled);
+  --hr-disabled-border: var(--tone-border);
+  --hr-success: var(--tone-success-ink);
+  --hr-success-bg: var(--tone-success-soft);
+  --hr-warning: var(--tone-warning-ink);
+  --hr-warning-bg: var(--tone-warning-soft);
+  --hr-danger: var(--tone-danger-ink);
+  --hr-danger-bg: var(--tone-danger-soft);
+  --hr-info: var(--tone-info-ink);
+  --hr-info-bg: var(--tone-info-soft);
+  --hr-purple: var(--tone-ai-ink);
+  --hr-purple-bg: var(--tone-ai-soft);
+
+  /* Person avatar colors */
+  --avatar-0: #b85d35;
+  --avatar-1: #4d7c68;
+  --avatar-2: #4b6b8a;
+  --avatar-3: #6e5a8a;
+  --avatar-4: #9a6b32;
+  --avatar-5: #3f7a7c;
+
+  /* Semantic aliases for talent development styles. */
+  --td-canvas: var(--hr-bg);
+  --td-subtle: var(--hr-surface-subtle);
+  --td-ink: var(--hr-text);
+  --td-muted: var(--hr-text-secondary);
+  --td-line: var(--hr-border);
+  --td-line-strong: var(--hr-control-border);
+  --td-accent: var(--hr-brand);
+  --td-accent-strong: var(--hr-brand-hover);
+  --td-accent-soft: var(--hr-brand-soft);
+  --td-success: var(--hr-success);
+  --td-success-soft: var(--hr-success-bg);
+  --td-warning: var(--hr-warning);
+  --td-warning-soft: var(--hr-warning-bg);
+  --td-danger: var(--hr-danger);
+  --td-danger-soft: var(--hr-danger-bg);
+  /* Evidence, performance and potential are distinct from workflow state. */
+  --hr-evidence: color-mix(in srgb, var(--hr-info) 55%, var(--hr-danger));
+  --hr-performance: color-mix(in srgb, var(--hr-success) 72%, var(--hr-info));
+  --hr-potential: color-mix(in srgb, var(--hr-info) 72%, var(--hr-text-secondary));
+  --color-canvas: var(--hr-bg);
+  --color-surface: var(--hr-surface);
+  --color-surface-subtle: var(--hr-surface-subtle);
+  --color-surface-muted: var(--hr-disabled-bg);
+  --color-ink: var(--hr-text);
+  --color-ink-inverse: var(--hr-on-brand);
+  --color-text-muted: var(--hr-text-secondary);
+  --color-text-subtle: var(--hr-text-secondary);
+  --color-line: var(--hr-border);
+  --color-line-muted: var(--hr-control-border);
+  --color-accent: var(--hr-brand);
+  --color-accent-deep: var(--hr-brand-hover);
+  --color-destructive: var(--hr-danger);
+  --color-success: var(--hr-success);
+  --color-project-urgent: var(--hr-danger);
+  --color-project-healthy: var(--hr-success);
+  --color-warning: var(--hr-warning);
+  --color-info: var(--hr-info);
+  --color-status-cool: var(--color-text-muted);
+  --color-state-draft: var(--color-text-muted);
+  --color-state-danger: var(--color-destructive);
+  --color-state-blocked: var(--color-ink);
+  --color-grid: color-mix(in srgb, var(--hr-text) 3.5%, transparent);
+  --color-overlay: color-mix(in srgb, var(--hr-text) 28%, transparent);
+
+  /* Relationship colors identify a map branch across its nodes and connecting lines. */
+  --map-channel: color-mix(in srgb, var(--hr-success) 75%, var(--hr-info));
+  --map-benchmark: color-mix(in srgb, var(--hr-info) 67%, var(--hr-brand));
+  --map-organization: color-mix(in srgb, var(--map-channel) 56%, var(--map-benchmark));
+  --map-role: color-mix(in srgb, var(--hr-text) 72%, var(--hr-info));
+  --map-role-highlight: color-mix(in srgb, var(--map-role) 76%, var(--map-channel));
+  --map-channel-line: color-mix(in srgb, var(--map-channel) 60%, var(--hr-surface));
+  --map-benchmark-line: color-mix(in srgb, var(--map-benchmark) 60%, var(--hr-surface));
+  --map-organization-line: color-mix(in srgb, var(--map-organization) 60%, var(--hr-surface));
+  --map-sourcing-relationship: color-mix(in srgb, var(--hr-success) 63%, var(--hr-info));
+  --map-sourcing-public: color-mix(in srgb, var(--hr-info) 46%, var(--hr-text-secondary));
+  --map-sourcing-company: color-mix(in oklab, var(--hr-warning) 75%, var(--hr-success));
+  --map-sourcing-role: var(--hr-brand);
+
+  /* Four-pixel spatial rhythm */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-11: 44px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-control: 40px;
+  --control-height-sm: var(--space-8);
+  --control-height-md: var(--space-control);
+  --control-height-touch: var(--space-11);
+  --control-padding-inline: var(--space-3);
+  --panel-padding-sm: var(--space-4);
+  --panel-padding-md: var(--space-5);
+  --section-gap: var(--space-6);
+  --field-gap: var(--space-2);
+  --table-cell-padding-inline: var(--space-4);
+  --table-cell-padding-block: var(--space-3);
+  --home-header-height: 56px;
+  --app-canvas-inset: 0px;
+
+  /* Typography for reading, controls, and code. */
+  --type-family-sans: var(--tone-font-sans);
+  --type-family-mono: var(--tone-font-mono);
+  --type-display-xl: clamp(58px, 7.2vw, 112px);
+  --type-display-lg: clamp(42px, 5.4vw, 82px);
+  --type-title-xl: 28px;
+  --type-title-lg: 24px;
+  --type-title: 24px;
+  --type-title-sm: 20px;
+  --type-body: var(--tone-text-base);
+  --type-body-lg: 16px;
+  --type-support: var(--tone-text-sm);
+  --type-label: var(--tone-text-xs);
+  --type-micro: var(--tone-text-2xs);
+  --type-leading-tight: 0.96;
+  --type-leading-body: 1.65;
+
+  /* Quiet control and panel geometry. */
+  --line-hairline: 1px;
+  --line-emphasis: 2px;
+  --line-focus: 2px;
+  --radius-tag: var(--tone-radius-sm);
+  --radius-control: var(--tone-radius-sm);
+  --radius-surface: var(--tone-radius-md);
+  --radius-sheet: var(--tone-radius-lg);
+  --radius-canvas: var(--tone-radius-lg);
+  --radius-round: var(--tone-radius-pill);
+  --shadow-none: none;
+  --shadow-hard-sm: none;
+  --shadow-hard-md: none;
+  --shadow-hard-lg: none;
+  --shadow-card: var(--tone-shadow-card);
+  --shadow-card-hover: var(--tone-shadow-sm);
+  --shadow-brand: var(--tone-shadow-xs);
+  --shadow-canvas: var(--tone-shadow-card);
+  --shadow-popover: var(--tone-shadow-popover);
+  --shadow-overlay: var(--tone-shadow-lg);
+  --shadow-ambient: var(--shadow-overlay);
+
+  /* Stable stacking roles */
+  --z-base: 0;
+  --z-raised: 1;
+  --z-sticky: 20;
+  --z-navigation: 40;
+  --z-overlay: 100;
+  --z-popover: 105;
+  --z-ai-dock: 112;
+  --z-toast: 120;
+
+  /* Purpose-based motion: feedback, transition, immersion, and live AI */
+  --motion-feedback: 140ms;
+  --motion-transition: 200ms;
+  --motion-ceremony: 520ms;
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --motion-immersive: var(--motion-ceremony);
+  --ease-swiss-snap: var(--ease-ui);
+  --ease-swiss-dramatic: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-swiss-spring: var(--ease-drawer);
+
+  /* Mobile layout and floating controls */
+  --m-bg: var(--tone-bg);
+  --m-aura-cool: color-mix(in srgb, var(--avatar-2) 15%, transparent);
+  --m-aura-warm: color-mix(in srgb, var(--hr-brand) 9%, transparent);
+  --m-aura-mint: color-mix(in srgb, var(--avatar-5) 11%, transparent);
+  --m-card-glaze: var(--tone-bg-card);
+  --m-surface: var(--hr-surface);
+  --m-surface-tile: var(--tone-bg-subtle);
+  --m-surface-tile-pressed: var(--tone-bg-active);
+  --m-surface-track: var(--tone-control-track);
+  --m-ink: var(--hr-text);
+  --m-ink-2: var(--tone-ink-muted);
+  --m-ink-3: var(--tone-ink-faint);
+  --m-hairline: var(--tone-border-subtle);
+  --m-hairline-strong: var(--tone-border);
+
+  --m-brand: var(--hr-brand);
+  --m-brand-deep: var(--hr-brand-hover);
+  --m-brand-soft: var(--tone-bg-selected);
+  --m-brand-glow: color-mix(in srgb, var(--hr-brand) 22%, transparent);
+  --m-on-brand: var(--hr-on-brand);
+
+  --m-positive: var(--hr-success);
+  --m-positive-soft: var(--hr-success-bg);
+  --m-positive-glow: color-mix(in srgb, var(--hr-success) 24%, transparent);
+  --m-warning: var(--hr-warning);
+  --m-warning-soft: var(--hr-warning-bg);
+  --m-danger: var(--hr-danger);
+  --m-danger-soft: var(--hr-danger-bg);
+  --m-info: var(--hr-info);
+  --m-info-soft: var(--hr-info-bg);
+
+  --m-glass-bg: var(--tone-glass-bg);
+  --m-glass-bg-strong: var(--tone-glass-bg-elevated);
+  --m-glass-border: var(--tone-glass-border);
+  --m-glass-highlight: color-mix(in srgb, var(--hr-surface) 92%, transparent);
+  --m-pill-dark-bg: color-mix(in srgb, var(--hr-text) 92%, transparent);
+  --m-pill-dark-text: var(--hr-surface);
+  --m-backdrop: color-mix(in srgb, var(--hr-text) 34%, transparent);
+
+  --m-shadow-card: var(--tone-shadow-card);
+  --m-shadow-dock:
+    0 10px 30px color-mix(in srgb, var(--hr-text) 11%, transparent),
+    0 2px 6px color-mix(in srgb, var(--hr-text) 6%, transparent),
+    inset 0 1px 0 var(--m-glass-highlight);
+  --m-shadow-sheet: var(--tone-shadow-lg);
+  --m-shadow-brand: var(--tone-shadow-xs);
+
+  --m-radius-card: var(--tone-radius-md);
+  --m-radius-sheet: var(--tone-radius-xl);
+  --m-radius-tile: var(--tone-radius-md);
+  --m-radius-chip: var(--tone-radius-sm);
+  --m-radius-pill: var(--tone-radius-pill);
+  --m-page-gutter: 16px;
+  --m-card-pad: 18px;
+  --m-dock-clearance: calc(max(var(--tone-mobile-tabbar-h), 44px + 1.25 * var(--tone-text-sm)) + max(10px, var(--tone-safe-bottom)) + var(--space-4));
+  --m-font-sans: var(--tone-font-sans);
+}

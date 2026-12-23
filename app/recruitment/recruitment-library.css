@@ -1,0 +1,869 @@
+.ros-library-page .ros-position-master-detail {
+  align-items: start;
+  grid-template-rows: auto;
+  gap: var(--space-6);
+  overflow: visible;
+}
+.ros-library-page .ros-position-master-detail :is(.ui-split-pane__list, .ui-split-pane__detail) { overflow: visible; }
+.ros-library-page .ros-position-master-detail > .ui-split-pane__detail:empty { display: none; }
+.ros-library-page .ros-position-master-detail .ros-detail-panel {
+  min-width: 0;
+  overflow-x: clip;
+}
+.ros-library-page .ros-position-directory {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-surface);
+  background: var(--hr-surface-subtle);
+}
+.ros-library-page .ros-position-directory-heading {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+}
+.ros-library-page .ros-position-directory-heading h3 { margin: 0; color: var(--hr-text-secondary); font-size: var(--type-support); font-weight: 600; }
+.ros-library-page .ros-position-directory-heading .ui-tab__count { background: var(--hr-surface-hover); }
+.ros-library-page .ros-position-groups { gap: var(--space-2); }
+.ros-library-page .ros-position-group-disclosure { min-width: 0; border: 0; }
+.ros-library-page .ros-position-group-disclosure > .ui-disclosure__trigger {
+  min-height: var(--space-8);
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  color: var(--hr-text-secondary);
+}
+.ros-library-page .ros-position-group-disclosure > .ui-disclosure__trigger:hover { background: var(--hr-surface-hover); }
+.ros-library-page .ros-position-group-disclosure > .ui-disclosure__trigger:focus-visible { outline-offset: -2px; }
+.ros-library-page .ros-position-group-disclosure > .ui-disclosure__trigger > span:first-child { flex: 1; min-width: 0; }
+.ros-library-page .ros-position-group-disclosure > .ui-disclosure__trigger > .ui-disclosure__mark { order: -1; flex: none; color: var(--hr-text-tertiary); transform: none; }
+.ros-library-page .ros-position-group-disclosure[data-expanded="true"] > .ui-disclosure__trigger > .ui-disclosure__mark { transform: rotate(90deg); }
+.ros-library-page .ros-position-group-disclosure > .ui-disclosure__region { min-width: 0; padding: 0 0 0 var(--space-3); }
+.ros-library-page .ros-position-group-disclosure__heading { display: flex; min-width: 0; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
+.ros-library-page .ros-position-group-disclosure__heading b { font: 600 var(--type-support)/1.45 var(--type-family-sans); overflow-wrap: anywhere; }
+.ros-library-page .ros-position-group-disclosure__heading small { flex: none; color: var(--hr-text-tertiary); font-size: var(--type-label); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ros-library-page .ros-position-directory-rows { display: grid; gap: var(--space-1); margin-block: var(--space-1); }
+.ros-library-page .ros-position-directory .ros-position-select.ui-button {
+  height: auto;
+  min-height: var(--space-12);
+  justify-content: flex-start;
+  padding: var(--space-2);
+  border: var(--line-hairline) solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--hr-text);
+  box-shadow: none;
+}
+.ros-library-page .ros-position-directory .ros-position-select.ui-button:hover { background: var(--hr-surface-hover); }
+.ros-library-page .ros-position-directory .ros-position-select.ui-button[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--hr-brand) 28%, var(--hr-border));
+  background: var(--hr-surface);
+  box-shadow: var(--shadow-card);
+}
+.ros-library-page .ros-position-directory .ros-position-select .ui-button__icon { color: var(--hr-text-secondary); }
+.ros-library-page .ros-position-directory .ros-position-select .ui-button__label { display: grid; flex: 1; gap: var(--space-1); white-space: normal; }
+.ros-library-page .ros-position-directory-name { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-2); }
+.ros-library-page .ros-position-directory-title { display: flex; align-items: center; gap: var(--space-1); min-width: 0; }
+.ros-library-page .ros-position-directory-title .rw-key-star-mark { flex: none; color: var(--hr-warning); }
+.ros-library-page .ros-position-directory-name b { min-width: 0; font-size: var(--type-support); font-weight: 600; overflow-wrap: anywhere; }
+.ros-library-page .ros-position-select small { color: var(--hr-text-tertiary); font-size: var(--type-label); }
+.ros-library-page .ros-position-master-detail .ros-library-position-profile,
+.rw-position-drawer .ros-library-position-profile { padding: 0; }
+
+@media (min-width: 1024px) {
+  .ros-library-page .ros-position-directory { max-height: max(20rem, calc(100dvh - 24rem)); }
+  .ros-library-page .ros-position-groups { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+}
+@media (max-width: 1023px) {
+  .ros-library-page .ros-position-group-disclosure > .ui-disclosure__trigger { min-height: var(--control-height-touch); }
+}
+
+.ros-library-position-profile { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); padding: var(--space-5); min-width: 0; font-family: var(--type-family-sans); font-size: var(--type-body); }
+.ros-library-position-profile > .ui-section-header { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding-block: var(--space-3); border-top: 0; }
+:is(.ros-library-page, .rw-position-drawer) .ros-library-status { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+:is(.ros-library-page, .rw-position-drawer) .ros-library-status .ros-position-key-label { gap: var(--space-1); }
+:is(.ros-library-page, .rw-position-drawer) .ros-library-status .ros-position-key-toggle { margin-inline-start: auto; }
+:is(.ros-library-page, .rw-position-drawer) .ros-library-status .ros-position-key-toggle.is-key .ui-button__icon { color: var(--hr-warning); }
+.ros-library-position-profile .ros-position-candidate-copy { width: 100%; }
+.ros-library-position-profile .ros-library-candidate-link { display: grid; grid-template-columns: minmax(0, 1fr); text-align: left; }
+.ros-position-summary-card {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-surface);
+  background: var(--hr-surface-subtle);
+}
+.ros-position-summary-card > h4 {
+  margin: 0;
+  color: var(--hr-text-secondary);
+  font-size: var(--type-support);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.ros-summary-empty { margin: 0; color: var(--hr-text-secondary); font-size: var(--type-support); }
+.ros-library-original {
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-control);
+  background: var(--hr-surface);
+  overflow: hidden;
+}
+.ros-library-original > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--space-control);
+  padding: var(--space-2) var(--space-4);
+  color: var(--hr-text);
+  font-size: var(--type-body);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color var(--motion-feedback) var(--ease-swiss-snap);
+}
+.ros-library-original > summary::-webkit-details-marker { display: none; }
+.ros-library-original > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-right: 1.8px solid var(--hr-text-secondary);
+  border-bottom: 1.8px solid var(--hr-text-secondary);
+  transform: translateY(-1px) rotate(-45deg);
+  transition: transform var(--motion-feedback) var(--ease-swiss-snap);
+}
+.ros-library-original[open] > summary::after { transform: translateY(1px) rotate(45deg); }
+@media (hover: hover) and (pointer: fine) {
+  .ros-library-original > summary:hover { background: var(--hr-surface-subtle); }
+}
+.ros-library-original__body {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-top: var(--line-hairline) solid var(--hr-border);
+}
+.ros-library-drawer.ui-drawer { width: min(720px, 100vw); }
+.ros-library-registration-dialog.ui-dialog { width: min(900px, calc(100vw - var(--space-6))); }
+@media (max-width: 767px) {
+  .ros-library-page .ros-capacity-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ros-library-page .ros-capacity-summary > div { min-width: 0; padding-inline: var(--space-3); }
+  .ros-library-page .ros-capacity-summary > div:nth-child(3) { border-right: 0; }
+  .ros-library-page .ros-capacity-summary > p { grid-column: 1 / -1; padding: var(--space-3); border-top: var(--line-hairline) solid var(--color-line); }
+  .ros-library-page > .ros-page-title.ui-section-header { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .ros-library-page > .ros-page-title .ui-section-header__actions { justify-content: flex-start; min-width: 0; flex-wrap: wrap; }
+  .ros-library-page .ros-position-actions { width: 100%; }
+  .ros-library-page .ros-position-actions .ui-button { flex: 1 1 10rem; }
+  :is(.ros-library-page, .rw-position-drawer) .ros-library-position-profile > .ui-section-header { grid-template-columns: minmax(0, 1fr); }
+  :is(.ros-library-page, .rw-position-drawer) .ros-library-position-profile .ui-section-header__actions { justify-content: flex-start; flex-wrap: wrap; }
+  :is(.ros-library-page, .rw-position-drawer) .ros-position-candidates > header { flex-wrap: wrap; justify-content: flex-start; gap: var(--space-2); }
+  :is(.ros-library-page, .rw-position-drawer) .ros-position-candidates > header > div:first-child { flex: 1 0 100%; }
+  :is(.ros-library-page, .rw-position-drawer) .ros-position-candidates__actions { justify-content: flex-start; }
+  .rw-position-drawer .ros-position-capacity,
+  .ros-library-page .ros-position-capacity,
+  .ros-library-drawer .ros-position-capacity {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rw-position-drawer .ros-position-capacity > div,
+  .ros-library-page .ros-position-capacity > div,
+  .ros-library-drawer .ros-position-capacity > div {
+    padding-inline: var(--space-3);
+    border-bottom: var(--line-hairline) solid var(--ros-line);
+  }
+  .rw-position-drawer .ros-position-capacity > div:nth-child(2n),
+  .ros-library-page .ros-position-capacity > div:nth-child(2n),
+  .ros-library-drawer .ros-position-capacity > div:nth-child(2n) {
+    border-right: 0;
+  }
+  .rw-position-drawer .ros-position-capacity > div:nth-last-child(-n+2),
+  .ros-library-page .ros-position-capacity > div:nth-last-child(-n+2),
+  .ros-library-drawer .ros-position-capacity > div:nth-last-child(-n+2) {
+    border-bottom: 0;
+  }
+}
+.ros-library-drawer, .ros-library-registration-dialog {
+  --ros-ink: var(--color-ink); --ros-accent: var(--color-accent); --ros-paper: var(--color-surface); --ros-soft: var(--color-surface-muted); --ros-muted: var(--color-text-muted); --ros-line: var(--color-line);
+  color: var(--color-ink); background: var(--color-surface); font-family: var(--type-family-sans); font-size: var(--type-body); line-height: var(--type-leading-body);
+}
+.ros-library-drawer *, .ros-library-registration-dialog * { box-sizing: border-box; }
+.ros-library-drawer .ros-form-grid > label:not(:where(.ui-selection)) { display: grid; align-content: start; gap: var(--space-2); min-width: 0; }
+.ros-library-drawer .ros-form-grid > label:not(:where(.ui-selection)) > span { font-size: var(--type-body); line-height: 1.4; font-weight: 600; }
+.ros-library-drawer .ros-form-grid :is(input, select, textarea):not(:where(.ui-selection input, .tone-field-surface)) { display: block; min-width: 0; width: 100%; min-height: var(--space-control); border: var(--line-hairline) solid var(--color-line); padding: var(--space-3); background: var(--color-surface); color: var(--color-ink); font: inherit; border-radius: var(--radius-control); }
+.ros-library-drawer .ros-form-grid textarea { resize: vertical; }
+.ros-library-drawer .ros-form-grid :is(input, select, textarea):not(:where(.ui-selection input, .tone-field-surface)):disabled { background: var(--color-surface-subtle); color: var(--color-text-muted); }
+.ros-library-drawer .ros-form-grid :is(input, select, textarea):not(:where(.ui-selection input, .tone-field-surface)):focus-visible { outline: var(--line-focus) solid var(--color-ink); outline-offset: var(--line-hairline); }
+.ros-library-drawer .ros-position-capacity { margin-block: var(--space-3); }
+
+.recruitment-shell .recruitment-tabs.ui-tabs--underline {
+  gap: 0;
+}
+.recruitment-shell .recruitment-tabs.ui-tabs--underline > .ui-tab {
+  flex: 1 0 0;
+  min-width: max-content;
+  min-height: 48px;
+  padding-inline: var(--space-2);
+  font-size: 14px;
+}
+.recruitment-shell > .ui-page-shell__tabs { container: recruitment-nav / inline-size; }
+@container recruitment-nav (width < 660px) {
+  .recruitment-shell .recruitment-tabs.ui-tabs--underline { scroll-snap-type: x mandatory; }
+  .recruitment-shell .recruitment-tabs.ui-tabs--underline > .ui-tab {
+    flex: 1 0 calc(100% / var(--recruitment-visible-tabs, 2));
+    min-width: 0;
+    min-height: var(--control-height-touch);
+    scroll-snap-align: start;
+  }
+}
+@container recruitment-nav (330px <= width < 440px) { .recruitment-tabs { --recruitment-visible-tabs: 3; } }
+@container recruitment-nav (440px <= width < 550px) { .recruitment-tabs { --recruitment-visible-tabs: 4; } }
+@container recruitment-nav (550px <= width < 660px) { .recruitment-tabs { --recruitment-visible-tabs: 5; } }
+
+.ros-talent-library .ros-person-actions .ui-action-bar__actions {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ros-talent-library .ros-person-actions .ui-button {
+  min-height: 36px;
+  padding-inline: 10px;
+  font-size: 13px;
+}
+.ros-talent-library .ros-person-actions .ui-button[data-variant="secondary"] {
+  border-color: var(--hr-border);
+  background: var(--hr-surface-subtle);
+  box-shadow: none;
+}
+.ros-talent-library .ros-person-actions .ui-button[data-variant="secondary"]:hover:not(:disabled) {
+  background: var(--hr-surface-hover);
+}
+.ros-talent-library .ros-person-actions .ui-button:disabled {
+  opacity: 1;
+  border-color: transparent;
+  color: var(--hr-text-tertiary);
+}
+.ros-talent-library .ros-talent-more > .ui-menu-trigger {
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+}
+.ros-talent-library .ros-talent-more > .ui-menu-trigger:is(:hover, [aria-expanded="true"]) {
+  background: var(--hr-surface-hover);
+}
+.ros-talent-library .ros-talent-more > .ui-menu-trigger:focus-visible {
+  outline: var(--line-focus) solid var(--hr-focus);
+  outline-offset: 2px;
+}
+
+.ros-talent-library .ros-talent-library-layout {
+  display: grid;
+  grid-template-columns: 312px minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+  border: 0;
+  background: transparent;
+}
+.ros-talent-hero-shell {
+  border-radius: var(--radius-sheet);
+}
+.ros-talent-hero-shell[data-ceramic="true"] {
+  border: 1px solid color-mix(in srgb, var(--hr-brand) 24%, var(--hr-border));
+  background: linear-gradient(
+    135deg,
+    var(--hr-surface) 0%,
+    color-mix(in srgb, var(--hr-brand-soft) 64%, var(--hr-surface)) 65%,
+    color-mix(in srgb, var(--hr-success-bg) 42%, var(--hr-surface)) 100%
+  );
+  box-shadow: var(--shadow-card);
+}
+.ros-talent-hero-shell[data-ceramic="true"] > .ros-talent-hero {
+  background: transparent;
+  border-color: transparent;
+}
+.ros-talent-library .ros-list-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-x: clip;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--hr-border) 75%, transparent);
+  border-radius: 14px;
+  background: var(--hr-surface-subtle);
+}
+.recruitment-shell .ros-talent-library .ros-list-panel > nav.ui-pagination {
+  position: static;
+  border-block-start: 0;
+  background: transparent;
+}
+.ros-talent-library .ros-list-panel > .ros-library-directory-heading {
+  min-height: 32px;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.ros-talent-library .ros-talent-directory-title {
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 6px;
+}
+.ros-talent-library .ros-library-directory-heading h3 {
+  margin: 0;
+  color: var(--hr-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ros-talent-library .ros-talent-directory-title > span {
+  padding-inline: 6px;
+  border-radius: var(--radius-round);
+  background: var(--hr-surface-hover);
+  color: var(--hr-text-tertiary);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.ros-talent-library .ros-split-primary {
+  display: inline-flex;
+  flex: none;
+  align-items: stretch;
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-brand);
+  --split-control-height: 32px;
+  --split-more-width: 32px;
+}
+.ros-talent-library .ros-split-primary:has(> .ui-button:disabled) {
+  box-shadow: none;
+}
+.ros-talent-library .ros-split-primary > .ui-button:first-child {
+  min-height: var(--split-control-height);
+  padding-inline: 9px;
+  border-radius: var(--radius-control);
+  font-size: 13px;
+}
+.ros-talent-library .ros-split-primary > .ui-button:first-child:not(:only-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.ros-talent-library .ros-split-primary > .ui-button[data-variant="primary"],
+.ros-talent-library .ros-split-primary > .ui-button[data-variant="primary"]:hover:not(:disabled) {
+  box-shadow: none;
+  transform: none;
+}
+.ros-talent-library .ros-split-primary .ros-split-more.ui-menu {
+  display: flex;
+}
+.ros-talent-library .ros-split-primary :is(.ros-split-more > .ui-menu-trigger, .ros-split-more.ui-button) {
+  width: var(--split-more-width);
+  min-height: var(--split-control-height);
+  padding: 0;
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+}
+.ros-talent-library .ros-split-primary .ros-split-more > .ui-menu-trigger {
+  border: 1px solid var(--hr-brand);
+  border-left-color: color-mix(in srgb, var(--hr-on-brand) 28%, transparent);
+  background: var(--hr-brand);
+  color: var(--hr-on-brand);
+  transform: none;
+}
+.ros-talent-library .ros-split-primary .ros-split-more > .ui-menu-trigger:is(:hover, [aria-expanded="true"]) {
+  background: var(--hr-brand-hover);
+}
+.ros-talent-library .ros-split-primary .ros-split-more > .ui-menu-trigger:focus-visible {
+  outline: var(--line-focus) solid var(--hr-focus);
+  outline-offset: 2px;
+}
+.ros-talent-library .ros-talent-filter .ui-choice-trigger {
+  width: 100%;
+  min-height: 32px;
+  border-color: var(--hr-border);
+  background: var(--hr-surface);
+  font-size: 12px;
+}
+.ros-talent-library .ros-library-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+.ros-talent-library .ros-library-search > svg {
+  position: absolute;
+  inset-inline-start: 10px;
+  color: var(--hr-text-tertiary);
+  pointer-events: none;
+}
+.ros-talent-library .ros-library-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 0 10px 0 34px;
+  border: 1px solid var(--hr-border);
+  border-radius: 8px;
+  background: var(--hr-surface);
+  color: var(--hr-text);
+  font: 400 13px/1.5 var(--type-family-sans);
+}
+.ros-talent-library .ros-library-search input::placeholder {
+  color: var(--hr-text-tertiary);
+}
+.ros-talent-library .ros-library-groups {
+  gap: 6px;
+}
+.ros-talent-library .ros-library-groups > details,
+.ros-talent-library .ros-library-groups > details > summary > span {
+  min-width: 0;
+}
+.ros-talent-library .ros-library-groups > details > summary {
+  display: flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 4px;
+  border-radius: 6px;
+  color: var(--hr-text-tertiary);
+  font-size: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.ros-talent-library .ros-library-groups > details > summary::-webkit-details-marker {
+  display: none;
+}
+.ros-talent-library .ros-library-groups > details > summary > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.ros-talent-library .ros-library-groups > details > summary > small {
+  flex: none;
+  color: var(--hr-text-secondary);
+  font-size: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.ros-talent-library .ros-library-groups > details > summary svg {
+  flex: none;
+}
+.ros-talent-library .ros-library-groups > details[open] > summary svg {
+  transform: rotate(90deg);
+}
+.ros-talent-library .ros-library-groups > details > summary:focus-visible {
+  outline: var(--line-focus) solid var(--hr-focus);
+  outline-offset: -2px;
+}
+.ros-talent-library .ros-candidate-list {
+  gap: 4px;
+  padding-block: 2px 4px;
+}
+.ros-talent-library .ros-candidate-select.ui-button {
+  height: auto;
+  min-height: 56px;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--hr-text);
+  box-shadow: none;
+}
+.ros-talent-library .ros-candidate-select.ui-button:hover {
+  background: var(--hr-surface-hover);
+}
+.ros-talent-library .ros-candidate-select.ui-button[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--hr-brand) 28%, var(--hr-border));
+  background: var(--hr-surface);
+  box-shadow: var(--shadow-card);
+}
+.ros-talent-library .ros-candidate-select .ui-button__label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+}
+.ros-talent-library .ros-talent-list-copy {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+.ros-talent-library .ros-talent-list-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.ros-talent-library .ros-talent-list-name > b,
+.ros-talent-library .ros-talent-list-subtitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ros-talent-library .ros-talent-list-name > b {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.ros-talent-library .ros-talent-list-subtitle {
+  color: var(--hr-text-tertiary);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.ros-talent-library .ui-status-tag {
+  flex: none;
+  min-height: 20px;
+  border-color: transparent;
+  font-size: 11px;
+}
+.ros-talent-library .ros-library-count {
+  margin: 0;
+  padding: 0 4px;
+  color: var(--hr-text-tertiary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ros-talent-library .ros-list-panel > .ui-pagination {
+  position: static;
+  justify-content: space-between;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  --pagination-control-size: 36px;
+  --pagination-page-width: 36px;
+}
+.ros-talent-library .ros-detail-panel {
+  padding: 4px 0 24px;
+  border: 0;
+  background: transparent;
+}
+.ros-talent-library .ros-detail-panel > .ros-empty {
+  place-content: start;
+  text-align: left;
+}
+.ros-talent-library .ros-talent-profile {
+  display: grid;
+  gap: 28px;
+}
+.ros-talent-library .ros-talent-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+.ros-talent-library .ros-talent-identity {
+  display: flex;
+  flex: 1 1 180px;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+.ros-talent-library .ros-talent-identity-copy {
+  min-width: 0;
+}
+.ros-talent-library .ros-talent-name,
+.ros-talent-library .ros-talent-job-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.ros-talent-library .ros-talent-name h3 {
+  margin: 0;
+  color: var(--hr-text);
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.ros-talent-library .ros-talent-identity p {
+  margin: 3px 0 0;
+  color: var(--hr-text-secondary);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.ros-talent-library .ros-person-actions {
+  margin-inline-start: auto;
+}
+.ros-talent-library .ros-talent-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--hr-warning-bg);
+  color: var(--hr-text-secondary);
+  font-size: 13px;
+}
+.ros-talent-library .ros-talent-hero + .ros-talent-notice {
+  margin-block-start: -14px;
+}
+.ros-talent-library .ros-talent-section {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.ros-talent-library .ros-talent-section > .ros-talent-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px 8px;
+  padding: 0;
+  border: 0;
+}
+.ros-talent-library .ros-talent-section-head > .ui-button {
+  margin-inline-start: auto;
+  font-size: 13px;
+}
+.ros-talent-library :is(.ros-talent-section-head, .ros-talent-notice, .ros-library-narrative) h4 {
+  margin: 0;
+  color: var(--hr-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ros-talent-library .ros-candidate-jobs {
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+.ros-talent-library .ros-talent-job-count {
+  padding: 1px 7px;
+  border-radius: var(--radius-round);
+  color: var(--hr-text-tertiary);
+  background: var(--hr-surface-subtle);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.ros-talent-library .ros-talent-job-list {
+  display: grid;
+  gap: 6px;
+}
+.ros-talent-library .ros-talent-job-list > article {
+  gap: 6px 12px;
+  padding: 10px 16px;
+  border: 1px solid color-mix(in srgb, var(--hr-border) 65%, transparent);
+  border-radius: 10px;
+  background: var(--hr-surface-subtle);
+}
+.ros-talent-library .ros-talent-job-list .ros-talent-job-copy {
+  gap: 3px;
+}
+.ros-talent-library .ros-talent-job-title > b {
+  color: var(--hr-text);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.ros-talent-library .ros-talent-job-copy > small {
+  color: var(--hr-text-tertiary);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.ros-talent-library .ros-talent-job-list .ros-talent-job-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.ros-talent-library .ros-talent-job-actions .ui-button {
+  padding-inline: 8px;
+  font-size: 13px;
+}
+.ros-talent-library .ros-candidate-jobs__empty {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--hr-surface-subtle);
+  color: var(--hr-text-tertiary);
+  font-size: 13px;
+}
+.ros-talent-library .ros-library-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 0;
+}
+.ros-talent-library .ros-library-facts > div {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+}
+.ros-talent-library .ros-library-facts dt {
+  color: var(--hr-text-tertiary);
+  font-size: 12px;
+}
+.ros-talent-library .ros-library-facts dd {
+  margin: 0;
+  color: var(--hr-text);
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.ros-talent-library .ros-library-narrative {
+  min-width: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.ros-talent-library .ros-work-history {
+  display:grid;
+  list-style:none;
+  margin:0;
+  padding:0;
+  gap:var(--space-3);
+}
+.ros-talent-library .ros-work-history > li {
+  display:grid;
+  grid-template-columns: 9.5rem minmax(0,1fr);
+  gap:var(--space-3);
+  border-top:1px solid var(--hr-border);
+  padding-top:var(--space-3);
+  overflow-wrap:anywhere;
+}
+.ros-talent-library .ros-work-history > li > b {
+  color:var(--hr-text-secondary);
+  font-weight:500;
+  font-size:var(--type-body);
+  font-variant-numeric:tabular-nums;
+  line-height: 1.7;
+}
+.ros-talent-library .ros-library-narrative .ui-readable-text {
+  font-size:var(--type-body);
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+.ros-talent-library .ros-talent-materials {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.ros-talent-library .ros-talent-materials .ros-analysis-entry {
+  padding:var(--space-2) 0;
+}
+@media (max-width: 767px) {
+  .ros-talent-library .ros-work-history > li { grid-template-columns:minmax(0,1fr); gap:var(--space-1); }
+  .ros-talent-library .ros-talent-materials .ros-document > summary {
+    grid-template-columns:auto minmax(0,1fr);
+    gap:var(--space-2);
+    padding:var(--space-3);
+  }
+  .ros-talent-library .ros-talent-materials .ros-document > summary > small {
+    grid-column:2;
+    color:var(--hr-text-secondary);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ros-talent-library .ros-list-panel {
+    position: sticky;
+    top: calc(var(--space-3) + var(--app-topbar-height) + var(--app-canvas-inset));
+    max-height: max(20rem, calc(100dvh - var(--app-topbar-height) - 10.5rem - var(--app-canvas-inset) * 2));
+  }
+  .ros-talent-library .ros-list-panel > [data-motion-region] {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .ros-talent-library .ros-list-panel > :is(header, label, p, nav, .ros-talent-filter) {
+    flex: none;
+  }
+}
+@media (max-width: 1023px) {
+  .ros-talent-library .ros-talent-library-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .ros-talent-library .ros-split-primary {
+    --split-control-height: var(--control-height-touch);
+    --split-more-width: var(--control-height-touch);
+  }
+  .ros-talent-library .ros-person-actions,
+  .ros-talent-library .ros-person-actions .ui-action-bar__actions {
+    margin-inline-start: 0;
+    justify-content: flex-start;
+  }
+  .ros-talent-library .ros-library-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ros-talent-library .ros-talent-job-list > article {
+    flex-wrap: wrap;
+    padding-inline: 12px;
+  }
+  .ros-talent-library .ros-talent-job-actions {
+    margin-inline-start: auto;
+  }
+  .ros-talent-library .ros-talent-more > .ui-menu-trigger {
+    width: var(--control-height-touch);
+  }
+  .ros-talent-library :is(.ros-person-actions, .ros-talent-job-actions, .ros-talent-section-head) .ui-button,
+  .ros-talent-library .ros-talent-more > .ui-menu-trigger,
+  .ros-talent-library .ros-talent-filter .ui-choice-trigger,
+  .ros-talent-library .ros-library-search input,
+  .ros-talent-library .ros-library-groups > details > summary {
+    min-height: var(--control-height-touch);
+  }
+  .ros-talent-library .ros-library-search input {
+    font-size: 16px;
+  }
+  .ros-talent-library .ros-list-panel > .ui-pagination {
+    --pagination-control-size: var(--control-height-touch);
+    --pagination-page-width: var(--control-height-touch);
+  }
+}
+
+.ros-talent-library .ros-list-panel .ros-library-directory-heading { align-items: center; gap: var(--space-2); }
+.ros-talent-library .ros-list-panel .ros-split-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-shadow: none;
+  --split-control-height: 36px;
+  --split-more-width: var(--split-control-height);
+}
+.ros-talent-library .ros-list-panel .ros-split-primary > .ui-button:first-child,
+.ros-talent-library .ros-list-panel .ros-split-primary .ros-split-more .ui-menu-trigger,
+.ros-talent-library .ros-list-panel .ros-split-primary .ros-split-more.ui-button {
+  min-height: var(--split-control-height);
+  height: var(--split-control-height);
+  margin: 0;
+  border-radius: var(--radius-control);
+}
+.ros-talent-library .ros-list-panel .ros-split-primary .ros-split-more .ui-menu-trigger {
+  background: var(--tone-bg-surface);
+  color: var(--tone-ink);
+  border: 1px solid var(--tone-border);
+  box-shadow: var(--tone-control-thumb-shadow);
+}
+.ros-talent-library .ros-list-panel .ros-split-primary .ros-split-more .ui-menu-trigger:is(:hover, [aria-expanded=true]) {
+  background: var(--tone-bg-hover);
+  color: var(--tone-ink);
+}
+@media (min-width: 1024px) {
+  .ros-talent-library .ros-list-panel {
+    height: max(20rem, calc(100dvh - var(--app-topbar-height) - 10.5rem - var(--app-canvas-inset) * 2));
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+  .ros-talent-library .ros-list-panel > [data-motion-region] {
+    flex: 1 1 auto;
+    scroll-padding-block: var(--space-3);
+  }
+  .ros-talent-library .ros-list-panel > .ros-library-count {
+    border-top: 1px solid var(--tone-border);
+    padding: var(--space-3) var(--space-1) 0;
+  }
+}
+@media (max-width: 767px) {
+  .ros-talent-library .ros-list-panel .ros-split-primary { --split-control-height: var(--control-height-touch); }
+}

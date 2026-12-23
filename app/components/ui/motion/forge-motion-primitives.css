@@ -1,0 +1,845 @@
+/* FORGE HR OS 全站创意动效原语样式（严守纯 GPU 合成属性与语义色板） */
+
+/* 1. OdometerNumber 精密机械 0–9 纵向滚轮跳表数字 */
+.forge-odometer {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.forge-odometer,
+.forge-odometer :is(.forge-odometer__affix, .forge-odometer__sep, .forge-odometer__slot, .forge-odometer__value, .forge-odometer__strip),
+.forge-odometer__strip::before {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+.forge-odometer__slot {
+  position: relative;
+  display: inline-block;
+  height: 1.2em;
+  line-height: 1.2em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.forge-odometer__value {
+  display: inline-block;
+  opacity: 0;
+  user-select: text;
+}
+
+.forge-odometer__strip {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: block;
+  pointer-events: none;
+  transition: transform 680ms cubic-bezier(0.22, 1.18, 0.36, 1);
+  will-change: transform;
+}
+
+.forge-odometer__strip::before {
+  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+  white-space: pre;
+  display: block;
+  line-height: 1.2em;
+  text-align: center;
+}
+
+/* 2. SpotlightCard 暖陶径向聚光与真·3D 陶瓷视差 */
+.forge-spotlight-card {
+  position: relative;
+  isolation: isolate;
+  --spotlight-x: 50%;
+  --spotlight-y: 50%;
+  --spotlight-opacity: 0;
+  transition:
+    transform var(--motion-transition) var(--ease-ui),
+    box-shadow var(--motion-transition) var(--ease-ui),
+    border-color var(--motion-feedback) var(--ease-ui);
+}
+
+.forge-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--spotlight-opacity);
+  background: radial-gradient(
+    320px circle at var(--spotlight-x) var(--spotlight-y),
+    color-mix(in srgb, var(--hr-brand) 12%, transparent),
+    color-mix(in srgb, var(--hr-brand-soft) 18%, transparent) 42%,
+    transparent 72%
+  );
+  transition: opacity var(--motion-transition) var(--ease-ui);
+}
+
+.forge-spotlight-card--tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.forge-spotlight-card--tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  opacity: var(--spotlight-opacity);
+  mix-blend-mode: soft-light;
+  background: radial-gradient(
+    260px circle at var(--spotlight-x) var(--spotlight-y),
+    color-mix(in srgb, var(--hr-surface) 84%, transparent),
+    color-mix(in srgb, var(--hr-brand-soft) 58%, transparent) 45%,
+    transparent 72%
+  );
+  transition: opacity 220ms var(--ease-ui);
+}
+
+.forge-spotlight-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.forge-z-pop-1 {
+  transform: translateZ(16px);
+}
+
+.forge-z-pop-2 {
+  transform: translateZ(30px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .forge-spotlight-card[data-spotlight-active="true"] {
+    --spotlight-opacity: 1;
+  }
+
+  .forge-spotlight-card[data-lift="true"]:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: color-mix(in srgb, var(--hr-brand) 28%, var(--hr-border));
+  }
+}
+
+/* 3. HoverTrackList 列表弹簧悬浮游标 */
+.forge-hover-track {
+  position: relative;
+  isolation: isolate;
+}
+
+.forge-hover-track__pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: var(--radius-surface);
+  background: color-mix(in srgb, var(--hr-surface-hover) 82%, var(--hr-brand-soft));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hr-brand) 16%, transparent);
+  will-change: transform, opacity;
+}
+
+.forge-hover-track > :not(.forge-hover-track__pill) {
+  position: relative;
+  z-index: 1;
+}
+
+/* 5. ForgeStampButton 暖陶圆角胶囊长按微震落章 + ForgeSealMark 朱砂大章 */
+.forge-stamp-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-height-md);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-round);
+  border: 1px solid var(--hr-brand);
+  background: var(--hr-brand);
+  color: var(--hr-on-brand);
+  font: 700 var(--type-body)/1.3 var(--type-family-sans);
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color var(--motion-feedback) var(--ease-ui),
+    border-color var(--motion-feedback) var(--ease-ui),
+    color var(--motion-feedback) var(--ease-ui),
+    box-shadow var(--motion-feedback) var(--ease-ui),
+    transform var(--motion-feedback) var(--ease-ui);
+}
+
+.forge-stamp-btn:hover:not(:disabled, [aria-disabled="true"]) {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.forge-stamp-btn[data-tone="danger"] {
+  border-color: var(--hr-danger);
+  background: var(--hr-danger);
+  color: var(--hr-on-brand);
+}
+
+.forge-stamp-btn[data-size="small"] {
+  min-height: var(--control-height-sm);
+  padding: 0 var(--space-3);
+  font-size: var(--type-support);
+}
+
+.forge-stamp-btn:focus-visible {
+  outline: 2px solid var(--hr-focus);
+  outline-offset: 2px;
+}
+
+.forge-stamp-btn:disabled {
+  background: var(--hr-disabled-bg);
+  border-color: var(--hr-disabled-border);
+  color: var(--hr-disabled-text);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.forge-stamp-btn[aria-disabled="true"] { cursor: wait; }
+
+.forge-stamp-btn__fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transform-origin: left center;
+  background: linear-gradient(
+    90deg,
+    var(--hr-brand-active),
+    color-mix(in srgb, var(--hr-brand-hover) 72%, var(--hr-warning))
+  );
+  will-change: transform;
+}
+
+.forge-stamp-btn[data-retracting="true"] .forge-stamp-btn__fill {
+  transition: transform 240ms var(--ease-ui);
+}
+
+.forge-stamp-btn[data-tone="danger"] .forge-stamp-btn__fill {
+  background: linear-gradient(
+    90deg,
+    var(--hr-danger),
+    color-mix(in srgb, var(--hr-danger) 68%, var(--hr-brand))
+  );
+}
+
+.forge-stamp-btn[data-charging="true"] {
+  border-color: var(--hr-brand);
+  color: var(--hr-on-brand);
+  box-shadow: var(--shadow-brand);
+}
+
+.forge-stamp-btn.is-charging {
+  animation: forge-stamp-micro-shake 90ms linear infinite;
+}
+
+.forge-stamp-btn[data-stamped="true"] {
+  background: var(--hr-brand);
+  border-color: var(--hr-brand-hover);
+  color: var(--hr-on-brand);
+  box-shadow: var(--shadow-brand);
+}
+
+.forge-stamp-btn[data-tone="danger"][data-stamped="true"] {
+  background: var(--hr-danger);
+  border-color: var(--hr-danger);
+  color: var(--hr-on-brand);
+}
+
+.forge-stamp-btn__content {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  white-space: nowrap;
+}
+
+.forge-stamp-btn__seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-tag);
+  border: 1.5px solid color-mix(in srgb, var(--hr-on-brand) 78%, transparent);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  flex: none;
+}
+
+.forge-stamp-btn__label,
+.forge-stamp-btn__sizer {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.forge-stamp-btn__sizer { visibility: hidden; pointer-events: none; }
+.forge-stamp-btn__sizer::before { content: attr(data-label); }
+.forge-stamp-btn__sizer::after { content: attr(data-hint); }
+
+.forge-stamp-btn__hint,
+.forge-stamp-btn__sizer::after {
+  font-size: var(--type-label);
+  font-weight: 500;
+  opacity: 0.78;
+}
+
+@keyframes forge-stamp-micro-shake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-1.5px, 1px); }
+  50% { transform: translate(1.5px, -1px); }
+  75% { transform: translate(-1px, -1.5px); }
+}
+
+.forge-seal-mark {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  z-index: 5;
+  pointer-events: none;
+  padding: 4px 11px;
+  border: 2px solid var(--hr-brand);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--hr-brand-soft) 92%, var(--hr-surface));
+  color: var(--hr-brand);
+  font: 900 var(--type-label)/1.2 var(--type-family-sans);
+  letter-spacing: 0.12em;
+  box-shadow: var(--shadow-card);
+  white-space: nowrap;
+}
+
+.forge-seal-mark--slam {
+  animation: forge-seal-slam 400ms cubic-bezier(0.22, 1.26, 0.36, 1) forwards;
+}
+
+.forge-seal-mark--settled {
+  transform: rotate(-12deg);
+}
+
+@keyframes forge-seal-slam {
+  0% {
+    transform: scale(2.3) rotate(-22deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.92) rotate(-10deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-12deg);
+    opacity: 1;
+  }
+}
+
+/* 6. CeramicSkeleton -18° 暖石骨瓷斜光骨架屏 */
+.forge-skeleton-stack {
+  display: grid;
+  gap: var(--space-2);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.forge-skeleton-card-layout {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  align-self: stretch;
+  box-sizing: border-box;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-surface);
+  border: 1px solid var(--hr-border);
+  background: var(--hr-surface);
+}
+
+.forge-skeleton-card-layout__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.forge-skeleton-card-layout__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.forge-skeleton-list {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  align-self: stretch;
+  box-sizing: border-box;
+  gap: var(--space-3);
+}
+
+.forge-skeleton-list__row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-surface);
+  border: 1px solid var(--hr-border);
+  background: var(--hr-surface);
+}
+
+.forge-skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--hr-surface-hover) 78%, var(--hr-surface-subtle));
+}
+
+.forge-skeleton--line {
+  height: 14px;
+  width: 100%;
+}
+
+.forge-skeleton--line-short {
+  height: 14px;
+  width: 58%;
+}
+
+.forge-skeleton--card {
+  height: 116px;
+  border-radius: var(--radius-surface);
+}
+
+.forge-skeleton--circle {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: var(--radius-round);
+}
+
+.forge-skeleton--block {
+  height: 50px;
+}
+
+.forge-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--hr-surface) 86%, transparent),
+    color-mix(in srgb, var(--hr-brand-soft) 52%, transparent),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  animation: forge-ceramic-shimmer 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes forge-ceramic-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+/* 7. ForgeParticles 全局视口火花 & 局部粒子层 */
+.forge-spark-dot {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-round);
+  pointer-events: none;
+  z-index: 9999;
+  background: var(--hr-brand);
+  will-change: transform, opacity;
+}
+
+.forge-spark-dot[data-spark-tone="amber"] {
+  background: color-mix(in srgb, var(--hr-brand) 68%, var(--hr-warning));
+}
+
+.forge-spark-dot[data-spark-tone="gold"] {
+  background: var(--hr-warning);
+}
+
+.forge-spark-dot[data-spark-tone="emerald"] {
+  background: var(--hr-success);
+}
+
+.forge-spark-dot[data-spark-tone="mint"] {
+  background: color-mix(in srgb, var(--hr-success) 68%, var(--hr-surface));
+}
+
+.forge-particles-anchor {
+  position: relative;
+}
+
+.forge-particles-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 6;
+}
+
+.forge-particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-round);
+  background: var(--hr-brand);
+  will-change: transform, opacity;
+}
+
+.forge-particle[data-tone="emerald"] {
+  background: var(--hr-success);
+}
+
+.forge-particle[data-tone="gold"] {
+  background: var(--hr-warning);
+}
+
+.forge-particle[data-shape="diamond"] {
+  border-radius: 1.5px;
+}
+
+/* 8. 任职资格等级复用共享玻璃页签。 */
+.forge-gooey-tabs { display: inline-flex; max-width: 100%; }
+.forge-gooey-tabs .ui-tab { min-width: 46px; padding-inline: var(--space-3); }
+.forge-gooey-tabs .ui-tab .q-level-pill {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+}
+
+/* 9. 顶栏三列等距，行动舱面板相对胶囊居中。 */
+.forge-island-anchor {
+  position: relative;
+  z-index: calc(var(--z-overlay) - 1);
+  font: 400 var(--tone-text-base)/1.6 var(--tone-font-sans);
+  letter-spacing: var(--tone-tracking-body);
+}
+
+.forge-island {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+
+.forge-island .forge-island__head {
+  cursor: pointer;
+  min-height: 38px;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  .forge-island .forge-island__head { min-height: var(--control-height-touch); }
+}
+
+@container utility-header (width < 880px) {
+  .forge-island__head .forge-island__pulse { display: none; }
+}
+@container utility-header (width >= 880px) {
+  .forge-island-anchor[data-pulse] .forge-island__count { display: none; }
+}
+@media (width < 860px) {
+  .forge-island .forge-island__head { gap: var(--space-1); padding-inline: var(--space-2); }
+}
+
+.forge-island__head[aria-expanded="true"] > svg:last-child {
+  transform: rotate(180deg);
+}
+
+.forge-island__head > svg:last-child {
+  transition: transform var(--tone-dur-control) var(--tone-ease-out);
+}
+
+.forge-island__body {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  justify-self: center;
+  width: min(max(352px, 23em), calc(100vw - var(--space-6)));
+  max-height: calc(100dvh - var(--app-topbar-height) - var(--space-6));
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  overscroll-behavior: contain;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--tone-radius-lg);
+  opacity: 0;
+  transform: translateY(-4px) scale(.98);
+  transform-origin: top center;
+  transition: opacity var(--tone-dur-micro) var(--tone-ease-out), transform var(--tone-dur-control) var(--tone-ease-out);
+}
+
+.forge-island-anchor[data-open="true"] .forge-island__body {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  .forge-island-anchor[data-open="true"] .forge-island__body {
+    opacity: 0;
+    transform: translateY(-4px) scale(.98);
+  }
+}
+
+.forge-island__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-block: calc(-1 * var(--space-1));
+  color: var(--tone-ink);
+  font-size: var(--tone-text-caption);
+}
+
+.forge-island__tabs.ui-tabs > .forge-island__tab {
+  flex: 1 1 0;
+}
+
+.forge-island__scroll {
+  min-height: 0;
+  max-height: max(472px, 24em);
+  margin: calc(-1 * var(--space-1));
+  padding: var(--space-1);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+@media (height < 460px) {
+  .forge-island__body {
+    grid-template-rows: repeat(4, max-content);
+    overflow: auto;
+  }
+  .forge-island__scroll { max-height: none; overflow: visible; }
+}
+
+.forge-island__cards, .forge-island__actions {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.forge-island__cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  margin-block: var(--space-1) var(--space-2);
+}
+
+.forge-island__card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--hr-border);
+  border-radius: var(--radius-control);
+  background: var(--hr-surface-subtle);
+  color: var(--hr-text-secondary);
+  font-size: var(--type-label);
+  text-decoration: none;
+}
+
+.forge-island__cards:has(strong[data-long]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.forge-island__card strong {
+  color: var(--hr-text);
+  font-size: var(--type-title-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.forge-island__actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.forge-island__actions .forge-island__item {
+  border: 1px solid var(--hr-border);
+  font-weight: 600;
+}
+
+.forge-island__todo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--hr-border);
+}
+
+.forge-island__feedback {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--hr-success);
+  font-size: var(--type-support);
+}
+
+.forge-island__feedback[role="alert"] {
+  color: var(--hr-danger);
+}
+
+.forge-island__degraded {
+  margin-bottom: var(--space-2);
+}
+
+.forge-island__list {
+  display: grid;
+  gap: 2px;
+}
+
+.forge-island__list + .forge-island__list {
+  margin-top: var(--space-2);
+}
+
+.forge-island__group-label {
+  padding: var(--space-1) var(--space-2);
+  color: var(--hr-text-secondary);
+  font: 600 var(--type-label)/1.3 var(--type-family-sans);
+}
+
+.forge-island__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 7px var(--space-2);
+  min-height: var(--tone-control-h);
+  border-radius: var(--radius-control);
+  color: var(--hr-text);
+  text-decoration: none;
+  font-size: var(--type-support);
+}
+
+.forge-island :is(.forge-island__card, .forge-island__item):is(:hover, :focus-visible) {
+  background: var(--hr-brand-soft);
+  text-decoration: none;
+}
+
+.forge-island :is(.forge-island__card, .forge-island__item):focus-visible {
+  outline: 2px solid var(--hr-focus);
+  outline-offset: -2px;
+}
+
+.forge-island__item-title, .forge-island__item-meta {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.forge-island__item-title {
+  font-weight: 600;
+}
+
+.forge-island__item-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  max-width: 52%;
+  color: var(--hr-text-secondary);
+  font-size: var(--type-label);
+}
+
+.forge-island__body input::-webkit-search-cancel-button { appearance: none; }
+
+:is(.forge-island__offer, .forge-island__person) .forge-island__item-meta {
+  max-width: none;
+  justify-content: space-between;
+}
+
+.forge-island__item:is(.forge-island__offer, .forge-island__person) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+}
+
+.forge-island__item-meta svg {
+  flex: none;
+}
+
+.forge-island__empty {
+  margin: 0;
+  padding: var(--space-2);
+  color: var(--hr-text-secondary);
+  font-size: var(--type-support);
+}
+
+.forge-island__loading {
+  padding: var(--space-2);
+}
+
+@media (pointer: coarse) {
+  .forge-island__body :is(input, .ui-button, .forge-island__tab, .forge-island__item) { min-height: var(--control-height-touch); }
+  .forge-island__title .ui-icon-button { min-width: var(--control-height-touch); }
+}
+
+@media (width < 768px) {
+  .forge-island-anchor {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forge-island-anchor[data-open] :is(.forge-island__head, .forge-island__head > svg, .forge-island__body) { transition: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forge-odometer__strip,
+  .forge-spotlight-card,
+  .forge-spotlight-card::before,
+  .forge-spotlight-card::after,
+  .forge-stamp-btn,
+  .forge-stamp-btn[data-retracting="true"] .forge-stamp-btn__fill {
+    transition: none;
+  }
+
+  .forge-spotlight-card[data-lift="true"]:hover,
+  .forge-z-pop-1,
+  .forge-z-pop-2 {
+    transform: none;
+  }
+
+  .forge-stamp-btn.is-charging,
+  .forge-seal-mark--slam {
+    animation: none;
+  }
+
+  .forge-seal-mark--slam {
+    transform: rotate(-12deg);
+    opacity: 1;
+  }
+
+  .forge-skeleton::after {
+    animation: none;
+    opacity: 0;
+  }
+}

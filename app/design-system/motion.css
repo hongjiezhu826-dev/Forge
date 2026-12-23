@@ -1,0 +1,104 @@
+:where(button, a, [role="button"], input, select, textarea, summary) {
+  transition:
+    color var(--motion-feedback) var(--ease-swiss-snap),
+    background-color var(--motion-feedback) var(--ease-swiss-snap),
+    border-color var(--motion-feedback) var(--ease-swiss-snap),
+    opacity var(--motion-feedback) var(--ease-swiss-snap),
+    transform var(--motion-feedback) var(--ease-swiss-snap);
+}
+
+[data-motion="feedback"] {
+  transition:
+    opacity var(--motion-feedback) var(--ease-swiss-snap),
+    transform var(--motion-feedback) var(--ease-swiss-snap);
+}
+
+[data-motion="transition"] {
+  transition:
+    opacity var(--motion-transition) var(--ease-swiss-snap),
+    transform var(--motion-transition) var(--ease-swiss-snap);
+}
+
+[data-motion="immersive"] {
+  animation: forge-motion-immersive-in var(--motion-immersive) var(--ease-swiss-dramatic) both;
+}
+
+.ui-menu-surface {
+  transform-origin: var(--motion-origin, top right);
+  animation: forge-motion-menu-in var(--motion-feedback) var(--ease-swiss-snap) both;
+}
+
+.ui-menu-surface[data-align="start"] {
+  --motion-origin: top left;
+}
+
+.ui-menu-surface[data-motion="none"] {
+  animation: none;
+}
+
+[data-accessible-overlay-host="true"] > [role="presentation"] {
+  animation: forge-motion-backdrop-in var(--motion-feedback) var(--ease-swiss-snap) both;
+}
+
+[data-overlay-variant="dialog"] {
+  transform-origin: center;
+  animation: forge-motion-dialog-in var(--motion-transition) var(--ease-swiss-snap) both;
+}
+
+[data-overlay-variant="drawer"] {
+  transform-origin: right center;
+  animation: forge-motion-drawer-in calc(var(--motion-transition) + 40ms) var(--ease-swiss-spring) both;
+}
+
+@keyframes forge-confirm-check {
+  from { opacity: 0; transform: scale(.55); }
+  65% { opacity: 1; transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+
+@keyframes forge-motion-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes forge-motion-menu-in {
+  from { opacity: 0; transform: translateY(calc(var(--space-1) * -1)) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes forge-motion-dialog-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes forge-motion-drawer-in {
+  from { opacity: 0; transform: translateX(var(--ui-drawer-offset, 100%)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes forge-motion-immersive-in {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(var(--space-4)); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); }
+}
+
+@keyframes ui-skeleton-breathe {
+  from { opacity: 0.58; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  :where(button, a, [role="button"], input, select, textarea, summary),
+  [data-motion="feedback"],
+  [data-motion="transition"] { transition: none; }
+
+  [data-motion="immersive"],
+  [data-accessible-overlay-host="true"] > [role="presentation"],
+  .ui-menu-surface,
+  [data-overlay-variant="dialog"],
+  [data-overlay-variant="drawer"] {
+    animation: none;
+    transform: none;
+  }
+}

@@ -1,0 +1,6 @@
+public/live2d/** -text
+drizzle/*.sql text eol=lf
+worker-configuration.d.ts text eol=lf
+
+# Historical Sites metadata is retained for archaeology only, never release identity.
+.openai/hosting.json export-ignore

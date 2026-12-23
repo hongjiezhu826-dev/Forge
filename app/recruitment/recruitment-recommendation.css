@@ -1,0 +1,487 @@
+.ros-recommendation-dialog, .ros-recommendation-drawer, .ros-recommendation-page, .ros-recipient-picker-dialog { color: var(--color-ink); background: var(--color-surface); font-family: var(--type-family-sans); font-size: var(--type-body); line-height: var(--type-leading-body); }
+.ros-recommendation-dialog { width: min(900px, 100%); }
+.ros-recipient-picker-dialog { width: min(780px, 100%); }
+:is(.ros-recommendation-dialog, .ros-recommendation-drawer, .ros-recommendation-page, .ros-recipient-picker-dialog) * { box-sizing: border-box; }
+.ros-recommendation-page > header { display: flex; justify-content: space-between; align-items: start; gap: var(--space-4); }
+.ros-recommendation-page h1 { margin: 0; font-size: var(--type-title-sm); }
+.ros-recommendation-inputs, .ros-recommendation-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.ros-recommendation-inputs .ui-field { min-width: 0; }
+.ros-recommendation-inputs textarea, .ros-recommendation-recipients input[type="search"], .ros-recipient-picker-search input[type="search"] { width: 100%; min-width: 0; border: var(--line-hairline) solid var(--color-line); border-radius: var(--radius-control); color: var(--color-ink); background: var(--color-surface); padding: var(--space-3); font: inherit; }
+.ros-recommendation-inputs textarea { resize: vertical; }
+:is(.ros-recommendation-dialog, .ros-recommendation-drawer, .ros-recommendation-page, .ros-recipient-picker-dialog) :is(textarea, input, a):focus-visible { outline: var(--line-focus) solid var(--hr-focus); outline-offset: 2px; }
+.ros-recommendation-dialog :disabled { cursor: not-allowed; }
+.ros-recommendation-recipients { border: var(--line-hairline) solid var(--hr-border); border-radius: var(--radius-surface); padding: var(--space-4); margin: var(--space-5) 0 0; min-width: 0; }
+.ros-recommendation-recipients legend { padding-inline: var(--space-2); font-weight: 600; }
+.ros-recommendation-recipients small { margin-left: var(--space-2); font-weight: 400; color: var(--color-text-muted); }
+.ros-recipient-selector-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); }
+.ros-recipient-selected-list { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0 0 var(--space-3); padding: 0; }
+.ros-recipient-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 100%;
+  padding: 2px var(--space-1) 2px var(--space-3);
+  border: var(--line-hairline) solid var(--hr-border-strong);
+  border-radius: var(--radius-round);
+  background: var(--hr-surface-subtle);
+  color: var(--color-ink);
+  font-size: var(--type-support);
+}
+.ros-recipient-chip__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ros-recipient-chip .ros-recipient-chip__remove { min-width: 24px; min-height: 24px; padding: 0; border-radius: var(--radius-round); }
+.ros-recipient-picker-search { margin-bottom: var(--space-3); }
+.ros-recipient-picker-chosen { margin-bottom: var(--space-3); padding-bottom: var(--space-2); border-bottom: var(--line-hairline) solid var(--color-line); }
+.ros-recipient-picker-chosen .ros-recipient-selected-list { margin-bottom: 0; }
+.ros-recipient-picker-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-surface);
+  background: var(--hr-surface);
+  overflow: hidden;
+}
+.ros-recipient-picker-body.has-org-tree {
+  grid-template-columns: minmax(210px, 260px) minmax(0, 1fr);
+}
+.ros-recipient-org-tree {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-right: var(--line-hairline) solid var(--hr-border);
+  background: var(--hr-surface-subtle);
+}
+.ros-recipient-org-tree__head,
+.ros-recipient-picker-list__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--line-hairline) solid var(--hr-border);
+  font-size: var(--type-label);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.ros-recipient-picker-list__head > div { display: inline-flex; align-items: center; gap: var(--space-2); }
+.ros-recipient-picker-list__head small { font-weight: 500; font-variant-numeric: tabular-nums; }
+.ros-recipient-org-tree__scroll,
+.ros-recipient-picker-list__scroll {
+  max-height: min(360px, 46vh);
+  overflow-y: auto;
+  padding: var(--space-2);
+}
+.ros-recipient-tree-list { list-style: none; margin: 0; padding: 0; }
+.ros-recipient-tree-item { min-width: 0; }
+.ros-recipient-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding-left: calc(var(--tree-depth, 0) * 14px);
+}
+.ros-recipient-tree-row--root { padding-left: 0; }
+.ros-recipient-tree-toggle { flex: none; min-width: 24px; min-height: 28px; padding: 0; }
+.ros-recipient-tree-spacer { flex: none; width: 24px; height: 28px; }
+.ros-recipient-tree-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: flex-start;
+  min-height: 32px;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+}
+.ros-recipient-tree-btn .ui-button__label { width: 100%; min-width: 0; }
+.ros-recipient-tree-btn[aria-pressed="true"] {
+  background: var(--hr-selected-bg);
+  color: var(--hr-selected-text);
+  font-weight: 600;
+}
+.ros-recipient-tree-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+}
+.ros-recipient-tree-label svg { flex: none; opacity: 0.75; }
+.ros-recipient-tree-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; }
+.ros-recipient-tree-count { flex: none; font-size: var(--type-label); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.ros-recipient-tree-btn[aria-pressed="true"] .ros-recipient-tree-count { color: var(--hr-selected-text); }
+.ros-recipient-picker-list { display: flex; flex-direction: column; min-width: 0; background: var(--color-surface); }
+.ros-recipient-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2);
+  border-radius: var(--radius-control);
+  min-width: 0;
+}
+.ros-recipient-row:hover { background: var(--hr-surface-hover); }
+.ros-recipient-row .ui-selection { flex: 1 1 auto; min-width: 0; align-items: center; }
+.ros-recipient-row .ui-selection__copy { min-width: 0; overflow-wrap: anywhere; }
+.ros-recipient-row__dept {
+  flex: 0 1 42%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+  font-size: var(--type-label);
+  text-align: right;
+}
+.ros-recipient-picker-empty { margin: 0; padding: var(--space-6) var(--space-4); color: var(--color-text-muted); text-align: center; }
+.ros-recipient-picker-note { margin: var(--space-3) 0 0; }
+.ros-recommendation-file-options { display: grid; gap: var(--space-3); padding-block: var(--space-3); }
+.ros-recommendation-file-options .ui-selection { min-width: 0; align-items: start; }
+.ros-recommendation-file-options .ui-selection__copy { min-width: 0; overflow-wrap: anywhere; }
+.ros-recommendation-review-files { margin-block: var(--space-5); }
+.ros-recommendation-review-files h4 { margin: 0 0 var(--space-2); font: inherit; font-weight: 600; }
+.ros-recommendation-review-files ul { list-style: none; margin: 0; padding: 0; }
+.ros-recommendation-review-files li { display: flex; align-items: start; gap: var(--space-2); padding-block: var(--space-2); }
+.ros-recommendation-review-files li span { min-width: 0; overflow-wrap: anywhere; }
+.ros-recommendation-review-files svg, .ros-recommendation-review-files small { flex: 0 0 auto; }
+.ros-recommendation-review-files small { color: var(--color-text-muted); }
+.ros-recommendation-note { color: var(--color-text-muted); margin: 0 0 var(--space-4); }
+.ros-recommendation-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); padding-top: var(--space-4); }
+.ros-recommendation-dialog footer.ros-recommendation-actions { min-height: 0; align-items: center; justify-content: flex-end; margin-top: var(--space-4); padding: var(--space-4) 0 0; border-top: var(--line-hairline) solid var(--color-line); color: var(--color-ink); background: var(--color-surface); font: inherit; }
+.ros-recommendation-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.ros-recommendation-toolbar > .ui-tabs {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+}
+.ros-recommendation-history {
+  display: grid;
+  gap: var(--space-4);
+}
+.ros-recommendation-submitted { margin: 0; color: var(--hr-success); font-weight: 500; }
+.ros-recommendation-empty-note { margin: 0; color: var(--color-text-muted); font-size: var(--type-support); }
+.ros-recommendation-record .ros-recommendation-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: var(--space-4) 0 0;
+  gap: var(--space-3);
+}
+.ros-recommendation-record .ros-recommendation-fields > div {
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-control);
+  background: var(--hr-surface);
+}
+.ros-recommendation-record .ros-recommendation-fields > div[data-field="basicSituation"] {
+  background: var(--hr-surface-subtle);
+}
+.ros-recommendation-record .ros-recommendation-fields > div[data-field="strengths"] {
+  border-left: 3px solid color-mix(in srgb, var(--hr-success) 55%, var(--hr-border));
+}
+.ros-recommendation-record .ros-recommendation-fields > div[data-field="risks"] {
+  border-left: 3px solid color-mix(in srgb, var(--hr-warning) 60%, var(--hr-border));
+}
+.ros-recommendation-fields dt {
+  font-size: var(--type-support);
+  font-weight: 600;
+  color: var(--hr-text-secondary);
+  margin-bottom: var(--space-2);
+}
+.ros-recommendation-fields dd {
+  margin: 0;
+  color: var(--hr-text);
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ros-recommendation-record {
+  min-width: 0;
+  padding: var(--space-5);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-surface);
+  background: var(--hr-surface);
+  box-shadow: var(--shadow-card);
+}
+.ros-recommendation-drawer .ros-recommendation-record { margin: 0; }
+.ros-recommendation-record > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--line-hairline) solid var(--hr-border);
+}
+.ros-recommendation-record__identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.ros-recommendation-record__identity > div { min-width: 0; }
+.ros-recommendation-record__action { flex: none; }
+.ros-recommendation-record h3 { margin: 0; font-size: var(--type-title-sm); font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.ros-recommendation-record h4 { margin: 0 0 var(--space-2); font-size: var(--type-support); font-weight: 600; color: var(--hr-text-secondary); }
+.ros-recommendation-record > header p { margin: var(--space-1) 0 0; color: var(--color-text-muted); font-size: var(--type-support); overflow-wrap: anywhere; }
+.ros-recommendation-support {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: var(--line-hairline) solid var(--hr-border);
+}
+.ros-recommendation-docs-section {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  min-width: 0;
+}
+.ros-recommendation-docs-section > h4 { margin: 0; flex: none; }
+.ros-recommendation-doc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.ros-recommendation-doc-chips > li { min-width: 0; }
+.ros-recommendation-doc-chips a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  padding: var(--space-1) var(--space-3);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-control);
+  background: var(--hr-surface-subtle);
+  color: var(--hr-text);
+  font-size: var(--type-support);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color var(--motion-feedback) var(--ease-swiss-snap), border-color var(--motion-feedback) var(--ease-swiss-snap);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ros-recommendation-doc-chips a:hover {
+    background: var(--hr-surface-hover);
+    border-color: var(--hr-border-strong);
+  }
+}
+.ros-recommendation-recipients-section { min-width: 0; }
+.ros-recommendation-record ul { list-style: none; padding: 0; margin: 0; }
+.ros-recommendation-record a { display: inline-flex; max-width: 100%; align-items: center; gap: var(--space-2); color: var(--color-ink); overflow-wrap: anywhere; }
+.ros-recommendation-record a span { min-width: 0; }
+.ros-recommendation-record a svg { flex: 0 0 auto; }
+.ros-recommendation-deliveries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  align-items: start;
+  gap: var(--space-3);
+}
+.ros-recommendation-deliveries > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-control);
+  background: var(--hr-surface-subtle);
+}
+.ros-recommendation-delivery-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+}
+.ros-recommendation-record .ros-recommendation-recipient {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.ros-recommendation-delivery-time {
+  color: var(--color-text-muted);
+  font-size: var(--type-caption);
+  font-variant-numeric: tabular-nums;
+}
+.ros-recommendation-file-deliveries {
+  display: grid;
+  gap: var(--space-1);
+  width: 100%;
+  padding-top: var(--space-2);
+  border-top: var(--line-hairline) solid var(--hr-border);
+}
+.ros-recommendation-file-deliveries > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  font-size: var(--type-support);
+}
+.ros-recommendation-file-deliveries > li > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ros-recommendation-file-deliveries svg { flex: 0 0 auto; color: var(--hr-text-secondary); }
+.ros-recommendation-record .ros-recommendation-deliveries [data-status] {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-tag);
+  color: var(--hr-text-secondary);
+  background: var(--hr-surface-hover);
+  font-size: var(--type-label);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ros-recommendation-record .ros-recommendation-deliveries [data-status="sent"] { color: var(--hr-success); background: var(--hr-success-bg); }
+.ros-recommendation-record .ros-recommendation-deliveries :is([data-status="failed"], [data-status="uncertain"]) { color: var(--hr-warning); background: var(--hr-warning-bg); }
+.ros-recommendation-file-deliveries small {
+  grid-column: 1 / -1;
+  color: var(--color-text-muted);
+  font-size: var(--type-caption);
+  font-variant-numeric: tabular-nums;
+}
+:is(.ros-recommendation-dialog, .ros-recommendation-drawer, .ros-recommendation-page) .ros-recommendation-error {
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--hr-danger);
+  background: var(--hr-danger-bg);
+}
+.ros-recommendation-legacy { margin-top: var(--space-4); }
+.ros-recommendation-reply {
+  width: 100%;
+  min-width: 0;
+  padding-top: var(--space-2);
+  border-top: var(--line-hairline) solid var(--hr-border);
+}
+.ros-recommendation-reply-pending {
+  color: var(--color-text-muted);
+  font-size: var(--type-support);
+  font-weight: 500;
+}
+.ros-recommendation-reply-options, .ros-recommendation-reply-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.ros-recommendation-reply-options .ui-button[aria-pressed="true"] { border-color: var(--color-accent); color: var(--color-accent); background: var(--color-surface); }
+.ros-recommendation-reply-form { display: grid; gap: var(--space-3); margin-top: var(--space-4); min-width: 0; }
+.ros-recommendation-reply-form .ui-field { min-width: 0; }
+.ros-recommendation-reply-form textarea { width: 100%; min-width: 0; padding: var(--space-3); border: var(--line-hairline) solid var(--color-line); border-radius: var(--radius-control); color: var(--color-ink); background: var(--color-surface); font: inherit; resize: vertical; }
+.ros-recommendation-reply-form textarea:focus-visible { outline: var(--line-focus) solid var(--color-accent); outline-offset: 2px; }
+.ros-recommendation-reply-form .ros-recommendation-note { margin: 0; }
+.ros-recommendation-reply-result { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 600; }
+.ros-recommendation-reply-result[data-decision="arrange_interview"] { color: var(--hr-success); }
+.ros-recommendation-reply-details { margin: var(--space-3) 0 0; }
+.ros-recommendation-reply-details dt { color: var(--color-text-muted); margin-bottom: var(--space-1); }
+.ros-recommendation-reply-details dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.ros-recommendation-reply[data-intent="arrange_interview"] {
+  border-radius: var(--radius-surface);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--hr-success) 32%, transparent);
+}
+.ros-recommendation-reply[data-intent="not_suitable"] {
+  border-radius: var(--radius-surface);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--hr-border-strong) 60%, transparent);
+}
+.ros-match-coverage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ros-match-ring {
+  transform: rotate(-90deg);
+  flex: none;
+}
+.ros-match-ring__track {
+  fill: none;
+  stroke: var(--hr-border);
+  stroke-width: 3;
+}
+.ros-match-ring__fill {
+  fill: none;
+  stroke: var(--hr-brand);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.ros-extraction-report {
+  position: relative;
+  overflow: hidden;
+}
+.ros-extraction-beam {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--hr-brand), var(--hr-warning), transparent);
+  opacity: 0;
+  transform: translateY(-4px);
+  animation: ros-extraction-sweep 900ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+@keyframes ros-extraction-sweep {
+  0% { opacity: 0.9; transform: translateY(0); }
+  75% { opacity: 0.45; transform: translateY(140px); }
+  100% { opacity: 0; transform: translateY(200px); }
+}
+.ros-extraction-skills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-block: var(--space-2);
+}
+.ros-extraction-skills__label {
+  color: var(--hr-text-secondary);
+  font-size: var(--type-support);
+  font-weight: 600;
+}
+.ros-extraction-skills__tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ros-extraction-skill-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border: 1px solid color-mix(in srgb, var(--hr-brand) 22%, var(--hr-border));
+  border-radius: var(--radius-round);
+  background: var(--hr-brand-soft);
+  color: var(--hr-brand-hover);
+  font-size: var(--type-label);
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ros-extraction-beam { animation: none; display: none; }
+}
+.ros-recommendation-reply-time { font-size: var(--type-label); }
+.ros-recommendation-page { max-width: 960px; margin: auto; padding: var(--space-6); }
+@media (max-width: 767px) {
+  :is(.ros-recommendation-dialog, .ros-recommendation-drawer, .ros-recipient-picker-dialog) :is(.ui-button, .ui-tab) { min-height: var(--control-height-touch); }
+  .ros-recipient-chip .ros-recipient-chip__remove,
+  .ros-recipient-tree-toggle { min-height: 32px; }
+  .ros-recommendation-dialog .ros-recommendation-inputs,
+  .ros-recommendation-record .ros-recommendation-fields { grid-template-columns: minmax(0, 1fr); }
+  .ros-recipient-picker-body.has-org-tree { grid-template-columns: minmax(0, 1fr); }
+  .ros-recipient-org-tree { border-right: 0; border-bottom: var(--line-hairline) solid var(--hr-border); }
+  .ros-recipient-org-tree__scroll { max-height: 180px; }
+  .ros-recipient-picker-list__scroll { max-height: 260px; }
+  .ros-recipient-row { flex-wrap: wrap; gap: var(--space-1); }
+  .ros-recipient-row__dept { flex: 1 0 100%; padding-left: 28px; text-align: left; }
+  .ros-recommendation-record { padding: var(--space-4); }
+  .ros-recommendation-deliveries { grid-template-columns: minmax(0, 1fr); }
+  .ros-recommendation-page { padding: var(--space-4); }
+  .ros-recommendation-page > header { flex-wrap: wrap; }
+}

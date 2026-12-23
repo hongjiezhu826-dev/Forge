@@ -1,0 +1,34 @@
+.ros-offer-preparation {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  padding-block: var(--space-5);
+  border-bottom: var(--line-hairline) solid var(--color-line);
+  color: var(--color-ink);
+  background: var(--color-surface);
+}
+.ros-offer-preparation__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+}
+.ros-offer-preparation__controls .ui-field { flex: 1 1 200px; min-width: 0; }
+.ros-offer-preparation__result { display: grid; gap: var(--space-3); min-width: 0; }
+.ros-offer-preparation__fields { margin: 0; }
+.ros-offer-preparation__fields > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  border-bottom: var(--line-hairline) solid var(--color-line);
+}
+.ros-offer-preparation__fields dd { margin: 0; }
+.ros-offer-preparation__fields small { display: block; font-size: var(--type-support); }
+.ros-offer-preparation__result ul { margin: var(--space-2) 0; padding-left: var(--space-5); }
+.ros-offer-preparation__result li { padding-block: var(--space-1); }
+.ros-offer-preparation__result li span { display: block; }
+.ros-offer-preparation p, .ros-offer-preparation h4 { margin: 0; overflow-wrap: anywhere; }
+.ros-offer-preparation__fields, .ros-offer-preparation__result li { overflow-wrap: anywhere; }
+.ros-offer-preparation__note { font-size: var(--type-support); line-height: var(--type-leading-body); }
+.ros-offer-preparation__error { color: var(--color-project-urgent); }

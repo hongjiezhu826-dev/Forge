@@ -1,0 +1,31 @@
+ALTER TABLE `job_grade_frameworks` ADD COLUMN `sequence_type` text DEFAULT 'professional' NOT NULL
+  CHECK (`sequence_type` IN ('professional','management'));
+--> statement-breakpoint
+UPDATE `job_grade_frameworks`
+SET `sequence_type`='professional'
+WHERE `sequence_type`='' OR `sequence_type` IS NULL;
+--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS `job_grade_frameworks_sequence_status_idx`
+  ON `job_grade_frameworks` (`sequence_type`,`status`,`version`,`updated_at`);
+--> statement-breakpoint
+INSERT INTO `job_grade_frameworks`(
+  `id`,`name`,`source_file_ids`,`bands_payload`,`model_payload`,`status`,`version`,`created_by`,`created_at`,`updated_at`,`sequence_type`
+)
+SELECT
+  'JGF-professional-V1','专业序列职级矩阵','[]','[]',
+  '{"schemaVersion":"1","sequenceType":"professional","rows":[{"levelCode":"","title":"","maximumCents":null,"midpointCents":null,"minimumCents":null,"currency":"CNY","payPeriod":"monthly","qualificationLevelId":"","correspondingPositions":[],"status":"inactive","id":"PRO-12","gradeLabel":"12","sortOrder":1},{"levelCode":"","title":"","maximumCents":null,"midpointCents":null,"minimumCents":null,"currency":"CNY","payPeriod":"monthly","qualificationLevelId":"","correspondingPositions":[],"status":"inactive","id":"PRO-11","gradeLabel":"11","sortOrder":2},{"levelCode":"","title":"","maximumCents":null,"midpointCents":null,"minimumCents":null,"currency":"CNY","payPeriod":"monthly","qualificationLevelId":"","correspondingPositions":[],"status":"inactive","id":"PRO-10","gradeLabel":"10","sortOrder":3},{"id":"PRO-9","gradeLabel":"9","levelCode":"P7","title":"专家","maximumCents":4160000,"midpointCents":3120000,"minimumCents":2080000,"currency":"CNY","payPeriod":"monthly","qualificationLevelId":"PRO-QUAL-L5","correspondingPositions":[],"sortOrder":4,"status":"active"},{"id":"PRO-8","gradeLabel":"8","levelCode":"P6","title":"顾问","maximumCents":3080000,"midpointCents":2310000,"minimumCents":1540000,"currency":"CNY","payPeriod":"monthly","qualificationLevelId":"PRO-QUAL-L4","correspondingPositions":[],"sortOrder":5,"status":"active"},{"id":"PRO-7","gradeLabel":"7","levelCode":"P5","title":"师","maximumCents":2280000,"midpointCents":1710000,"minimumCents":1140000,"currency":"CNY","payPeriod":"monthly","qualificationLevelId":"PRO-QUAL-L3","correspondingPositions":[],"sortOrder":6,"status":"active"},{"id":"PRO-6","gradeLabel":"6","levelCode":"P4","title":"高级专员","maximumCents":1700000,"midpointCents":1268000,"minimumCents":850000,"currency":"CNY","payPeriod":"monthly","qualificationLevelId":"PRO-QUAL-L2","correspondingPositions":[],"sortOrder":7,"status":"active"},{"id":"PRO-5","gradeLabel":"5","levelCode":"P3","title":"专员","maximumCents":1300000,"midpointCents":975000,"minimumCents":650000,"currency":"CNY","payPeriod":"monthly","qualificationLevelId":"PRO-QUAL-L2","correspondingPositions":[],"sortOrder":8,"status":"active"},{"id":"PRO-4","gradeLabel":"4","levelCode":"P2","title":"助理专员","maximumCents":1000000,"midpointCents":750000,"minimumCents":500000,"currency":"CNY","payPeriod":"monthly","qualificationLevelId":"PRO-QUAL-L1","correspondingPositions":[],"sortOrder":9,"status":"active"},{"id":"PRO-3","gradeLabel":"3","levelCode":"P1","title":"实习生／管培生","maximumCents":800000,"midpointCents":600000,"minimumCents":400000,"currency":"CNY","payPeriod":"monthly","qualificationLevelId":"PRO-QUAL-L1","correspondingPositions":[],"sortOrder":10,"status":"active"},{"levelCode":"","title":"","maximumCents":null,"midpointCents":null,"minimumCents":null,"currency":"CNY","payPeriod":"monthly","qualificationLevelId":"","correspondingPositions":[],"status":"inactive","id":"PRO-2","gradeLabel":"2","sortOrder":11},{"levelCode":"","title":"","maximumCents":null,"midpointCents":null,"minimumCents":null,"currency":"CNY","payPeriod":"monthly","qualificationLevelId":"","correspondingPositions":[],"status":"inactive","id":"PRO-1","gradeLabel":"1","sortOrder":12}],"qualificationLevels":[{"id":"PRO-QUAL-L1","code":"L1","name":"基础","source":"qualification_reference","sourceVersion":"","sortOrder":1,"status":"active"},{"id":"PRO-QUAL-L2","code":"L2","name":"高级","source":"qualification_reference","sourceVersion":"","sortOrder":2,"status":"active"},{"id":"PRO-QUAL-L3","code":"L3","name":"专业","source":"qualification_reference","sourceVersion":"","sortOrder":3,"status":"active"},{"id":"PRO-QUAL-L4","code":"L4","name":"精深","source":"qualification_reference","sourceVersion":"","sortOrder":4,"status":"active"},{"id":"PRO-QUAL-L5","code":"L5","name":"专家","source":"qualification_reference","sourceVersion":"","sortOrder":5,"status":"active"}],"channels":[],"money":{"currency":"CNY","payPeriod":"monthly","asOfDate":"2026-08-30"}}',
+  'draft',1,'system-migration','2026-08-30T00:00:00.000Z','2026-08-30T00:00:00.000Z','professional'
+WHERE NOT EXISTS (
+  SELECT 1 FROM `job_grade_frameworks` WHERE `sequence_type`='professional'
+);
+--> statement-breakpoint
+INSERT INTO `job_grade_frameworks`(
+  `id`,`name`,`source_file_ids`,`bands_payload`,`model_payload`,`status`,`version`,`created_by`,`created_at`,`updated_at`,`sequence_type`
+)
+SELECT
+  'JGF-management-V1','管理序列职级矩阵','[]','[]',
+  '{"schemaVersion":"1","sequenceType":"management","rows":[],"qualificationLevels":[{"id":"MAN-QUAL-S1","code":"S1","name":"管理等级 1","source":"management_owned","sourceVersion":"management-seed/v1","sortOrder":1,"status":"active"},{"id":"MAN-QUAL-S2","code":"S2","name":"管理等级 2","source":"management_owned","sourceVersion":"management-seed/v1","sortOrder":2,"status":"active"},{"id":"MAN-QUAL-S3","code":"S3","name":"管理等级 3","source":"management_owned","sourceVersion":"management-seed/v1","sortOrder":3,"status":"active"},{"id":"MAN-QUAL-S4","code":"S4","name":"管理等级 4","source":"management_owned","sourceVersion":"management-seed/v1","sortOrder":4,"status":"active"},{"id":"MAN-QUAL-S5","code":"S5","name":"管理等级 5","source":"management_owned","sourceVersion":"management-seed/v1","sortOrder":5,"status":"active"}],"channels":[],"money":{"currency":"CNY","payPeriod":"monthly","asOfDate":"2026-08-30"}}',
+  'draft',1,'system-migration','2026-08-30T00:00:00.000Z','2026-08-30T00:00:00.000Z','management'
+WHERE NOT EXISTS (
+  SELECT 1 FROM `job_grade_frameworks` WHERE `sequence_type`='management'
+);

@@ -1,0 +1,211 @@
+/* Shared route adapters for the Forge workspace. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+:where(.profile-page, .knowledge-page, .knowledge-hub-page, .messages-page, .specialist-page, .rookie-page, .quickstart-page, .ops-shell, .workbench) { background: var(--color-canvas); background-image: none; }
+:where(.site-header, .profile-header, .projects-header, .knowledge-header, .knowledge-hub-header, .messages-header, .specialist-header, .start-header, .qs-topbar, .ros-header) { min-height: 56px; padding: 8px 24px; border-bottom: 1px solid var(--color-line); background: var(--color-surface); box-shadow: none; }
+:where(.profile-hero, .knowledge-hero, .knowledge-hub-hero, .messages-hero, .specialist-hero, .my-forge-hero, .account-hero) { padding: 20px 24px; border-bottom: 1px solid var(--color-line); color: var(--color-ink); background: var(--color-canvas); }
+:where(.profile-hero, .knowledge-hero, .knowledge-hub-hero, .messages-hero, .specialist-hero, .my-forge-hero, .account-hero, .start-hero) h1 { margin: 0; font-size: var(--type-title-lg); font-weight: 600; line-height: 1.35; letter-spacing: 0; }
+:where(.profile-card, .knowledge-panel, .message-work-card, .message-console, .quickstart-board, .quickstart-result, .rookie-panel, .specialist-panel, .account-panel) { border: 1px solid var(--color-line); background: var(--color-surface); box-shadow: var(--shadow-card); border-radius: var(--radius-surface); }
+:where(input, select, textarea):where(:not(.ui-field__control, .ui-form-scope *, .tone-choice-search, .tone-field-surface, .tone-input-focus)) { border-color: var(--hr-control-border); border-radius: var(--radius-control); background-color: var(--color-surface); }
+:where(input, select, textarea):where(:not(.ui-field__control, .ui-form-scope *, .tone-choice-search, .tone-field-surface, .tone-input-focus)):focus-visible { outline: 2px solid var(--hr-focus); outline-offset: 2px; }
+:where(button, [role="button"], a, summary) { touch-action: manipulation; }
+:where(.people-section-title svg, .people-section-title) { color: var(--color-ink); }
+.workbench { --wb-paper: var(--color-canvas); --wb-ink: var(--color-ink); --wb-muted: var(--color-text-muted); --wb-line: var(--color-line); --wb-orange: var(--color-accent); --wb-orange-deep: var(--color-accent-deep); --wb-black: var(--color-ink); --wb-green: var(--color-success); }
+.ops-shell { --ops-orange: var(--color-accent); --ops-dark: var(--color-ink); --ops-line: var(--color-line); --ops-paper: var(--color-surface); --ops-muted: var(--color-text-muted); }
+.ui-page-shell .ui-page-shell__eyebrow, .ui-section-header__index, .ui-section-header__eyebrow { display: none; }
+.ui-page-shell[data-density] .ui-page-shell__header { padding: var(--page-shell-header-padding); }
+.ui-page-shell__header [data-slot="page-header-row"] {
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.ui-page-shell__header .ui-page-shell__heading {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.ui-page-shell__header .ui-page-shell__actions {
+  flex-shrink: 1;
+  align-items: center;
+}
+@media (max-width: 767px) {
+  .ui-page-shell__header .ui-page-shell__actions:has(> :nth-child(2)) {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+  .ui-page-shell__header .ui-page-shell__actions:has(> :nth-child(2)) > .ui-button:not(.ui-icon-button) {
+    flex: 1 1 auto;
+  }
+}
+.ui-section-header { grid-template-columns: minmax(0, 1fr) auto; }
+.ui-section-header__copy h2 { font-size: var(--type-title-sm); font-weight: 600; line-height: 1.4; }
+.ui-page-shell .ui-page-shell__breadcrumbs {
+  min-width: 0;
+  max-width: 100%;
+  gap: var(--tone-space-1);
+  color: var(--tone-ink-secondary);
+  font-size: var(--tone-text-sm);
+}
+.ui-page-shell__breadcrumbs > [aria-current="page"] { color: var(--tone-ink); font-weight: 500; }
+.ui-page-shell__breadcrumbs > a {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--tone-radius-sm);
+  min-height: var(--tone-control-h-sm);
+}
+.ui-page-shell__breadcrumbs > a:focus-visible { outline-offset: -2px; }
+@media (min-width: 768px) {
+  body:has(.global-utility-crumbs) .ui-page-shell__breadcrumbs { display: none; }
+}
+@media (max-width: 1023px) {
+  .ui-page-shell .ui-page-shell__breadcrumbs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: var(--space-1);
+    scrollbar-width: none;
+  }
+  .ui-page-shell__breadcrumbs > * { flex: none; white-space: nowrap; }
+  .ui-page-shell__breadcrumbs > a { min-height: 44px; }
+}
+.ui-page-shell__breadcrumbs > a:hover { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; }
+/* Keep the original name and geometry accessible under the Tone loading indicator. */
+.ui-button[data-loading="true"] .tone-btn-label { visibility: visible; opacity: 0; }
+.ui-button[data-status="success"] { box-shadow: inset 0 calc(var(--line-emphasis) * -1) 0 var(--color-success); }
+.ui-button[data-status="error"] { box-shadow: inset 0 calc(var(--line-emphasis) * -1) 0 var(--color-state-danger); }
+.ui-button.tone-focus:focus-visible { box-shadow: var(--tone-shadow-focus); }
+.ui-icon-button[data-tone="danger"] { color: var(--hr-danger); }
+.ui-tab:focus-visible { outline-color: var(--hr-focus); }
+.ui-data-table td[data-align="right"] { font-variant-numeric: tabular-nums; }
+.today-page .today-task-summary strong { font-size: var(--tone-text-caption); }
+.today-page .today-project-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.today-page .people-section { margin-bottom: 20px; }
+.today-work-starts { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0; }
+.today-start-guidance { margin-top: 16px; padding: 12px 16px; border: 1px solid var(--color-line); border-radius: var(--radius-surface); background: var(--color-surface); }
+.today-start-guidance summary { cursor: pointer; font-weight: 500; }
+@media (max-width: 1180px) {
+  .ui-page-shell { padding: 16px; }
+  :where(.site-header, .profile-header, .projects-header, .knowledge-header, .knowledge-hub-header, .messages-header, .specialist-header, .start-header, .qs-topbar, .ros-header) { padding-inline: 16px; }
+}
+@media (pointer: coarse) {
+  .ui-button, .ui-tab, .ui-field__control, .ui-form-scope :where(input, select), .ui-pagination button { min-height: 44px; }
+  .ui-tabs.ui-tabs--underline .ui-tab { min-height: 44px; }
+  .ui-pagination { --space-control: 44px; }
+}
+
+.record-change-value, .administration-stock { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-site-motion="smooth"][data-site-input="pointer"] :is(.global-app-link, .employee-row, .message-directory .ui-button[aria-pressed], .ui-menu-item) {
+    transition: background-color var(--motion-feedback) ease, color var(--motion-feedback) ease;
+  }
+}
+@media (forced-colors: active) {
+  .ui-status-tag { outline: 1px solid CanvasText; outline-offset: -1px; }
+}
+
+/* The outer field owns focus feedback when an icon and a text input share a border. */
+html body .ui-search-field:focus-within {
+  outline: none;
+  border-color: var(--hr-text-secondary);
+  box-shadow: none;
+}
+html body .ui-search-field input:focus,
+html body .ui-search-field input:focus-visible {
+  border: 0;
+  border-radius: 0;
+  outline: none;
+}
+html:not([data-focus-input="pointer"]) body .ui-search-field:has(input:focus-visible) {
+  outline: 2px solid var(--hr-focus);
+  outline-offset: -2px;
+}
+@media (forced-colors: active) {
+  html body .ui-search-field:has(input:focus) { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+
+html[data-focus-input="pointer"] body button.ui-choice-trigger:focus-visible { outline: none; box-shadow: none; border-color: var(--hr-control-border); }
+html[data-focus-input="keyboard"] body button.ui-choice-trigger:focus-visible { outline: 2px solid var(--hr-focus); outline-offset: -2px; box-shadow: none; }
+
+/* A keyboard ring sits on the field edge. Mouse editing leaves the caret and the normal border. */
+html[data-focus-input="pointer"] body :where(input:not([type="checkbox"],[type="radio"],[type="range"],[type="file"],[type="submit"],[type="button"]),textarea,select):not(:where(.ui-search-field *, .ui-field__control, .tone-choice-search, .ui-form-scope *, [aria-invalid="true"])):focus-visible {
+  outline:none; box-shadow:none; border-color:var(--hr-text-secondary);
+}
+html[data-focus-input="keyboard"] body :where(input:not([type="checkbox"],[type="radio"],[type="range"],[type="file"]),textarea,select):not(:where(.ui-search-field *, .ui-field__control, .tone-choice-search, .ui-form-scope *)):focus-visible {
+  outline:2px solid var(--hr-focus); outline-offset:-2px; box-shadow:none;
+}
+
+/* Shared prose and original-document surfaces used across the workspace. */
+.editorial-prose,
+.editorial-prose :where(p, li, dd) { line-height: 1.7; overflow-wrap: anywhere; }
+.editorial-prose :is(blockquote, .assessment-chapter-lead, .assessment-takeaway),
+.method-page .principle-statement blockquote {
+  margin-inline: 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--hr-brand);
+  background: var(--hr-surface-subtle);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+}
+.editorial-prose blockquote > :last-child { margin-block-end: 0; }
+.editorial-prose :not(pre) > code {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--hr-surface-hover);
+  color: var(--hr-text);
+  overflow-wrap: anywhere;
+}
+:is(.ros-source-panel, .ros-source-dialog) .ros-source-canvas {
+  min-width: 0;
+  padding: clamp(var(--space-3), 2vw, var(--space-6));
+  border-radius: var(--radius-surface);
+  background: var(--hr-surface-subtle);
+}
+:is(.ros-source-panel, .ros-source-dialog) .ros-source-canvas :is(canvas, img) {
+  background: var(--hr-surface);
+  box-shadow: var(--shadow-card);
+}
+.ui-page-shell .attachment-governance :is(.ui-data-table-wrap, .ui-data-table tbody tr) {
+  font-variant-numeric: tabular-nums;
+}
+@media screen and (max-width: 767px) {
+  .ui-page-shell .attachment-governance .ui-data-table tbody tr { background: var(--hr-surface-subtle); }
+}
+
+@media print {
+  :is(.global-app-nav, .global-utility-bar, .global-app-mobile-bar, .ai-run-dock, .ui-toast-viewport, .assessment-reading-toolbar) { display: none; }
+  html, body { width: auto; min-width: 0; height: auto; overflow: visible; }
+  body {
+    --app-canvas-inset: 0px;
+    --shadow-card: none;
+    --shadow-card-hover: none;
+    --shadow-canvas: none;
+    --shadow-overlay: none;
+    --radius-surface: 0px;
+    --radius-sheet: 0px;
+  }
+  body main.ui-page-shell[data-density],
+  body :is(.access-state, .login-page) {
+    width: auto;
+    min-height: 0;
+    max-height: none;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--hr-surface);
+    box-shadow: none;
+    overflow: visible;
+  }
+  body :is(.ui-page-shell__state, .message-console, .message-split, .message-stream, .ui-data-table-wrap, .editorial-prose, .assessment-reading, .ros-source-canvas, .ui-overlay-body) {
+    max-height: none;
+    height: auto;
+    overflow: visible;
+  }
+  body .messages-shell :is(.ui-page-shell__state, .message-console, .message-split, .message-conversation, .message-stream) {
+    display: block;
+  }
+  body .messages-shell .message-split > .ui-split-pane__sidebar { display: none; }
+  body :is(.assessment-reading, .assessment-prose, .assistant-result__answer, .knowledge-route-stack) {
+    display: block;
+  }
+}

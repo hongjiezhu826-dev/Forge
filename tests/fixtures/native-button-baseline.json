@@ -1,0 +1,15 @@
+{
+  "app/admin/employees/EmployeeArchive.tsx": 1,
+  "app/admin/users/AccountGovernance.tsx": 4,
+  "app/administration/ManagementPanel.tsx": 1,
+  "app/administration/RecordsPanel.tsx": 1,
+  "app/ai/AiRequestDock.tsx": 2,
+  "app/ai/AiRunDock.tsx": 2,
+  "app/ai/ContextualQa.tsx": 3,
+  "app/ai/ThinkingProcess.tsx": 1,
+  "app/navigation/GlobalAppNavigation.tsx": 4,
+  "app/navigation/GlobalUtilityBar.tsx": 5,
+  "app/projects/ProjectStakeholders.tsx": 1,
+  "app/recruitment/RecruitmentDailyPanels.tsx": 2,
+  "app/recruitment/RecruitmentPositionTable.tsx": 1
+}

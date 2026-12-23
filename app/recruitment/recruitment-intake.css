@@ -1,0 +1,72 @@
+.ros-intake-dialog .ui-overlay-body, .ros-intake-dialog form { display: grid; align-content: start; gap: var(--space-4); }
+.ros-intake-dialog p { margin: 0; line-height: var(--type-leading-body); overflow-wrap: anywhere; }
+.ros-intake-qr { margin: 0; display: grid; justify-items: center; gap: var(--space-2); }
+.ros-intake-qr svg { width: 240px; height: 240px; max-width: 100%; }
+.ros-intake-qr figcaption { font-size: var(--type-support); }
+.ros-registration {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: var(--line-hairline) solid var(--color-line);
+  font-size: var(--type-body-lg);
+  line-height: var(--type-leading-body);
+}
+.ros-registration > .ui-section-header {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+.ros-registration .ui-section-header__copy h3 {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.ros-registration .ui-section-header__description {
+  margin: var(--space-3) 0 0;
+  font-size: var(--type-body);
+  line-height: var(--type-leading-body);
+  overflow-wrap: anywhere;
+}
+.ros-registration dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--space-3) var(--space-5);
+  margin: var(--space-5) 0;
+}
+.ros-registration dt {
+  color: var(--color-ink);
+  font-size: var(--type-body);
+  line-height: var(--type-leading-body);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.ros-registration dd {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--type-body-lg);
+  line-height: var(--type-leading-body);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.ros-registration details {
+  padding-block: var(--space-4);
+  border-top: var(--line-hairline) solid var(--color-line);
+}
+.ros-registration summary {
+  min-height: var(--space-control);
+  padding-block: var(--space-2);
+  font-size: var(--type-body-lg);
+  line-height: var(--type-leading-body);
+  font-weight: 600;
+  cursor: pointer;
+}
+.ros-registration dl + dl {
+  padding-top: var(--space-4);
+  border-top: var(--line-hairline) solid var(--color-line);
+}
+.ros-registration p {
+  font-size: var(--type-body);
+  line-height: var(--type-leading-body);
+}
+.ros-registration-signature { display: block; max-width: 100%; height: auto; }
+.ros-registration-photo { display: grid; justify-items: start; gap: var(--space-3); margin-block: var(--space-4); }
+.ros-registration-photo img { display: block; max-width: 180px; height: 240px; object-fit: contain; }
+/* Explicit action groups keep matching paper-white controls after copy cleanup. */

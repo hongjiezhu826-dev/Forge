@@ -1,0 +1,79 @@
+@media (max-width: 1023px) {
+  html, body { min-width: 0; overflow-x: clip; }
+  body { --app-canvas-inset: 0px; }
+  .desktop-product > main { min-width: 0; }
+  .ui-overlay-backdrop { grid-template-columns: minmax(0, 1fr); padding: max(var(--space-3), env(safe-area-inset-top)) max(var(--space-3), env(safe-area-inset-right)) max(var(--space-3), env(safe-area-inset-bottom)) max(var(--space-3), env(safe-area-inset-left)); }
+  .ui-dialog, .ui-drawer { min-width: 0; max-width: 100%; }
+  .ui-dialog { max-height: calc(100dvh - var(--space-6)); }
+  .ui-drawer:where(:not([data-overlay-size])) { width: min(760px, 100%); }
+  .ui-dialog > *, .ui-drawer > * { min-width: 0; }
+  .access-state { min-height: 60dvh; padding: var(--space-4); }
+  .access-state-card { min-width: 0; padding: var(--space-5); }
+  .access-read-only-banner { flex-wrap: wrap; }
+}
+@media (max-width: 767px) {
+  .ui-toast .ui-toast__close { min-width: var(--control-height-touch); min-height: var(--control-height-touch); }
+  .ui-overlay-header__close.ui-icon-button { width: var(--control-height-touch); min-height: var(--control-height-touch); }
+  .ui-overlay-backdrop.ui-overlay-backdrop--sheet { align-items: end; padding: 0; }
+  .ui-overlay-backdrop.ui-overlay-backdrop--sheet > :is(.ui-dialog, .ui-drawer):where(:not(.ui-drawer--left)) {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: 100%;
+    max-height: min(92dvh, calc(var(--ui-form-visible-height, 100dvh - var(--tone-keyboard-inset)) - env(safe-area-inset-top)));
+    border-radius: var(--tone-radius-xl) var(--tone-radius-xl) 0 0;
+  }
+  .ui-overlay-backdrop--sheet > .ui-drawer:not(.ui-drawer--left, [data-overlay-size="wide"], [data-overlay-size="xl"]) { height: auto; }
+  .ui-overlay-backdrop--sheet > :is(.ui-dialog, .ui-drawer):not(.ui-drawer--left, [data-overlay-size="lg"], [data-overlay-size="wide"], [data-overlay-size="xl"])::after {
+    position: absolute;
+    inset: var(--space-2) 0 auto;
+    width: var(--tone-sheet-handle-w);
+    height: var(--tone-sheet-handle-h);
+    margin-inline: auto;
+    border-radius: var(--radius-round);
+    background: var(--tone-border-strong);
+    pointer-events: none;
+    content: "";
+  }
+  .ui-overlay-backdrop.ui-overlay-backdrop--sheet > :is([data-overlay-size="wide"], [data-overlay-size="xl"], [data-overlay-size="lg"]) {
+    height: 100dvh;
+    max-height: calc(var(--ui-form-visible-height, 100dvh - var(--tone-keyboard-inset)));
+    border-radius: 0;
+  }
+  .ui-overlay-backdrop--sheet > :is(.ui-dialog, .ui-drawer):not(:has(> :is(.ui-overlay-header, .ui-overlay-body, .ui-overlay-footer, .ui-drawer-sub-view))) {
+    padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  }
+  .ui-overlay-backdrop--sheet :is(.ui-dialog, .ui-drawer, .ui-drawer-sub-view):has(> .ui-overlay-body):not(:has(> .ui-overlay-footer)) {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .ui-overlay-backdrop--sheet :is(.ui-overlay-header, .ui-overlay-body, .ui-overlay-footer) {
+    padding-left: max(var(--space-4), env(safe-area-inset-left));
+    padding-right: max(var(--space-4), env(safe-area-inset-right));
+  }
+  .ui-overlay-backdrop--sheet .ui-overlay-header__copy h2 {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .ui-overlay-backdrop--sheet > :is([data-overlay-size="lg"], [data-overlay-size="wide"], [data-overlay-size="xl"]) .ui-overlay-header {
+    padding-top: max(18px, env(safe-area-inset-top));
+  }
+  .ui-overlay-footer { padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  .ui-popover-surface { max-width: calc(100vw - 24px); max-height: 55dvh; overflow: auto; overscroll-behavior: contain; }
+}
+@media (max-width: 480px) {
+  .ui-overlay-footer .ui-action-bar__actions { flex: 1 1 auto; }
+  .ui-overlay-footer > .ui-button, .ui-overlay-footer .ui-action-bar__actions > .ui-button { flex: 1 1 0; min-width: max-content; }
+}
+@media (max-width: 767px), (max-width: 1023px) and (pointer: coarse) {
+  .ui-button, .ui-icon-button, .ui-menu-trigger, .ui-tab, .ui-disclosure__trigger, details > summary {
+    min-height: var(--control-height-touch);
+    min-width: var(--control-height-touch);
+  }
+  details > summary { align-content: center; }
+}
+@media (max-width: 767px), (max-width: 1023px) and (pointer: coarse) {
+  html body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) { font-size: max(16px, 1em); }
+  .ui-selection { min-height: var(--control-height-touch); }
+}

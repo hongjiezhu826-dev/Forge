@@ -1,0 +1,104 @@
+.leave-balance-page {
+  background: var(--hr-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.leave-balance-page .leave-snapshot-layout,
+.leave-balance-page .leave-snapshot-archive {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-4);
+}
+
+.leave-balance-page .leave-snapshot-layout { gap: var(--space-6); }
+
+.leave-balance-page .leave-snapshot-card {
+  min-width: 0;
+  border: 1px solid var(--hr-border);
+  border-radius: var(--radius-surface);
+  background: var(--hr-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.leave-balance-page .leave-snapshot-card > :is(.ui-section-header, h3) {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-surface) var(--radius-surface) 0 0;
+  background: var(--hr-surface-subtle);
+}
+
+.leave-balance-page .leave-snapshot-archive > .ui-section-header { border: 0; }
+.leave-balance-page .leave-snapshot-card .ui-status-tag { border-color: transparent; }
+.leave-balance-page .leave-snapshot-card .ui-status-tag[data-status="neutral"] {
+  background: var(--hr-surface-hover);
+}
+
+.leave-balance-page .leave-snapshot-metadata {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--space-3) var(--space-5);
+  margin: 0;
+  padding: var(--space-4);
+}
+
+.leave-balance-page .leave-snapshot-metadata > div { min-width: 0; }
+
+.leave-balance-page .leave-snapshot-metadata dt {
+  color: var(--hr-text-secondary);
+  font-size: 13px;
+}
+
+.leave-balance-page .leave-snapshot-metadata dd {
+  margin: var(--space-1) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.leave-balance-page .leave-snapshot-fill-track {
+  height: 6px;
+  margin: 0 var(--space-4) var(--space-4);
+  overflow: hidden;
+  border-radius: var(--radius-round);
+  background: var(--hr-surface-hover);
+}
+
+.leave-balance-page .leave-snapshot-fill-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--hr-brand), var(--hr-success));
+}
+
+.leave-balance-page .leave-snapshot-history {
+  display: grid;
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.leave-balance-page .leave-snapshot-empty {
+  margin: 0;
+  padding: var(--space-4);
+  color: var(--hr-text-secondary);
+}
+
+.leave-upload-dialog .leave-upload-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767px) {
+  .leave-balance-page .leave-snapshot-metadata { grid-template-columns: minmax(0, 1fr); }
+  .leave-balance-page .leave-snapshot-card > .ui-section-header .ui-section-header__actions { justify-content: flex-start; }
+}
+
+.leave-upload-dialog .leave-upload-fields input {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 44px;
+  width: 100%;
+}

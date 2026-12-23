@@ -1,0 +1,224 @@
+.ros-feedback-drawer .ros-eval-form,
+.ros-eval-dimensions,
+.ros-eval-dimension,
+.ros-eval-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: var(--space-4);
+}
+
+.ros-feedback-drawer .ros-eval-form {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ros-eval-form textarea {
+  min-height: calc(2lh + var(--space-5) + 2px);
+  scroll-margin-block: var(--space-4);
+}
+
+.ros-eval-summary,
+.ros-eval-dimension,
+.ros-eval-detail__summary,
+.ros-eval-detail__item,
+.ros-eval-detail__note {
+  padding: var(--space-4);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-surface);
+  background: var(--hr-surface);
+}
+
+.ros-eval-summary {
+  display: grid;
+  gap: var(--space-2);
+  background: var(--hr-surface-subtle);
+}
+
+.ros-eval-summary__progress,
+.ros-eval-dimension__head,
+.ros-eval-detail__summary,
+.ros-eval-detail__item > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.ros-eval-summary__scale {
+  line-height: 1.8;
+  text-wrap: balance;
+  color: var(--hr-text-secondary);
+  font-size: 0.875rem;
+}
+
+.ros-eval-summary__scale > span {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ros-eval-summary__scale > span:not(:last-child) {
+  margin-inline-end: var(--space-3);
+}
+
+.ros-eval-dimensions > h3,
+.ros-eval-dimension__head h4,
+.ros-eval-detail__item h5,
+.ros-eval-detail__note h5 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--hr-text);
+}
+
+.ros-eval-dimension {
+  container-type: inline-size;
+  gap: var(--space-3);
+}
+
+.ros-eval-dimension__head h4 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ros-eval-dimension__head h4 > span {
+  font: 500 0.875rem/1 var(--type-family-mono);
+  color: var(--hr-text-secondary);
+}
+
+.ros-eval-dimension__head h4 > b {
+  color: var(--hr-danger);
+}
+
+.ros-eval-scale {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.ros-eval-scale .ui-button.ros-eval-score-btn {
+  min-width: 0;
+  padding-inline: var(--space-1);
+}
+
+@container (width < 42rem) {
+  .ros-eval-scale .ros-eval-score-description {
+    display: none;
+  }
+
+  .ros-eval-scale .ui-button.ros-eval-score-btn {
+    min-height: 44px;
+  }
+}
+
+.ros-eval-detail__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: var(--space-3);
+}
+
+.ros-eval-detail__item,
+.ros-eval-detail__note {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+.ros-eval-detail__item p,
+.ros-eval-detail__note p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--hr-text);
+}
+
+@media (max-width: 767px) {
+  .ros-feedback-drawer .ros-eval-form,
+  .ros-eval-dimensions {
+    gap: var(--space-3);
+  }
+
+  .ros-eval-form textarea {
+    min-height: calc(2lh + var(--space-4));
+  }
+
+  .ros-eval-summary,
+  .ros-eval-dimension,
+  .ros-eval-detail__item,
+  .ros-eval-detail__note,
+  .ros-eval-detail__summary {
+    padding: var(--space-3);
+  }
+
+  .ros-eval-summary__scale {
+    font-size: max(14px, 0.875rem);
+  }
+
+  .ros-eval-scale {
+    gap: min(2cqi, var(--space-2));
+  }
+
+  .ros-feedback-drawer select,
+  .ros-eval-scale .ui-button.ros-eval-score-btn {
+    min-height: 44px;
+  }
+}
+
+.ros-feedback-drawer .ros-eval-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  line-height: 1.5;
+  font-size: var(--tone-text-base);
+  overflow-wrap: anywhere;
+}
+.ros-eval-context strong { color: var(--tone-ink); }
+.ros-eval-context span:last-child {
+  flex-basis: 100%;
+  color: var(--tone-ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ros-feedback-drawer .ros-eval-summary {
+  background: var(--hr-surface-subtle);
+  gap: var(--space-3);
+}
+.ros-eval-summary .ros-eval-summary__scale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  line-height: 1.5;
+  font-size: var(--tone-text-sm);
+}
+.ros-eval-summary .ros-eval-summary__scale > span { margin: 0; }
+.ros-eval-dimension__head h4 { min-width: 0; font-size: var(--tone-text-caption); }
+.ros-eval-dimension__head h4 > span { flex: none; font-size: var(--tone-text-sm); }
+.ros-eval-scale .ros-eval-score-btn { scroll-margin-block: var(--space-5); }
+.ros-feedback-drawer .ros-eval-scale .ros-eval-score-btn:focus-visible {
+  outline: var(--line-focus) solid var(--hr-focus);
+  outline-offset: 2px;
+}
+@container (width < 260px) {
+  .ros-eval-dimension .ros-eval-scale { gap: var(--space-1); }
+  .ros-eval-dimension .ros-eval-scale .ui-button { padding-inline: 0; }
+}
+@container (width < 236px) {
+  .ros-eval-dimension .ros-eval-scale { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .ros-eval-dimension .ros-eval-scale .ros-eval-score-description { display: inline; }
+}
+@media (max-width: 767px) {
+  .ros-feedback-drawer .ros-eval-dimension { padding-inline: var(--space-2); }
+  .ros-feedback-drawer .ros-eval-form textarea { line-height: 1.6; padding: var(--space-3); }
+  .ros-feedback-drawer .ros-eval-dimensions > h3 { font-size: var(--tone-text-caption); }
+  .ros-feedback-drawer .ros-eval-summary { padding: var(--space-3); }
+  .ros-feedback-drawer .ui-overlay-footer .ui-button { min-height: var(--control-height-touch); }
+}

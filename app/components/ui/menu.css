@@ -1,0 +1,60 @@
+.ui-menu-trigger.tone-focus { gap: var(--space-1); padding-inline: var(--space-3); }
+
+.ui-menu-trigger svg {
+  transition: transform 220ms cubic-bezier(0.22, 1.15, 0.36, 1);
+}
+
+.ui-menu-trigger[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+
+.ui-menu-surface {
+  max-width: min(var(--available-width), calc(100vw - 16px));
+  max-height: var(--available-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ui-menu-surface .ui-menu-item { min-height: 36px; }
+.ui-menu-surface .ui-menu-item:focus-visible:not(:disabled) { background: var(--tone-bg-hover); }
+.ui-menu-surface .ui-menu-item[data-tone="danger"]:focus-visible { background: var(--tone-danger-soft); }
+.ui-menu-surface .ui-menu-item:not([data-tone="danger"]) + .ui-menu-item[data-tone="danger"] {
+  margin-top: var(--space-1);
+  border-top: var(--line-hairline) solid var(--tone-border-subtle);
+}
+
+:is(.ros-action-menu, .resume-action-menu, .ops-action-menu) > .ui-menu-trigger {
+  min-height: 36px;
+  gap: var(--space-2);
+  color: var(--hr-text);
+  background: var(--hr-surface-subtle);
+  transition: background-color var(--motion-feedback) var(--ease-ui), border-color var(--motion-feedback) var(--ease-ui), box-shadow var(--motion-feedback) var(--ease-ui);
+}
+:is(.ros-action-menu, .resume-action-menu, .ops-action-menu) > .ui-menu-trigger:where(:hover:not(:disabled), [aria-expanded="true"]) {
+  border-color: var(--hr-control-border);
+  background: var(--hr-surface);
+  box-shadow: var(--shadow-card);
+}
+:is(.ros-action-menu, .resume-action-menu) > .ui-menu-trigger i { font: 700 var(--type-micro)/1 var(--type-family-mono); }
+.ops-action-menu > .ui-menu-trigger { min-width: 68px; }
+.recruitment-os .ros-document:has(.ros-action-menu[data-state="open"]) { z-index: 30; }
+.resume-action-menu { position: relative; z-index: 40; margin-left: auto; }
+.resume-processed .resume-action-menu { margin-left: 0; }
+
+@media (max-width: 767px) {
+  .ui-menu-surface { max-height: 55dvh; }
+  .ui-menu-item, :is(.ros-action-menu, .resume-action-menu, .ops-action-menu) > .ui-menu-trigger { min-height: var(--control-height-touch); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-menu-trigger svg,
+  .ui-menu-trigger[aria-expanded="true"] svg {
+    transition: none;
+    transform: none;
+  }
+}
+
+@media print {
+  .ros-action-menu,
+  .resume-action-menu,
+  .ops-action-menu { display: none; }
+}

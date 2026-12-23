@@ -1,0 +1,74 @@
+.pb-case-timeline {
+  display: grid;
+  padding: 0;
+  margin: var(--space-2) 0 0;
+  list-style: none;
+}
+
+.pb-case-timeline > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  padding-block: var(--space-2);
+}
+
+.pb-case-timeline > li:not(:last-child)::before {
+  position: absolute;
+  content: "";
+  inset-inline-start: 14px;
+  inset-block-start: 26px;
+  height: 100%;
+  border-inline-start: 2px solid var(--hr-border);
+}
+
+.pb-case-timeline .pb-case-timeline__node {
+  z-index: 1;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid var(--hr-border);
+  border-radius: 50%;
+  color: var(--hr-text-secondary);
+  background: var(--hr-surface);
+}
+
+.pb-case-timeline > li:first-child .pb-case-timeline__node {
+  border-color: var(--hr-brand);
+  background: var(--hr-brand);
+  color: var(--hr-on-brand);
+}
+
+.pb-case-timeline .pb-case-timeline__heading {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-1);
+  text-align: start;
+}
+
+.pb-case-timeline .pb-case-timeline__heading strong { color: var(--hr-text); font-size: 15px; font-weight: 600; }
+.pb-case-timeline .pb-case-timeline__heading small { color: var(--hr-text-secondary); font-size: 13px; }
+.pb-case-timeline .pb-case-timeline__heading time { font-variant-numeric: tabular-nums; }
+.pb-case-timeline > li > details { padding: 0; min-width: 0; margin: 0; background: transparent; border: 0; }
+.pb-case-timeline > li > details > summary {
+  display: flex;
+  min-height: 44px;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+  cursor: pointer;
+}
+.pb-case-timeline > li > details > summary::-webkit-details-marker { display: none; }
+.pb-case-timeline > li > details > summary > svg { flex: none; margin-top: var(--space-1); color: var(--hr-text-secondary); }
+.pb-case-timeline > li > details[open] > summary > svg { transform: rotate(180deg); }
+.pb-case-timeline > li > details > a { display: inline-flex; align-items: center; min-height: 44px; color: var(--hr-brand); text-decoration: underline; }
+.pb-case-timeline > li > details > .ui-readable-text {
+  margin-block-start: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--hr-surface-subtle);
+}

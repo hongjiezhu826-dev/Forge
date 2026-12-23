@@ -1,0 +1,78 @@
+.ui-page-shell .ui-page-shell__breadcrumbs:has(.td-breadcrumb-detail) { flex-wrap: wrap; row-gap: 0; }
+.ui-page-shell__breadcrumbs .td-breadcrumb-detail {
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: var(--tone-space-1);
+}
+.td-breadcrumb-detail > :is(a,span):not([aria-current]) { flex: none; display: inline-flex; align-items: center; min-height: 44px; }
+.td-breadcrumb-detail > [aria-current] {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--tone-ink);
+  font-weight: 500;
+}
+
+/* Shared controls for the three talent development workspaces. */
+main.td-workspace .ui-page-shell__actions, main.td-workspace .ui-page-shell__actions > :is(.pb-actions,.q-heading-actions) {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;
+}
+main.td-workspace .ui-page-shell__actions :is(.ui-button,.q-primary-button,.q-secondary-button) {
+  min-height: 44px; padding-inline: 16px; border-radius: var(--radius-control); box-shadow: none;
+}
+main.td-workspace > .ui-page-shell__tabs {
+  container: talent-nav / inline-size;
+  font-size: var(--tone-text-sm);
+  min-width: 0;
+  margin: 24px 0 0;
+}
+main.td-workspace .ui-page-shell__tabs .atlas-page-nav { border: 0; }
+main.td-workspace .ui-page-shell__tabs [role=tab] :is(.ui-tab__icon,.qualification-tab-copy i) { display: none; }
+main.td-workspace .ui-page-shell__state { padding-top: 16px; }
+@media (max-width: 680px) {
+  main.td-workspace .ui-page-shell__actions, main.td-workspace .ui-page-shell__actions > :is(.pb-actions,.q-heading-actions) { width: 100%; justify-content: flex-start; }
+  main.td-workspace .ui-page-shell__actions :is(.ui-button,.q-primary-button,.q-secondary-button) { flex: 1 1 auto; min-height: 44px; padding-inline: 12px; }
+  main.td-workspace > .ui-page-shell__tabs { margin-top: 16px; }
+  main.td-workspace > .ui-page-shell__tabs .ui-tabs[role=tablist] > [role=tab] { padding-inline: var(--space-3); font-size: var(--type-support); }
+  main.td-workspace .ui-page-shell__tabs .ui-tab__label { white-space: nowrap; line-height: 1.35; }
+}
+
+@container talent-nav (width < 45em) {
+  main.td-workspace > .ui-page-shell__tabs :is(.ui-tabs.ui-tabs--underline[role="tablist"], .qualification-tabs.q-primary-links) {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0;
+    scroll-snap-type: x mandatory;
+    overflow-x: auto;
+    overflow-y: hidden;
+    --tabs-fade-size: var(--space-2);
+  }
+  main.td-workspace > .ui-page-shell__tabs :is(.ui-tabs.ui-tabs--underline[role="tablist"], .qualification-tabs.q-primary-links) > :is(.ui-tab, a) {
+    flex: 1 0 calc(100% / var(--talent-visible-tabs, 2));
+    min-width: 0;
+    min-height: var(--control-height-touch);
+    padding-inline: var(--space-2);
+    scroll-snap-align: start;
+    font-size: var(--type-support);
+  }
+}
+@container talent-nav (width < 22em) {
+  .td-workspace .ui-page-shell__tabs .pb-tabs { --talent-visible-tabs: 3; }
+}
+@container talent-nav (22em <= width < 45em) {
+  .td-workspace .ui-page-shell__tabs .pb-tabs { --talent-visible-tabs: 4; }
+}
+@container talent-nav (26em <= width < 35em) {
+  .td-workspace .ui-page-shell__tabs > * { --talent-visible-tabs: 3; }
+}
+@container talent-nav (35em <= width < 45em) {
+  .td-workspace .ui-page-shell__tabs > * { --talent-visible-tabs: 4; }
+}
+
+.td-workspace :is(.q-development-metrics strong, .pb-metrics dd, .tc-map-kpis strong, .tc-bench-facts strong, .tc-skill-side > p strong, .tm-source-metrics dd) {
+  font-family: var(--type-family-sans);
+  font-variant-numeric: tabular-nums;
+}
+.td-workspace :is(.q-development-metrics > div, .pb-metrics > div, .tc-map-kpis article) { border-radius: var(--radius-surface); }

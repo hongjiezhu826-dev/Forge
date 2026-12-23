@@ -1,0 +1,25 @@
+.ops-task-action-dialog .ui-overlay-body { display: grid; align-content: start; gap: var(--space-4); }
+.ops-task-action-dialog :is(dl, p) { margin: 0; line-height: 1.65; overflow-wrap: anywhere; }
+.ops-task-action-dialog dl { display: grid; gap: var(--space-3); }
+.ops-task-action-dialog dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); }
+.ops-task-action-dialog dt { color: var(--hr-text-secondary); }
+.ops-task-action-dialog dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ops-task-action-dialog dl > div:last-child { border-top: var(--line-hairline) solid var(--hr-border); padding-top: var(--space-3); }
+
+@media (max-width: 767px), (pointer: coarse) {
+  :is(.work-create-form, .ops-task-action-dialog) { --tone-control-h-md: var(--control-height-touch); }
+  :is(.work-create-form, .ops-task-action-dialog) .ui-choice .tone-field-surface { padding-block: 0; }
+  :is(.work-create-form, .ops-task-action-dialog) .ui-choice [role="combobox"] { min-height: var(--control-height-touch); }
+  body:has(.work-create-form, .ops-task-action-dialog) .tone-drawer-motion {
+    --tone-control-h-sm: var(--control-height-touch);
+    --tone-control-h-md: var(--control-height-touch);
+  }
+  body:has(.work-create-form, .ops-task-action-dialog) .tone-drawer-motion :is(button, input[type="search"]) {
+    min-height: var(--control-height-touch);
+  }
+  body:has(.work-create-form, .ops-task-action-dialog) .tone-drawer-motion button:not([role="gridcell"] button) {
+    min-width: var(--control-height-touch);
+  }
+  body:has(.work-create-form, .ops-task-action-dialog) .tone-drawer-motion :has(> .tone-overlay-close) { align-items: center; }
+  body:has(.work-create-form, .ops-task-action-dialog) .tone-drawer-motion .tone-field-surface:has(input[type="search"]) { padding-block: 0; }
+}

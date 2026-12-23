@@ -1,0 +1,1 @@
+-- Historical migration retained as an intentionally inert marker.

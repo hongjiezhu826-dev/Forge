@@ -1,0 +1,6 @@
+import { env } from 'cloudflare:workers';
+import { NextRequest, NextResponse } from 'next/server';
+import { viewPublicBackgroundCheck } from '../../../../../db/recruitment/backgroundChecks';
+import { errorResponse, expectedHttpError } from '../../../../../lib/server/httpErrors';
+export const runtime='edge';
+export async function POST(request:NextRequest){try{if(Number(request.headers.get('content-length')??'0')>400000)throw expectedHttpError('payload_too_large');const raw=await request.text();if(raw.length>400000)throw expectedHttpError('payload_too_large');let body:Record<string,unknown>;try{body=JSON.parse(raw);}catch{throw expectedHttpError('invalid_request');}if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(key=>!['token'].includes(key)))throw expectedHttpError('invalid_request');const data=await viewPublicBackgroundCheck(env.DB,body.token);return NextResponse.json({ok:true,data},{headers:{'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'}});}catch(error){const response=errorResponse({request,route:'/api/public/background-checks/view',error,fallbackCode:'BACKGROUND_LINK_UNAVAILABLE',fallbackMessage:'此背调链接暂时不可用。'});response.headers.set('Cache-Control','private, no-store');response.headers.set('Referrer-Policy','no-referrer');return response;}}

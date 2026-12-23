@@ -1,0 +1,10 @@
+export type OfferTerms = { currency: string; baseMonthlyMinor: number; salaryMonths: number; variableAnnualMinor: number; otherTerms: string };
+export type OfferApprovalDecision = 'approved' | 'returned' | 'rejected';
+export type OfferApprovalStatus = 'pending' | OfferApprovalDecision | 'revoked' | 'expired';
+export type OfferSnapshot = { applicationId:string; applicationVersion:number; requisitionId:string; requisitionVersion:number; positionId:string|null; positionVersion:number|null; profileVersionId:string; profilePayload?:string; offerDraftId:string; offerVersion:number; terms:OfferTerms };
+export type OfferApprovalView = { id:string; applicationId:string; version:number; status:OfferApprovalStatus; approverUserId:string; expiresAt:string; snapshot:OfferSnapshot; comment:string; consumedAt:string; canDecide:boolean; canRevoke:boolean; canRecordSent:boolean; delivery:'pending'|'sent'|'failed'|'unbound'|'paused'|'needs_review'; invalidReason?:string };
+export type SaveDraftInput = { applicationId:string; expectedApplicationVersion:number; terms:OfferTerms };
+export type SubmitInput = {applicationId:string;draftId:string;approverUserId:string;expectedApplicationVersion:number;profileVersionId:string; profilePayload?:string;requestKey:string;resubmitReason:string};
+export type DecideInput = {approvalId:string;expectedVersion:number;decision:OfferApprovalDecision;comment:string;requestKey:string};
+export type RevokeInput = {approvalId:string;expectedVersion:number;reason:string;requestKey:string};
+export type OfferPolicy = {enforcementEnabledAt:string;acceptNewRequests:boolean;approvalTtlHours:number;version:number};

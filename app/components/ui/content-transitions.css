@@ -1,0 +1,107 @@
+:root::view-transition { pointer-events: none; }
+:root::view-transition-group(root),
+:root::view-transition-old(root),
+:root::view-transition-new(root) { animation: none; }
+
+html[data-content-transition]::view-transition-group(forge-content) { animation: none; }
+html[data-content-transition]::view-transition-image-pair(forge-content) {
+  isolation: isolate;
+  overflow: clip;
+}
+html[data-content-transition]::view-transition-old(forge-content),
+html[data-content-transition]::view-transition-new(forge-content) {
+  width: 100%;
+  /* The scrollbar can change the source width between snapshots. */
+  min-width: max-content;
+  max-width: max-content;
+  height: auto;
+  object-position: top left;
+}
+html[data-content-transition]::view-transition-old(forge-content) { animation: forge-content-out 75ms var(--ease-swiss-snap) both; }
+html[data-content-transition]::view-transition-new(forge-content) { animation: forge-route-in 440ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+html[data-content-transition="tab"]::view-transition-old(forge-content),
+html[data-content-transition="page"]::view-transition-old(forge-content) { animation: forge-content-out 65ms var(--ease-swiss-snap) both; }
+html[data-content-transition="tab"]::view-transition-new(forge-content) { animation-name: forge-local-in; animation-duration: 160ms; animation-delay: 45ms; }
+html[data-content-transition="page"]::view-transition-new(forge-content) { animation-name: forge-page-in; animation-duration: 180ms; animation-delay: 45ms; }
+html[data-content-transition="detail"]::view-transition-new(forge-content) { animation-duration: 280ms; }
+html[data-content-direction="-1"]::view-transition-new(forge-content) { animation-name: forge-route-back-in; }
+html[data-content-direction="-1"][data-content-transition="tab"]::view-transition-new(forge-content) { animation-name: forge-local-back-in; }
+html[data-content-direction="-1"][data-content-transition="page"]::view-transition-new(forge-content) { animation-name: forge-page-back-in; }
+
+html[data-content-transition="detail"]::view-transition-group(forge-detail-surface),
+html[data-content-transition="detail"]::view-transition-group(forge-detail-title) { animation-duration: 280ms; animation-timing-function: var(--ease-swiss-spring); }
+html[data-content-transition="detail"]::view-transition-old(forge-detail-surface),
+html[data-content-transition="detail"]::view-transition-new(forge-detail-surface),
+html[data-content-transition="detail"]::view-transition-old(forge-detail-title),
+html[data-content-transition="detail"]::view-transition-new(forge-detail-title) {
+  width: auto;
+  height: auto;
+  object-position: top left;
+}
+html[data-content-transition="detail"]::view-transition-old(forge-detail-surface),
+html[data-content-transition="detail"]::view-transition-old(forge-detail-title) { animation: forge-content-out 100ms var(--ease-swiss-snap) both; }
+html[data-content-transition="detail"]::view-transition-new(forge-detail-surface),
+html[data-content-transition="detail"]::view-transition-new(forge-detail-title) { animation-duration: 280ms; animation-timing-function: var(--ease-swiss-snap); }
+
+@keyframes forge-content-out { to { opacity: 0; } }
+@keyframes forge-route-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes forge-route-back-in { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+@keyframes forge-local-in { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: none; } }
+@keyframes forge-local-back-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+@keyframes forge-page-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+@keyframes forge-page-back-in { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+
+/* 顶边 3px 熔金微光进度丝线（路由切屏纯 GPU wireSweep 扫掠） */
+.forge-route-thread-track {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: calc(var(--z-toast) + 2);
+  height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--hr-border) 55%, transparent);
+  animation: forge-route-track-fade 620ms ease-out forwards;
+}
+
+@keyframes forge-route-track-fade {
+  0%, 55% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.forge-route-thread {
+  width: 52%;
+  height: 100%;
+  border-radius: var(--radius-round);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--hr-brand) 42%,
+    var(--hr-warning) 66%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px color-mix(in srgb, var(--hr-brand) 52%, transparent);
+  animation: forge-route-wire-sweep 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes forge-route-wire-sweep {
+  0% {
+    transform: translateX(-100%) scaleX(0.35);
+    opacity: 1;
+  }
+  55% {
+    transform: translateX(65%) scaleX(0.95);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(220%) scaleX(0.25);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-content-transition][data-content-direction]::view-transition-group(*),
+  html[data-content-transition][data-content-direction]::view-transition-old(*),
+  html[data-content-transition][data-content-direction]::view-transition-new(*) { animation: none; }
+  .forge-route-thread-track,
+  .forge-route-thread { display: none; animation: none; }
+}

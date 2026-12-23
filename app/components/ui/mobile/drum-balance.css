@@ -1,0 +1,206 @@
+.m-drum-balance {
+  --drum-accent: var(--m-ink-2);
+  --drum-soft: var(--m-surface-track);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  min-inline-size: 0;
+  padding: var(--m-card-pad);
+  border-radius: var(--m-radius-card);
+  background:
+    radial-gradient(ellipse at 92% 0%, color-mix(in srgb, var(--drum-accent) 11%, transparent), transparent 54%),
+    var(--m-surface);
+  box-shadow: var(--m-shadow-card);
+  color: var(--m-ink);
+  container-type: inline-size;
+}
+
+.m-drum-balance[data-tone="positive"] {
+  --drum-accent: var(--m-positive);
+  --drum-soft: var(--m-positive-soft);
+}
+
+.m-drum-balance[data-tone="warning"] {
+  --drum-accent: var(--m-warning);
+  --drum-soft: var(--m-warning-soft);
+}
+
+.m-drum-balance[data-tone="danger"] {
+  --drum-accent: var(--m-danger);
+  --drum-soft: var(--m-danger-soft);
+}
+
+.m-drum-balance .m-drum-balance__header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.m-drum-balance .m-drum-balance__eyebrow,
+.m-drum-balance .m-drum-balance__footnote {
+  margin: 0;
+  color: var(--m-ink-2);
+  font-size: var(--type-support);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.m-drum-balance .m-drum-balance__footnote {
+  max-inline-size: 50%;
+  text-align: end;
+}
+
+.m-drum-balance .m-drum-balance__title {
+  margin: 0;
+  color: var(--m-ink);
+  font-size: var(--type-body);
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.m-drum-balance .m-drum-balance__title::before {
+  display: inline-block;
+  inline-size: 6px;
+  block-size: 6px;
+  margin-inline-end: var(--space-2);
+  border-radius: var(--m-radius-pill);
+  background: var(--drum-accent);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--drum-accent) 65%, transparent);
+  vertical-align: 0.15em;
+  content: "";
+}
+
+.m-drum-balance .m-drum-balance__readout {
+  display: flex;
+  min-block-size: var(--drum-cell-height);
+  align-items: center;
+  font-size: min(2.25rem, calc(100cqi / var(--drum-value-width)));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.m-drum-balance .m-drum-balance__slots {
+  display: inline-flex;
+  block-size: var(--drum-cell-height);
+  align-items: center;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.m-drum-balance .m-drum-balance__digit {
+  position: relative;
+  inline-size: 0.62em;
+  block-size: var(--drum-cell-height);
+  flex: none;
+  overflow: hidden;
+  perspective: var(--drum-perspective);
+  mask-image: linear-gradient(to bottom, transparent, var(--m-ink) 24%, var(--m-ink) 76%, transparent);
+}
+
+.m-drum-balance .m-drum-balance__face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  backface-visibility: hidden;
+}
+
+.m-drum-balance .m-drum-balance__digit[data-fraction],
+.m-drum-balance .m-drum-balance__separator,
+.m-drum-balance .m-drum-balance__affix {
+  color: var(--m-ink-2);
+}
+
+.m-drum-balance .m-drum-balance__separator {
+  inline-size: 0.31em;
+  text-align: center;
+}
+
+.m-drum-balance .m-drum-balance__affix {
+  font-size: 0.64em;
+  font-weight: 600;
+}
+
+.m-drum-balance .m-drum-balance__delta {
+  justify-self: start;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--m-radius-pill);
+  background: var(--drum-soft);
+  color: var(--drum-accent);
+  font-size: var(--type-support);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.m-drum-balance .m-drum-balance__chart {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--m-radius-tile);
+  background: var(--m-surface-tile);
+}
+
+.m-drum-balance .m-drum-balance__chart[role="slider"] {
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.m-drum-balance .m-drum-balance__chart:focus-visible {
+  outline: 2px solid var(--m-brand-deep);
+  outline-offset: 2px;
+}
+
+.m-drum-balance .m-drum-balance__plot {
+  display: block;
+  inline-size: 100%;
+  block-size: 118px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.m-drum-balance .m-drum-balance__glow,
+.m-drum-balance .m-drum-balance__halo {
+  filter: blur(4px);
+  opacity: 0.32;
+}
+
+.m-drum-balance .m-drum-balance__chart-label {
+  display: block;
+  padding: var(--space-1) var(--space-3) var(--space-2);
+  color: var(--m-ink-2);
+  font-size: var(--tone-text-sm);
+  line-height: 1.25;
+  text-align: end;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.m-drum-balance .m-drum-balance__pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: m-drum-balance-pulse 1.7s linear infinite;
+}
+
+@keyframes m-drum-balance-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+
+  to {
+    transform: scale(3.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-drum-balance .m-drum-balance__pulse,
+  .m-drum-balance .m-drum-balance__comet {
+    display: none;
+    animation: none;
+  }
+}

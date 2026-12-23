@@ -1,0 +1,101 @@
+.ui-dialog.tm-record-dialog.tm-record-dialog--internal {
+  width:min(100%,42rem); max-height:calc(100dvh - 32px); gap:0; overflow:hidden;
+}
+.ui-dialog.tm-record-dialog--internal:has(.tm-record-body:not([hidden]) .tm-review-start) { width:min(100%,34rem); }
+.tm-record-dialog--internal .tm-role-references { display:grid; gap:3px; margin-bottom:14px; border-bottom:1px solid var(--hr-border); padding-bottom:10px; }
+.tm-record-dialog--internal .tm-role-references .tm-record-standard { border:0; padding:0; margin:0; }
+.tm-record-dialog--internal .tm-role-references summary { padding:4px 0; }
+.tm-role-references .tm-review-verbatim, .tm-review-record .tm-review-verbatim { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.65; }
+.tm-role-references .tm-record-standard > :is(p,section) { margin:5px 0 9px; }
+.tm-record-dialog--internal .tm-internal, .tm-shell .tm-review-record { min-width:0; margin:0; }
+.tm-record-dialog--internal fieldset.tm-internal-content, .tm-shell .tm-review-record > .tm-internal-content {
+  border:0; padding:0; margin:0; min-inline-size:0; max-inline-size:100%;
+}
+.tm-review-record .tm-review-start h3, .tm-review-record .tm-review-attach h3, .tm-review-roster > h3,
+.tm-record-dialog--internal .tm-record-handoffs > h3, .tm-review-period-form h3 {
+  color:var(--hr-text); font-size:16px; font-weight:650; line-height:1.45;
+}
+.tm-review-start > p, .tm-review-cycle-summary > span, .tm-review-person small, .tm-review-person-state, .tm-review-tools p { color:var(--hr-text-secondary); }
+.tm-review-start > p { margin:5px 0 12px; font-size:14px; }
+.tm-record-dialog--internal .tm-record-handoffs {
+  padding:12px 0 0; margin:16px 0 0; border:0; border-top:1px solid var(--hr-border); box-shadow:none;
+}
+.tm-record-dialog--internal .tm-record-handoffs:not(:has(.tm-event,.tm-record-feedback)) > h3 { display:none; }
+.tm-record-dialog--internal .tm-record-handoffs > .tm-disclosure { margin:0; padding:2px 0; border:0; }
+.tm-review-toolbar, .tm-review-cycle-summary { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 12px; }
+.tm-review-current-period, .tm-review-toolbar > label { display:grid; gap:3px; }
+.tm-review-current-period > span { font-size:13px; color:var(--hr-text-secondary); }
+.tm-review-record .tm-review-toolbar > label { display:grid; gap:4px; max-width:100%; margin:0; }
+.tm-review-record .tm-review-toolbar select { min-width:0; width:100%; max-width:24rem; padding-inline-end:32px; }
+.tm-review-cycle-summary { justify-content:flex-start; margin:10px 0 14px; background:var(--hr-surface-subtle); padding:8px 10px; gap:2px 10px; font-size:14px; }
+.tm-review-record .tm-review-cycle-summary > .tm-review-responsibilities { flex-basis:100%; min-width:0; margin:0; overflow-wrap:anywhere; }
+.tm-review-record .tm-review-attach { margin-top:12px; }
+.tm-review-record .tm-review-attach form { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; }
+.tm-review-record .tm-review-roster { margin:0; }
+.tm-review-roster > h3[tabindex="-1"]:focus { outline:none; box-shadow:none; }
+.tm-review-record .tm-review-roster > ul { list-style:none; margin:4px 0 8px; padding:0; }
+.tm-review-roster > ul > li { border-bottom:1px solid var(--hr-border); min-width:0; }
+.tm-shell .tm-internal.tm-review-record button.tm-review-person {
+  display:grid; grid-template-columns:minmax(0,1fr) auto 15px; align-items:center; gap:9px; width:100%; margin:0; padding:9px 4px;
+  border:0; border-radius:var(--radius-control); background:transparent; text-align:left;
+}
+.tm-review-person > .ui-card-button__content > span:first-child { display:grid; gap:2px; min-width:0; overflow-wrap:anywhere; }
+.tm-review-person small, .tm-review-person-state { font-size:13px; }
+.tm-review-person[aria-expanded="true"] svg { transform:rotate(180deg); }
+.tm-shell .tm-internal.tm-review-record button.tm-review-person:is([aria-expanded="true"],:hover) { background:var(--hr-surface-subtle); }
+.tm-shell .tm-internal.tm-review-record button.tm-review-person:focus-visible { outline:2px solid var(--hr-focus); outline-offset:-2px; }
+.tm-review-select-hint { color:var(--hr-text-secondary); }
+.tm-review-record .tm-review-filter, .tm-review-tools .ui-disclosure { margin:0; border:0; }
+.tm-review-filter .ui-disclosure__trigger, .tm-review-tools .ui-disclosure__trigger { font-size:14px; }
+.tm-review-filter .tm-internal-filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr)); margin-bottom:4px; gap:8px; }
+.tm-review-record .tm-review-filter label, .tm-review-record .tm-roster-search { display:grid; gap:4px; margin:0; }
+.tm-review-tools { margin-top:9px; }
+.tm-review-record .tm-internal-detail { min-width:0; margin:0 0 10px; padding:12px; overflow-wrap:anywhere; }
+.tm-record-dialog--internal .tm-internal-content form label:not(:has(input[type="checkbox"])),
+.tm-record-dialog--internal .tm-task-workspace form label:not(:has(input[type="checkbox"])) { display:grid; gap:4px; min-width:0; margin:0; }
+.tm-record-dialog--internal :is(.tm-internal-content,.tm-task-workspace) form fieldset { min-width:0; margin:0; padding:8px 10px; border:1px solid var(--hr-border); border-radius:var(--radius-surface); }
+.tm-record-dialog--internal :is(.tm-internal-content,.tm-task-workspace) form legend { padding-inline:3px; font-size:14px; font-weight:600; }
+.tm-record-dialog--internal :is(.tm-internal-content,.tm-task-workspace) :is(input:not([type="checkbox"],[type="file"]),select,textarea) { box-sizing:border-box; width:100%; min-width:0; min-height:38px; border:1px solid var(--hr-control-border); border-radius:var(--radius-control); }
+.tm-record-dialog--internal .tm-internal-detail h4[tabindex="-1"]:focus { outline:0; box-shadow:none; }
+.tm-review-record .tm-internal-footer { margin:12px 0 0; }
+
+.tm-review-period-form { display:grid; min-width:0; gap:14px; }
+.tm-review-period-form .tm-period-inputs {
+  box-sizing:border-box; min-inline-size:0; margin:0; padding:0; border:0;
+}
+.tm-review-period-form .tm-period-inputs { display:grid; gap:16px; }
+.tm-period-inputs > section { min-width:0; }
+.tm-period-inputs > section + section { padding-top:13px; border-top:1px solid var(--hr-border); }
+.tm-review-period-form .tm-period-inputs h3 { margin:0 0 8px; }
+.tm-period-inputs > section > header { display:flex; flex-wrap:wrap; gap:4px 12px; justify-content:space-between; align-items:baseline; }
+.tm-period-inputs > section > header > span, .tm-period-roster small { color:var(--hr-text-secondary); font-size:13px; }
+.tm-review-period-form :is(.tm-review-delivery,.tm-period-roster) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 12px; }
+.tm-review-period-form .tm-review-delivery { align-items:end; }
+.tm-review-period-form .tm-review-delivery p { margin:0; padding-block:10px; }
+.tm-review-period-form p[role="alert"] { margin:0; color:var(--hr-danger); }
+.tm-review-period-form .tm-period-inputs label { display:grid; gap:4px; margin:0; min-width:0; color:var(--hr-text); font-size:14px; }
+.tm-review-period-form :is(input:not([type="checkbox"]),select) {
+  box-sizing:border-box; width:100%; min-width:0; min-height:38px; padding:7px 9px; border:1px solid var(--hr-control-border);
+  border-radius:var(--radius-control); color:var(--hr-text); background:var(--hr-surface); font:inherit;
+}
+.tm-review-period-form :is(input,select,button):focus-visible, .tm-record-dialog--internal summary:focus-visible {
+  outline:2px solid var(--hr-focus); outline-offset:-2px; box-shadow:none;
+}
+.tm-review-period-form .tm-period-roster label { display:flex; align-items:flex-start; gap:8px; padding:6px 8px; border:1px solid var(--hr-border); }
+.tm-period-roster input { flex:none; width:16px; height:16px; margin:3px 0 0; accent-color:var(--hr-focus); }
+.tm-period-roster label > span { display:grid; gap:1px; min-width:0; overflow-wrap:anywhere; }
+.tm-period-roster label:has(:checked) { background:var(--hr-surface-subtle); }
+.tm-period-inputs .tm-roster-search { margin-bottom:6px; }
+@media(max-width:600px) {
+  .atlas-dialog-backdrop:has(> .tm-record-dialog--internal) { padding:8px; }
+}
+@media (max-width:1179px) {
+  .tm-record-dialog--internal :is(.tm-internal-content,.tm-task-workspace) :is(input:not([type="checkbox"],[type="file"]),select,textarea) {
+    min-height:var(--control-height-touch);
+  }
+  .tm-review-period-form :is(.tm-period-roster label,input[type="search"],select,input[type="date"]) {min-height:var(--control-height-touch);}
+}
+@media(max-width:430px) {
+  .tm-review-period-form :is(.tm-review-delivery,.tm-period-roster), .tm-review-record .tm-review-attach form { grid-template-columns:minmax(0,1fr); }
+  .tm-review-record .tm-review-attach .ui-button { justify-self:start; }
+}

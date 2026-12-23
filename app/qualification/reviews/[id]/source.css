@@ -1,0 +1,16 @@
+.qualification-source-shell > .ui-page-shell__state { background: var(--hr-surface); border-radius: var(--radius-surface); }
+.qualification-final-source { max-width:54rem; padding:clamp(16px,2vw,28px); background:var(--hr-surface); border-radius:var(--radius-surface); overflow-wrap:anywhere; }
+.qualification-final-source > header { display:flex; align-items:center; gap:var(--space-3); }
+.qualification-final-source h2 { margin:0; font-size:var(--type-title); }
+.qualification-final-source h3 { margin:20px 0 8px; font-size:16px; }
+.qualification-final-source dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:var(--space-2); font-variant-numeric:tabular-nums; }
+.qualification-final-source dl > div { padding:var(--space-3); border-radius:var(--radius-control); background:var(--hr-surface-subtle); }
+.qualification-final-source dt { font-size:13px; color:var(--hr-text-secondary); }
+.qualification-final-source dd { margin:4px 0 0; }
+.qualification-final-source p,.qualification-final-source li { white-space:pre-line; line-height:1.6; }
+.qualification-source-shell .qr-standalone-title { margin:0; font-size:var(--type-title); }
+.qualification-source-shell .qr-standalone-title + p { margin:0; color:var(--hr-text-secondary); }
+@media (max-width:767px) {
+  .qualification-source-shell > .ui-page-shell__state { padding:var(--space-3); }
+  .qualification-source-shell .qualification-final-source { padding:0; }
+}

@@ -1,0 +1,28 @@
+.ui-dialog.ros-background-dialog { width: min(880px, calc(100vw - var(--space-6))); }
+.ros-background-dialog .ui-overlay-body { display: grid; align-content: start; gap: var(--space-4); }
+.ros-background-dialog p { margin: 0; line-height: var(--type-leading-body); }
+.ros-background-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4); align-items: end; }
+.ros-background-dialog .ros-background-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-4);
+  margin: 0;
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-surface);
+  background: var(--hr-surface-subtle);
+}
+.ros-background-dialog dt { color: var(--color-text-muted); font-size: var(--type-support); }
+.ros-background-dialog dd { margin: var(--space-2) 0 0; overflow-wrap: anywhere; }
+.ros-background-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.ros-background-dialog .ros-background-form > .ros-background-meta { grid-column: 1 / -1; margin: 0; }
+.ros-background-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.ros-background-review { display: grid; gap: var(--space-4); padding-top: var(--space-4); border-top: var(--line-hairline) solid var(--color-line); }
+.ros-background-review h3 { margin: 0; font-size: var(--type-title-sm); }
+.ros-background-review dl { display: grid; gap: var(--space-3); margin: 0; }
+.ros-background-meta { color: var(--color-text-muted); font-size: var(--type-support); }
+.ros-background-error { color: var(--color-state-danger); }
+.ros-background-actions > .ui-button { min-width:160px; min-height:44px; }
+@media (max-width: 767px) {
+  .ros-background-dialog :is(.ros-background-toolbar, .ros-background-summary, .ros-background-form) { grid-template-columns: minmax(0, 1fr); }
+}

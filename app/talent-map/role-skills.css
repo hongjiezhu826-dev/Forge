@@ -1,0 +1,201 @@
+.tm-role-skills { min-width: 0; }
+.tm-role-skills .tm-skills-split {
+  grid-template-columns: 312px minmax(0, 1fr);
+  grid-template-rows: auto;
+  align-items: start;
+  gap: 28px;
+  overflow: visible;
+}
+.tm-role-skills .tm-skills-split :is(.ui-split-pane__list, .ui-split-pane__detail) { overflow: visible; }
+.tm-role-skills .tm-skill-role-meta { display: flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
+.tm-role-skills .tm-skill-roster-list { display: grid; gap: 4px; padding: 6px 0 2px 8px; }
+.tm-role-skills .tm-skill-roster-list header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  padding-inline: 4px;
+  color: var(--hr-text-tertiary);
+  font-size: 12px;
+}
+.tm-role-skills .tm-skill-roster-list h4 { margin: 0; font-size: inherit; font-weight: 600; }
+.tm-role-skills .tc-role-panel .tm-skill-person-row { min-height: 56px; padding: 7px 9px; }
+.tm-role-skills .tc-role-panel .tm-skill-person-row .ui-button__label { grid-template-columns: auto minmax(0, 1fr); gap: 9px; }
+.tm-role-skills .tm-skill-person-copy { display: grid; min-width: 0; gap: 2px; }
+.tm-role-skills .tm-skill-person-copy > span { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.tm-role-skills .tm-skill-person-copy small {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--hr-text-tertiary);
+  font-size: 12px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tm-role-skills .tm-skill-roster-empty { display: grid; justify-items: start; padding: 6px 9px; color: var(--hr-text-secondary); font-size: 12px; }
+.tm-role-skills .tm-skill-roster-empty p { margin: 0; }
+.tm-role-skills .tm-skill-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.tm-role-skills .tm-skill-identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.tm-role-skills .tm-skill-identity > .ui-person-avatar[data-size="md"] { --avatar-size: 40px; --avatar-font-size: 13px; }
+.tm-role-skills .tm-skill-identity-copy { display: grid; min-width: 0; gap: 2px; overflow-wrap: anywhere; }
+.tm-role-skills .tm-skill-identity-name { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.tm-role-skills .tm-skill-identity-name strong { font-size: 22px; font-weight: 650; line-height: 1.25; }
+.tm-role-skills .tm-skill-identity-name .ui-status-tag { min-height: 20px; border-color: transparent; font-size: 11px; }
+.tm-role-skills .tm-skill-identity h2 { margin: 0; font-size: 14px; line-height: 1.45; }
+.tm-role-skills .tm-skill-identity h2:first-child { font-size: 20px; }
+.tm-role-skills .tm-skill-identity p { margin: 0; color: var(--hr-text-secondary); font-size: 12px; }
+.tm-role-skills .tm-skill-role-actions { display: flex; flex: none; align-items: center; gap: var(--space-2); }
+.tm-role-skills .tm-skill-role-actions .ui-button { flex: none; white-space: nowrap; }
+.tm-role-skills .tm-skill-card { display: grid; min-width: 0; gap: var(--space-4); }
+.tm-role-skills .tm-skill-read-error { margin: 0 0 var(--space-2); color: var(--hr-danger); font-size: var(--type-body); }
+.tm-role-skills .tm-skill-notice { margin: 0; color: var(--hr-text-secondary); }
+.tm-role-skills .tm-skill-visual {
+  --radar-actual: color(from var(--hr-brand) srgb r calc(g + 4 / 255) calc(b + 16 / 255));
+  --radar-fill-end: color(from var(--hr-brand) srgb calc(r + 35 / 255) calc(g + 62 / 255) calc(b + 66 / 255));
+  --radar-standard: color(from var(--hr-success) srgb r calc(g - 6 / 255) calc(b + 15 / 255));
+  --radar-surface: color(from var(--hr-surface-subtle) srgb r g calc(b + 1 / 255));
+  --radar-mesh: color-mix(in srgb, var(--hr-text) 15%, transparent);
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-4);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-sheet);
+  background-color: var(--radar-surface);
+  background-image: radial-gradient(var(--radar-mesh) 0.9px, transparent 0.9px);
+  background-size: 20px 20px;
+}
+.tm-role-skills .tm-skill-radar {
+  display: block;
+  width: min(100%, 575px);
+  height: auto;
+  min-width: 0;
+  overflow: visible;
+}
+.tm-role-skills .tm-skill-radar-mesh { stroke: var(--radar-mesh); stroke-width: 0.8; }
+.tm-role-skills .tm-skill-radar-ray {
+  stroke: var(--radar-actual);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0.72;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--hr-brand) 44%, transparent));
+}
+.tm-role-skills .tm-skill-radar-ray-tip {
+  fill: var(--radar-actual);
+  opacity: 0.85;
+}
+.tm-role-skills .tm-skill-radar-ripple {
+  fill: none;
+  stroke: var(--radar-actual);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tm-radar-ripple 640ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.tm-role-skills .tm-skill-radar-ripple[data-tone="emerald"] {
+  stroke: var(--hr-success);
+}
+.tm-role-skills .tm-skill-radar-ripple--outer {
+  animation-delay: 95ms;
+  stroke-width: 1.4;
+}
+@keyframes tm-radar-ripple {
+  from { opacity: 0.92; transform: scale(1); }
+  to { opacity: 0; transform: scale(3.4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tm-role-skills .tm-skill-radar-ripple { animation: none; display: none; }
+}
+.tm-role-skills .tm-skill-radar-axis { cursor: pointer; outline: none; }
+.tm-role-skills .tm-skill-radar-axis:is(:hover, :focus-visible, [data-active="true"]) .tm-skill-radar-label-hit {
+  fill: var(--hr-brand-soft);
+  stroke: var(--radar-actual);
+  stroke-width: 1;
+}
+.tm-role-skills .tm-skill-radar[aria-busy="false"] .tm-skill-radar-vertex[data-editable="true"] { cursor: grab; }
+.tm-role-skills .tm-skill-radar[aria-busy="false"] .tm-skill-radar-vertex[data-dragging="true"] { cursor: grabbing; }
+.tm-role-skills .tm-skill-radar-drag-level {
+  fill: var(--hr-text);
+  stroke: var(--radar-surface);
+  stroke-width: 3;
+  paint-order: stroke;
+  font-size: 13px;
+  font-weight: 600;
+}
+.tm-role-skills .tm-skill-radar-label { fill: var(--hr-text); font-weight: 600; }
+.tm-role-skills .tm-skill-radar-ticks {
+  fill: var(--hr-text-secondary);
+  stroke: var(--radar-surface);
+  stroke-width: 1.8;
+  paint-order: stroke;
+  font-size: 11px;
+  font-family: var(--type-family-mono);
+}
+.tm-role-skills .tm-skill-visual > figcaption { display: grid; justify-items: center; gap: var(--space-2); }
+.tm-role-skills .tm-skill-visual > figcaption > p {
+  margin: 0;
+  color: var(--hr-text-secondary);
+  text-align: center;
+  font-size: var(--type-caption);
+}
+.tm-role-skills .tm-skill-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  color: var(--hr-text);
+  font-size: var(--type-caption);
+}
+.tm-role-skills .tm-skill-legend > span { display: inline-flex; align-items: center; gap: var(--space-1); }
+.tm-role-skills .tm-skill-legend i { inline-size: 18px; border-block-start: 2px solid var(--radar-actual); }
+.tm-role-skills .tm-skill-legend i[data-series="standard"] { border-color: var(--radar-standard); border-block-start-style: dashed; }
+.tm-role-skills .tm-skill-visual > figcaption > .tm-skill-save-error { color: var(--hr-danger); }
+
+.tm-skill-dialog .tm-skill-dialog__body { display: grid; gap: var(--space-4); align-content: start; }
+.tm-skill-dialog .tm-skill-dialog__assessment {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-sheet);
+  background: var(--hr-surface-subtle);
+}
+.tm-skill-dialog .tm-skill-dialog__grade { display: grid; gap: var(--space-2); }
+.tm-skill-dialog .tm-skill-dialog__grade + .tm-skill-dialog__grade {
+  border-block-start: var(--line-hairline) solid var(--hr-border);
+  padding-block-start: var(--space-2);
+}
+.tm-skill-dialog .tm-skill-dialog__status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+.tm-skill-dialog .tm-skill-dialog__status p { margin: 0; color: var(--hr-text-secondary); }
+.tm-skill-dialog .tm-skill-dialog__status strong { color: var(--hr-text); }
+.tm-skill-dialog .tm-skill-dialog__levels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-1); }
+.tm-skill-dialog .tm-skill-dialog__levels .ui-button { width: 100%; min-width: 0; padding-inline: 0; min-height: 44px; }
+.tm-skill-dialog .tm-skill-dialog__progress { margin: 0; color: var(--hr-text-secondary); }
+.tm-skill-dialog .tm-skill-dialog__error { margin: 0; color: var(--hr-danger); }
+.tm-skill-dialog .tm-skill-dialog__requirements,
+.tm-skill-dialog .tm-skill-dialog__level { display: grid; gap: var(--space-2); }
+.tm-skill-dialog .tm-skill-dialog__requirements > h3 { margin: 0; font-size: var(--type-body); }
+.tm-skill-dialog .tm-skill-dialog__level > header { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.tm-skill-dialog .tm-skill-dialog__level > p { margin: 0; color: var(--hr-text-secondary); }
+
+@media (max-width: 1023px) {
+  .tm-role-skills .tm-skills-split { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+}
+@media (max-width: 767px) {
+  .tm-role-skills .tm-skill-visual { padding: var(--space-2); }
+  .tm-role-skills .tm-skill-heading { flex-wrap: wrap; }
+  .tm-role-skills .tm-skill-role-actions .ui-button { padding-inline: var(--space-2); }
+}

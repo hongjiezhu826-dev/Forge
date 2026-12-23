@@ -1,0 +1,104 @@
+.tm-market-cities, .tm-market-people { min-width:0; color:var(--hr-text); }
+.tm-market-cities { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.tm-market-cities :is(h3,h4,p,ul), .tm-market-people :is(h3,h4,p,ul) { margin:0; }
+.tm-market-cities p, .tm-market-people p { font-size:14px; line-height:1.55; overflow-wrap:anywhere; }
+.tm-market-cities ul, .tm-market-people ul { padding:0; list-style:none; }
+.tm-peer-query:focus { outline:none; box-shadow:none; }
+.tm-peer-query:empty { display:none; }
+.tm-peer-scope, .tm-peer-city > header, .tm-market-feedback { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px 12px; }
+.tm-peer-scope { align-items:flex-start; }
+.tm-peer-scope > div { flex:1 1 160px; min-width:0; overflow-wrap:anywhere; }
+.tm-peer-scope strong, .tm-peer-scope small { display:block; }
+.tm-peer-scope strong { font-size:16px; font-weight:650; }
+.tm-peer-scope small, .tm-market-progress, .tm-market-person > p { color:var(--hr-text-secondary); }
+.tm-peer-scope small { margin-top:3px; font-size:13px; }
+.tm-peer-cities, .tm-peer-industry-form, .tm-peer-extra-fields, .tm-market-job { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.tm-peer-city { min-width:0; border:1px solid var(--hr-border); border-radius:var(--radius-surface); }
+.tm-peer-city > header { gap:6px 10px; padding:8px 12px; background:var(--hr-surface-subtle); border-bottom:1px solid var(--hr-border); }
+.tm-peer-city h3, .tm-market-people h3 { display:flex; align-items:center; gap:6px; font-size:16px; line-height:1.45; font-weight:650; }
+.tm-peer-city h3 svg, .tm-market-people h3 svg { flex:none; color:var(--map-sourcing-public); }
+.tm-peer-city > header > span { font-size:13px; color:var(--hr-text); font-weight:600; font-variant-numeric:tabular-nums; }
+.tm-record-dialog--research .tm-peer-company { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:10px; min-width:0; margin:0 12px; padding:12px 0; overflow-wrap:anywhere; }
+.tm-record-dialog--research .tm-peer-company-copy { display:grid; justify-items:start; row-gap:5px; min-width:0; }
+.tm-record-dialog--research .tm-peer-verification { padding:3px 7px; border-radius:var(--radius-tag); color:var(--hr-warning); background:var(--hr-warning-bg); font-size:12px; }
+.tm-record-dialog--research .tm-peer-verification[data-verified="true"] { color:var(--hr-success); background:var(--hr-success-bg); }
+.tm-record-dialog--research .tm-city-insights { display:grid; gap:10px; }
+.tm-record-dialog--research .tm-city-insights > ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:10px; }
+.tm-record-dialog--research .tm-city-insights > ul > li { display:grid; align-content:start; gap:7px; padding:12px; border:1px solid var(--hr-border); border-radius:var(--radius-surface); background:var(--hr-surface-subtle); }
+.tm-record-dialog--research .tm-city-insights h4 { display:flex; gap:6px; align-items:baseline; font-size:14px; }
+.tm-record-dialog--research .tm-city-insights h4 svg { flex:none; align-self:center; color:var(--hr-brand-hover); }
+.tm-record-dialog--research .tm-market-pills { display:flex; flex-wrap:wrap; gap:5px; }
+.tm-record-dialog--research .tm-market-pills li { padding:3px 7px; border-radius:var(--radius-tag); background:var(--hr-brand-soft); color:var(--hr-brand-hover); font-size:12px; }
+.tm-record-dialog--research .tm-market-pills .ui-button { border-radius:var(--radius-tag); max-width:100%; }
+.tm-record-dialog--research .tm-market-pills .ui-button__label { white-space:normal; overflow-wrap:anywhere; }
+.tm-record-dialog--research .tm-city-tip { padding-top:6px; border-top:1px solid var(--hr-border); }
+@media (max-width:400px) {
+  .tm-record-dialog--research .tm-peer-company { grid-template-columns:minmax(0,1fr); }
+  .tm-record-dialog--research .tm-peer-company > .ui-button { justify-self:start; }
+}
+.tm-peer-company + .tm-peer-company, .tm-market-person + .tm-market-person { border-top:1px solid var(--hr-border); }
+.tm-peer-company h4 { font-size:15px; line-height:1.5; font-weight:650; }
+.tm-peer-company p { color:var(--hr-text-secondary); }
+.tm-peer-sources, .tm-market-company-choices { display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 12px; }
+.tm-market-source, .tm-shell .tm-market-source, .tm-market-people .tm-market-source {
+  display:inline-flex; align-items:center; gap:3px; width:fit-content; max-width:100%;
+  font-size:13px; line-height:1.65; color:var(--map-sourcing-public); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere;
+}
+.tm-market-source svg { flex:none; }
+.tm-peer-industry-form { margin:0; padding:12px; gap:11px; border:1px solid var(--hr-border); border-radius:var(--radius-surface); background:var(--hr-surface-subtle); }
+.tm-peer-industry-form .ui-field { min-width:0; gap:5px; }
+.tm-peer-industry-form .ui-field__label, .tm-market-job > span { font-size:14px; font-weight:600; color:var(--hr-text); }
+.tm-peer-industry-form .ui-field__control {
+  box-sizing:border-box; width:100%; min-height:40px; padding:8px 10px; border:1px solid var(--hr-control-border); border-radius:var(--radius-control);
+  color:var(--hr-text); background:var(--hr-surface); font:400 14px/1.5 var(--type-family-sans);
+}
+.tm-peer-industry-form .ui-field__control:focus-visible { border-color:var(--hr-focus); outline:2px solid var(--hr-focus); outline-offset:-2px; box-shadow:none; }
+.tm-peer-industry-form .ui-field__control::placeholder { color:var(--hr-text-secondary); }
+.tm-peer-industry-form textarea.ui-field__control { min-height:64px; resize:vertical; }
+.tm-market-refine > summary, .tm-benchmark-manual-contact > summary { cursor:pointer; color:var(--hr-text-secondary); font-size:14px; }
+.tm-market-refine > summary { display:flex; align-items:center; gap:6px; width:fit-content; min-height:32px; list-style:none; }
+.tm-market-refine > summary::-webkit-details-marker { display:none; }
+.tm-market-refine[open] > summary svg { transform:rotate(180deg); }
+.tm-peer-extra-fields { margin-top:6px; gap:8px; }
+.tm-market-form-actions, .tm-market-feedback { display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; }
+.tm-market-form-actions { justify-content:flex-end; }
+.tm-market-feedback { justify-content:flex-start; }
+.tm-market-form-actions .ui-button { min-height:38px; }
+.tm-market-retry { justify-self:start; }
+.tm-market-job { gap:4px; }
+.tm-market-people { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; padding:12px; border:1px solid var(--hr-border); border-radius:var(--radius-surface); background:var(--hr-surface-subtle); }
+.tm-market-people h3 { font-size:15px; }
+.tm-market-person-group h4 { font-size:13px; font-weight:600; color:var(--hr-text-secondary); }
+.tm-market-person { padding:7px 0; overflow-wrap:anywhere; }
+.tm-market-person:last-child { padding-bottom:0; }
+.tm-market-person > div { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; font-size:14px; }
+.tm-market-person > div strong { font-size:15px; }
+.tm-market-person > p { margin:2px 0; }
+.tm-market-company-choices p { width:100%; }
+.tm-market-company-choices .ui-button { max-width:100%; }
+.tm-market-company-choices .ui-button__label { white-space:normal; overflow-wrap:anywhere; }
+.tm-company-people-dialog .tm-market-people { border:0; padding:0; background:transparent; }
+.tm-company-reselect { margin-top:10px; }
+.tm-company-record-actions { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:2px 6px; }
+.tm-record-ledger .tm-sourcing-company-table thead th:nth-child(2) { width:4rem; }
+.tm-record-ledger .tm-sourcing-company-table thead th:last-child { width:10rem; }
+.tm-record-ledger .tm-company-record-actions .ui-button { padding:2px 6px; min-height:32px; font-size:13px; }
+.tm-record-ledger .tm-company-record-actions .tm-company-people-trigger { color:var(--map-sourcing-public); }
+.tm-record-ledger .tm-company-record-actions .tm-company-people-trigger:focus-visible,
+.tm-company-row-actions .tm-company-people-trigger:focus-visible { outline:2px solid var(--hr-focus); outline-offset:-2px; box-shadow:none; }
+@media (max-width:520px) {
+  .tm-record-ledger .tm-sourcing-company-table thead th:nth-child(2) { width:3.5rem; }
+  .tm-record-ledger .tm-sourcing-company-table :is(th,td):nth-child(2) { padding-inline:4px; white-space:nowrap; }
+  .tm-record-ledger .tm-sourcing-company-table thead th:last-child { width:5.6rem; }
+  .tm-record-ledger .tm-company-record-actions .ui-button { padding-inline:2px; }
+}
+.tm-benchmark-manual-contact > summary { width:fit-content; }
+.ui-dialog.atlas-form-dialog .tm-map-form-fields:has(input[name="targetTitle"]) > .tm-field input {
+  box-sizing:border-box; width:100%; min-width:0; min-height:40px; padding:8px 10px;
+  border:1px solid var(--hr-control-border); border-radius:var(--radius-control); background:var(--hr-surface); color:var(--hr-text);
+}
+.ui-dialog.atlas-form-dialog .tm-map-form-fields:has(input[name="targetTitle"]) > .tm-field input:focus-visible {
+  border-color:var(--hr-focus); outline:2px solid var(--hr-focus); outline-offset:-2px; box-shadow:none;
+}
+.tm-benchmark-manual-contact[open] .tm-company-contact-fields { margin-top:8px; }
+.tm-benchmark-manual-contact:not([open]) > :not(summary) { display:none; }

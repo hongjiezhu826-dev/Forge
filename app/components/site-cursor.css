@@ -1,0 +1,25 @@
+.forge-pointer {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: calc(var(--z-toast) + 2);
+  width: 48px;
+  height: 48px;
+  background: no-repeat center / contain;
+  pointer-events: none;
+  visibility: hidden;
+  will-change: transform;
+  contain: strict;
+  backface-visibility: hidden;
+}
+
+@media screen and (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  .forge-pointer[data-mode] {
+    visibility: visible;
+  }
+
+  :root[data-forge-pointer-active="1"],
+  :root[data-forge-pointer-active="1"] body,
+  :root[data-forge-pointer-active="1"]:not(#_) body * {
+    cursor: none;
+  }
+}

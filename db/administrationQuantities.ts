@@ -1,0 +1,6 @@
+/** Requested quantities remain immutable; consumption uses the fulfilled receipt, including zero. */
+export const rejectedQuantitySql=`EXISTS(SELECT 1 FROM administration_rejection_lines x WHERE x.account_group_id=r.account_group_id AND x.request_id=r.id)`;
+export const issuedQuantitySql=`CASE WHEN ${rejectedQuantitySql} THEN 0 WHEN r.status='fulfilled' THEN COALESCE((SELECT json_extract(m.request_json,'$.issued') FROM administration_stock_movements m WHERE m.account_group_id=r.account_group_id AND m.item_id=r.item_id AND json_extract(m.request_json,'$.requestId')=r.id AND json_extract(m.request_json,'$.action')='fulfill_partial_issue' LIMIT 1),r.quantity) ELSE 0 END`;
+export const pendingQuantitySql=`CASE WHEN r.status='pending' AND NOT ${rejectedQuantitySql} THEN r.quantity ELSE 0 END`;
+export const effectiveQuantitySql=`(${issuedQuantitySql}+${pendingQuantitySql})`;
+export const returnLedgerStatusSql=`COALESCE((SELECT m.status FROM administration_stock_movements m WHERE m.account_group_id=r.account_group_id AND m.item_id=r.item_id AND (json_extract(m.request_json,'$.requestId')=r.id OR EXISTS(SELECT 1 FROM administration_rejection_lines x WHERE x.account_group_id=r.account_group_id AND x.request_id=r.id AND x.movement_id=m.id)) AND m.kind='inbound' ORDER BY m.created_at DESC LIMIT 1),'')`;

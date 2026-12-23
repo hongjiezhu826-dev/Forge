@@ -1,0 +1,14 @@
+.ui-dialog.ros-standalone-offer { width: min(640px, calc(100vw - var(--space-6))); }
+.ros-standalone-offer .ui-overlay-body { display: grid; align-content: start; gap: var(--space-5); }
+.ros-standalone-offer__results > .ui-section-header {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+.ros-standalone-offer p { margin: 0; line-height: var(--type-leading-body); }
+.ros-standalone-offer__search { display: grid; gap: var(--space-3); }
+.ros-standalone-offer__results { display: grid; gap: var(--space-4); }
+.ros-standalone-offer__results [role="radiogroup"] { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+.ros-standalone-offer__results [role="radio"] { min-width: 0; min-height: var(--control-height-touch); margin: 0; }
+.ros-standalone-offer__results [role="radio"] .tone-control-row-body span { white-space: normal; overflow-wrap: anywhere; }
+.ros-standalone-offer__error { color: var(--color-state-danger); }
+.ros-standalone-offer .ui-overlay-footer .ui-button { min-width: 120px; min-height: var(--space-control); height: var(--space-control); }

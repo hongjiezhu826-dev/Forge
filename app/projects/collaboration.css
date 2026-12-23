@@ -1,0 +1,13 @@
+.project-collaboration-dialog section { padding-block: var(--space-4); border-bottom: var(--line-hairline) solid var(--color-line); }
+.project-collaboration-dialog .ui-field { margin-block: var(--space-4); }
+.project-collaboration-dialog .project-discussion-list { margin-block: var(--space-4); }
+.project-discussion-list article { padding-block: var(--space-3); border-bottom: var(--line-hairline) solid var(--color-line); }
+.project-discussion-list p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.project-mention-options { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-block: var(--space-4); border: 0; padding: 0; }
+.project-mention-options label { display: flex; align-items: center; gap: var(--space-2); }
+.project-task-row-actions { display: flex; gap: var(--space-2); align-items: center; }
+.project-check-option { display: flex; align-items: center; gap: var(--space-2); margin-block: var(--space-3); }
+
+@media (max-width: 767px) {
+  .project-mention-options label, .project-check-option { min-height: 44px; }
+}

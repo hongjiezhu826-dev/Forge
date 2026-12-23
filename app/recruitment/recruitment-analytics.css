@@ -1,0 +1,248 @@
+.ros-analytics-report {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-4);
+  color: var(--color-ink);
+}
+
+.ros-analytics-report .ros-report-heading {
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin: 0;
+  padding-bottom: var(--space-4);
+}
+.ros-report-heading .ui-section-header__title {
+  font-size: clamp(22px, 2.1vw, 32px);
+  line-height: 1.2;
+}
+.ros-report-positions .ui-data-table-wrap { border-radius: var(--radius-surface); }
+
+.ros-report-filter, .ros-report-dates, .ros-report-preset {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.ros-report-filter {
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-line);
+}
+.ros-report-filter > small, .ros-report-caption, .ros-report-panel header p {
+  color: var(--ros-muted, var(--color-text-muted));
+  font-size: 13px;
+  line-height: 1.55;
+}
+.ros-report-filter > small { font-variant-numeric: tabular-nums; }
+.ros-report-preset .ui-button { min-height: 36px; padding-inline: var(--space-3); }
+.recruitment-os .ros-report-preset .ui-button[aria-pressed="true"] {
+  color: var(--hr-selected-text);
+  border-color: var(--hr-brand);
+  background: var(--hr-selected-bg);
+  box-shadow: none;
+}
+.ros-report-dates {
+  align-items: end;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-line);
+}
+.ros-report-dates label {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-1);
+  font-size: var(--tone-text-caption);
+}
+.ros-report-dates > .ui-button { min-height: max(var(--tone-control-h-md), calc(1.4 * var(--tone-text-caption) + 14px)); }
+
+.ros-analytics-report .ros-report-empty { margin: 0; padding: var(--space-3); border-radius: var(--radius-control); background: var(--hr-surface-subtle); }
+
+.ros-report-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+.ros-report-metric, .ros-report-panel {
+  min-width: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--hr-border);
+  border-radius: var(--radius-surface);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+.ros-report-metric { display: grid; align-content: start; gap: var(--space-3); }
+.ros-report-panel { padding: var(--space-6); }
+.ros-report-metric dt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ros-muted, var(--color-text-muted));
+  font-size: 14px;
+  line-height: 1.45;
+}
+.ros-report-metric dt svg { flex: none; }
+.ros-report-metric dd, .ros-report-durations dd { margin: 0; }
+.ros-report-metric__value {
+  font-size: clamp(26px, 2.5vw, 36px);
+  font-weight: 650;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.ros-report-metric__value small {
+  margin-inline-start: var(--space-1);
+  color: var(--ros-muted, var(--color-text-muted));
+  font-size: 13px;
+  font-weight: 500;
+}
+.ros-report-metric__detail, .ros-report-durations__note, .ros-report-definition p {
+  color: var(--ros-muted, var(--color-text-muted));
+  font-size: 12px;
+  line-height: 1.6;
+}
+.ros-report-charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(250px, 1fr);
+  gap: var(--space-4);
+}
+.ros-report-panel header { margin: 0 0 var(--space-3); }
+.recruitment-os .ros-report-panel .ros-durations-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.ros-report-panel h3, .ros-funnel-summary h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.ros-report-panel header p, .ros-report-caption { margin: var(--space-1) 0 0; }
+.ros-cohort-layout { container: recruitment-funnel / inline-size; min-width: 0; }
+.ros-cohort-funnel { width: 100%; table-layout: fixed; border-collapse: collapse; color: var(--color-ink); font-size: 14px; line-height: 1.45; }
+.ros-cohort-funnel .ros-cohort-count-col { width: 4.25rem; }
+.ros-cohort-funnel .ros-cohort-rate-col { width: 7.25rem; }
+.ros-cohort-funnel th, .ros-cohort-funnel td { padding: var(--space-3) 0; vertical-align: middle; text-align: right; }
+.ros-cohort-funnel thead th {
+  padding: 0 0 var(--space-2); border-bottom: 1px solid var(--color-line);
+  color: var(--color-text-muted); font-size: 13px; font-weight: 500; white-space: nowrap;
+}
+.ros-cohort-funnel th:first-child { text-align: left; }
+.ros-cohort-funnel tbody tr + tr { border-top: 1px solid var(--color-line); }
+.ros-cohort-stage { display: grid; grid-template-columns: 7.25em minmax(0, 1fr); gap: var(--space-3); align-items: center; font-weight: 550; }
+.ros-cohort-count, .ros-cohort-rate { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ros-cohort-count { font-weight: 650; }
+.ros-cohort-rate, .ros-cohort-note { color: var(--color-text-muted); font-size: 13px; }
+.ros-cohort-funnel .ros-cohort-rate small { display: block; font-size: 12px; font-weight: 400; color: var(--color-text-muted); }
+.ros-cohort-note { margin: var(--space-3) 0 0; line-height: 1.5; }
+.recruitment-os .ros-cohort-rejection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.25rem 7.25rem;
+  align-items: center;
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-line);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: right;
+}
+.recruitment-os .ros-cohort-rejection .ros-cohort-stage { text-align: left; }
+.recruitment-os .ros-cohort-rejection .ros-cohort-rate small { display: block; font-size: 12px; }
+.recruitment-os :is(.ros-cohort-track, .ros-report-durations__track) {
+  display: block;
+  overflow: hidden;
+  height: 8px;
+  border-radius: var(--radius-round);
+  background: var(--hr-surface-hover);
+}
+.recruitment-os :is(.ros-cohort-track, .ros-report-durations__track) i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--hr-brand);
+  transform-origin: left center;
+  transform: scaleX(var(--bar-scale, 0));
+  transition: transform 560ms cubic-bezier(0.22, 1.12, 0.36, 1);
+  transition-delay: calc(var(--bar-index, 0) * 55ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .recruitment-os :is(.ros-cohort-track, .ros-report-durations__track) i {
+    transition: none;
+  }
+}
+html:not([data-site-motion="smooth"]) .recruitment-os :is(.ros-cohort-track, .ros-report-durations__track) i {
+  transition: none;
+}
+.recruitment-os :is([data-funnel-stage="mail_resume"], [data-funnel-stage="interview"], [data-funnel-stage="completed"]) .ros-cohort-track i,
+.recruitment-os :is([data-duration-stage="completion"], [data-duration-stage="feedback"]) .ros-report-durations__track i { background: var(--hr-info); }
+.recruitment-os :is([data-funnel-stage="accepted"], [data-funnel-stage="hired"]) .ros-cohort-track i,
+.recruitment-os [data-duration-stage="acceptance"] .ros-report-durations__track i { background: var(--hr-success); }
+.recruitment-os [data-funnel-stage="screening_rejected"] .ros-cohort-track i { background: var(--hr-danger); }
+.ros-report-definition {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-line);
+}
+.ros-report-definition svg { flex: none; margin-top: 2px; color: var(--ros-muted, var(--color-text-muted)); }
+.ros-report-definition p { margin: 0; }
+.ros-report-durations { display: grid; gap: var(--space-5); margin: var(--space-5) 0 0; }
+.ros-report-durations > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-1) var(--space-2); }
+.ros-report-durations dt { font-size: 14px; }
+.recruitment-os .ros-report-durations dt small { color: var(--hr-text-secondary); font-size: var(--type-support); }
+.ros-report-durations__value { font-variant-numeric: tabular-nums; font-weight: 650; }
+.ros-report-durations__track, .ros-report-durations__note { grid-column: 1 / -1; }
+
+.ros-report-positions > header { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.ros-report-positions > header .ui-button, .ros-funnel-summary > header .ui-button { flex: none; }
+.ros-report-positions .ui-button__label { display: flex; align-items: center; gap: var(--space-1); }
+.ros-report-position-name { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); overflow-wrap: anywhere; }
+.ros-report-position-name .ui-button { min-height: 36px; height: auto; padding: var(--space-1) 0; text-align: start; white-space: normal; }
+.ros-report-position-name small { color: var(--ros-muted, var(--color-text-muted)); font-size: 12px; }
+.ros-report-position-name svg { flex: none; }
+.ros-report-positions .ui-data-table { width: 100%; min-width: 0; }
+@media (min-width: 768px) {
+  .ros-report-positions .ui-data-table th:first-child { min-width: max(190px, 14em); }
+}
+.ros-report-positions .ui-data-table caption { height: 0; padding: 0; border: none; }
+.ros-report-positions .ui-data-table :is(td, th) { padding: var(--space-3); font-variant-numeric: tabular-nums; }
+
+
+.recruitment-os .ros-funnel-summary .ros-report-caption { margin: var(--space-1) 0 var(--space-3); }
+.recruitment-os .ros-funnel-summary .ros-cohort-funnel tbody :is(th, td) { padding-block: var(--space-2); }
+@container recruitment-funnel (max-width: 430px) {
+  .ros-cohort-funnel .ros-cohort-count-col { width: 3.25rem; }
+  .ros-cohort-funnel .ros-cohort-rate-col { width: 6rem; }
+  .ros-cohort-stage { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .recruitment-os .ros-cohort-rejection { grid-template-columns: minmax(0, 1fr) 3.25rem 6rem; }
+}
+
+@media (max-width: 1000px) {
+  .ros-report-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ros-report-charts { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+  .ros-report-panel { padding: var(--space-4); }
+}
+@media (max-width: 767px), (max-width: 1023px) and (pointer: coarse) {
+  .ros-report-dates label { flex: 1 1 auto; }
+  .ros-report-dates > .ui-button { flex: 1 0 100%; min-height: calc(var(--control-height-touch) + 2px); }
+}
+@media (max-width: 540px) {
+  .ros-analytics-report .ros-report-heading { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .ros-report-metric { padding: var(--space-3); }
+  .ros-report-kpis { gap: var(--space-2); }
+  .ros-report-metric { gap: var(--space-2); }
+  .ros-report-metric dt svg { display: none; }
+  .ros-report-preset { gap: var(--space-1); }
+  .ros-report-preset .ui-button { min-height: 44px; padding-inline: var(--space-2); }
+  .ros-report-positions > header { flex-wrap: wrap; }
+}
+
+.ros-report-role-filter { display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:100%;font-size:13px; }
+.ros-report-role-filter > span { flex:none; }
+.ros-report-role-filter .ui-choice { width:auto;min-width:8rem;max-width:min(23rem,75vw); }
+@media (max-width:600px) { .ros-report-role-filter {display:grid;width:100%;} .ros-report-role-filter .ui-choice {width:100%;max-width:100%;} }

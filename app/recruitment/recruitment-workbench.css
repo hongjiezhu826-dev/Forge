@@ -1,0 +1,581 @@
+/* Recruitment workspaces share Forge's color and typography tokens. */
+.rw-panel-title, .rw-agenda-date, .rw-offer-context { display:flex; align-items:center; gap:var(--space-3); }
+.recruitment-shell .recruitment-tabs {
+  min-width: 0;
+  scrollbar-width: none;
+}
+.recruitment-shell .ui-pagination { --pagination-control-size: 36px; --pagination-page-width: 36px; }
+.recruitment-shell nav.ui-pagination {
+  position: sticky; bottom: 0; z-index: calc(var(--z-raised) + 1);
+  padding: var(--space-3) var(--space-4);
+  background: var(--hr-surface); border-block-start: 1px solid var(--hr-border);
+  border-radius: 0 0 var(--radius-surface) var(--radius-surface);
+}
+.recruitment-shell .recruitment-os .ros-page { margin-inline:auto; padding:0; }
+.recruitment-os .rw-dashboard .ros-today-heading h2 { font-size:var(--type-heading,20px); }
+.recruitment-os .rw-priority-grid,
+.recruitment-os .rw-secondary-grid { display:grid; gap:var(--space-4); }
+.recruitment-os .rw-priority-grid { grid-template-columns:minmax(0,2.1fr) minmax(260px,1fr); align-items:stretch; }
+.recruitment-os .rw-secondary-grid { grid-template-columns:minmax(0,1fr); margin-top:var(--space-4); }
+.recruitment-os .rw-dashboard .rw-panel:not(.ros-my-queue) { padding:var(--space-4); background:var(--hr-surface-subtle); }
+.rw-panel, .rw-job-metrics > article, .rw-positions, .rw-offer-picker {
+  min-width:0; background:var(--hr-surface); border:1px solid var(--hr-border); border-radius:var(--radius-surface); box-shadow:var(--shadow-card);
+}
+.recruitment-os .rw-dashboard .ros-my-queue { display:flex; flex-direction:column; border-radius:var(--radius-surface); box-shadow:var(--shadow-card); overflow-x:clip; }
+.recruitment-os .rw-dashboard .ros-my-queue > .rw-queue-heading {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:var(--space-3); align-items:start;
+  padding:var(--space-4) var(--space-4) var(--space-2); color:var(--hr-text);
+}
+.recruitment-os .rw-dashboard .rw-queue-title { display:flex; min-height:var(--control-height-sm); flex-wrap:wrap; align-items:center; gap:var(--space-2); }
+.recruitment-os .rw-dashboard .rw-queue-heading .ros-queue-filters {
+  display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:var(--space-1); width:100%; margin:0;
+  padding:var(--space-1); border-radius:var(--radius-control); background:var(--hr-surface-subtle);
+}
+.recruitment-os .rw-dashboard .rw-queue-heading .ros-queue-filters .ui-button {
+  width:100%; min-width:0; min-height:40px; margin:0; padding-inline:var(--space-1);
+}
+.recruitment-os .rw-dashboard .rw-queue-heading .ros-queue-filters .ui-button[aria-pressed=true] { color:var(--hr-selected-text); background:var(--hr-selected-bg); border-color:transparent; font-weight:650; box-shadow:none; }
+.rw-offer-filters .ui-button[aria-pressed=true] { color:var(--hr-selected-text); background:var(--hr-selected-bg); border-color:var(--hr-brand); font-weight:650; box-shadow:none; }
+.recruitment-os .rw-queue-list { container-type:inline-size; list-style:none; padding:0; margin:0; }
+.recruitment-os .rw-queue-list > li + li { border-top:var(--line-hairline) solid var(--hr-border); }
+.recruitment-os .rw-queue-group { border:0; }
+.recruitment-os .rw-queue-list :is(.ui-button[data-queue-row], .ui-disclosure__trigger) {
+  width:100%; height:auto; min-height:68px; padding:var(--space-3) var(--space-4);
+  border:0; border-radius:0; text-align:left; outline-offset:calc(-1 * var(--line-focus));
+}
+.recruitment-os .rw-queue-list [data-queue-row] .ui-button__label { display:block; min-width:0; width:100%; white-space:normal; }
+.recruitment-os .rw-queue-group .ui-disclosure__trigger > span:first-child { display:contents; }
+.recruitment-os .rw-queue-list :is(.ros-queue-copy, .ui-disclosure__trigger) {
+  display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(112px,max-content);
+  gap:var(--space-1) var(--space-4); align-items:center; overflow-wrap:anywhere;
+}
+.recruitment-os .rw-queue-list :is(.rw-queue-main, .rw-queue-meta) { display:grid; min-width:0; gap:var(--space-1); }
+.recruitment-os .rw-queue-list b { color:var(--hr-text); font-weight:600; }
+.recruitment-os .rw-queue-main > :is(b, small) { text-wrap:balance; }
+.recruitment-os .rw-queue-list :is(small, .rw-queue-meta) {
+  font-size:var(--type-support); color:var(--hr-text-secondary); line-height:max(20px, 1.45em);
+}
+.recruitment-os .rw-queue-meta { font-variant-numeric:tabular-nums; }
+.recruitment-os .rw-queue-caption { display:flex; align-items:center; gap:var(--space-2); flex-wrap:wrap; }
+.recruitment-os .rw-queue-list :is(.ros-queue-copy > strong, .ui-disclosure__mark) {
+  grid-column:3; grid-row:1; display:inline-flex; align-items:center; justify-self:end; gap:var(--space-1);
+  color:var(--hr-brand); font-size:var(--type-support); font-weight:600; white-space:nowrap;
+}
+.recruitment-os .rw-queue-list .ros-queue-copy > strong > svg { color:inherit; }
+.recruitment-os .rw-queue-group .ui-disclosure__trigger:hover,
+.recruitment-os .rw-queue-group .ui-disclosure__region { background:var(--hr-surface-subtle); }
+.recruitment-os .rw-queue-group .ui-disclosure__region { padding:0; }
+.recruitment-os .rw-queue-group .ui-button[data-queue-row] {
+  min-height:var(--space-12); padding-block:var(--space-2); border-top:var(--line-hairline) solid var(--hr-border);
+}
+.recruitment-os .rw-queue-group .rw-queue-main { padding-left:var(--space-4); }
+.recruitment-os .rw-queue-group .rw-queue-main b { font-weight:500; }
+@container (max-width:640px) {
+  .recruitment-os .rw-queue-list :is(.ros-queue-copy, .ui-disclosure__trigger) {
+    grid-template-columns:minmax(0,1fr) auto; column-gap:var(--space-2);
+  }
+  .recruitment-os .rw-queue-list :is(.ros-queue-copy > strong, .ui-disclosure__mark) { grid-column:2; }
+  .recruitment-os .rw-queue-list .rw-queue-main { display:contents; }
+  .recruitment-os .rw-queue-main > small { grid-column:1 / -1; }
+  .recruitment-os .rw-queue-list .rw-queue-meta {
+    grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:0 var(--space-3);
+  }
+  .recruitment-os .rw-queue-meta:empty { display:none; }
+  .recruitment-os .rw-queue-group .ui-disclosure__region { padding-left:var(--space-3); }
+}
+.recruitment-os .rw-dashboard .ros-my-queue > .rw-empty-copy { padding:0 var(--space-4) var(--space-4); }
+.recruitment-os .rw-dashboard .ros-my-queue > .rw-queue-footer {
+  margin-block-start:auto;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:var(--space-2) var(--space-4);
+  padding:var(--space-2) var(--space-4) var(--space-3);
+  border-top:var(--line-hairline) solid var(--hr-border);
+}
+.recruitment-os .rw-queue-footer > .rw-queue-mail {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:var(--space-2);
+  min-width:0;
+}
+.recruitment-os .rw-queue-footer > nav.ui-pagination {
+  position:static;
+  flex:1 1 16rem;
+  width:auto;
+  max-width:100%;
+  margin-inline-start:auto;
+  padding:0;
+  border:0;
+  background:transparent;
+}
+.rw-position-summary > .rw-empty-copy { padding:var(--space-4) 0 0; }
+.rw-panel-title { justify-content:space-between; }
+.rw-panel-title h3 { margin:0; font-size:18px; }
+.rw-panel-title .ui-button { padding-inline:var(--space-2); }
+.rw-panel-title .ui-button__label { display:inline-flex; align-items:center; gap:var(--space-1); color:var(--hr-brand); }
+.rw-agenda-date { justify-content:space-between; margin-block:var(--space-3) var(--space-2); }
+.recruitment-os .rw-agenda-date time { font:650 var(--type-title-sm)/1.3 var(--type-family-sans); font-variant-numeric:tabular-nums; }
+.rw-agenda-date span,.rw-empty-copy,.rw-agenda-empty,.rw-agenda li small,.rw-position-summary li small { color:var(--hr-text-secondary); font-size:var(--type-support); }
+.rw-agenda ol,.rw-position-summary ul { list-style:none; margin:0; padding:0; }
+.rw-agenda li button,.rw-position-summary li button,.rw-positions th button.rw-position-open { width:100%; display:flex; align-items:baseline; gap:var(--space-3); padding:var(--space-3) 0; border:0; background:transparent; color:inherit; font:inherit; text-align:start; cursor:pointer; }
+.rw-agenda li button:hover b,.rw-position-summary li button:hover b,.rw-positions th button.rw-position-open:hover strong { color:var(--hr-brand); text-decoration:underline; }
+.rw-agenda li time { flex:none; font:500 var(--type-support)/1.4 var(--type-family-mono); }
+.rw-agenda li button > span { position:relative; border-left:1px solid var(--hr-border); padding-left:var(--space-4); }
+.rw-agenda li button > span::before { content:""; position:absolute; left:-3px; top:.5em; width:5px; height:5px; background:var(--hr-text-secondary); }
+.rw-agenda li[data-current] button > span::before { background:var(--hr-brand); }
+.rw-agenda li small,.rw-position-summary li small,.rw-positions th small,.rw-positions td small { display:block; margin-top:var(--space-1); color:var(--hr-text-secondary); font-weight:400; }
+.recruitment-os .rw-agenda-empty { display:flex; align-items:center; gap:var(--space-2); padding-block:var(--space-2); }
+.rw-agenda-empty p { margin:0; }
+.rw-empty-copy { margin:0; padding:var(--space-5); }
+.recruitment-os .rw-dashboard .ros-kpis,.rw-job-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--space-3); margin-block:var(--space-4) 0; }
+.recruitment-os .rw-dashboard .ros-kpis > .ui-button,
+.recruitment-os .rw-job-metrics > article {
+  padding: var(--space-4);
+  border: 1px solid var(--hr-border);
+  border-radius: var(--radius-surface);
+  background: var(--hr-surface-subtle);
+  box-shadow: var(--shadow-card);
+}
+@media (hover: hover) {
+  .recruitment-os .rw-dashboard .ros-kpis > .ui-button:hover { background: var(--hr-surface); }
+}
+.recruitment-os .rw-position-summary ul {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:var(--space-2);
+  margin-top:var(--space-2);
+}
+.recruitment-os .rw-position-summary li button {
+  height:100%; justify-content:space-between; align-items:center;
+  padding:var(--space-3); border-radius:var(--radius-control); background:var(--hr-surface);
+}
+.recruitment-os .rw-position-summary li button > span:first-child { min-width:0; overflow-wrap:anywhere; }
+.recruitment-os .rw-position-summary li .ui-status-tag { flex:none; }
+.rw-job-metrics { margin-bottom:var(--space-4); }
+.rw-job-metrics > article { display:grid; gap:var(--space-2); align-content:start; }
+.rw-job-metrics span,.rw-job-metrics small { color:var(--hr-text-secondary); font-size:var(--type-support); }
+.rw-job-metrics b { font:650 28px/1.2 var(--type-family-mono); }
+.recruitment-os .rw-position-view { margin-block:var(--space-4) var(--space-3); }
+.rw-position-filters,.rw-offer-picker { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2); padding:var(--space-3); }
+.rw-search,
+.ui-form-scope label.rw-search { display:flex; align-items:center; flex:1 1 200px; min-width:0; gap:var(--space-2); box-sizing:border-box; height:var(--control-height-md); min-height:var(--control-height-md); background:var(--hr-surface); border:var(--line-hairline) solid var(--hr-control-border); border-radius:var(--radius-control); padding:0 var(--space-3); }
+.rw-search.ui-field__control { height:var(--control-height-md); min-height:var(--control-height-md); padding:0 var(--space-3); }
+.rw-search > svg { flex:none; color:var(--hr-text-secondary); }
+.recruitment-os .rw-search input { min-width:0; width:100%; height:100%; min-height:0; margin:0; padding:0; border:0; box-shadow:none; background:transparent; }
+.rw-search:focus-within { outline:2px solid var(--hr-focus); outline-offset:1px; }
+.rw-position-filters select,.rw-offer-picker select { max-width:100%; min-width:0; min-height:40px; }
+.recruitment-os .rw-position-filters { display:grid; grid-template-columns:minmax(0,1fr) minmax(120px,170px) repeat(2,minmax(120px,150px)); }
+.rw-positions { overflow-x:clip; }
+.rw-positions .rw-table-wrap { overflow-x:auto; }
+.rw-positions table { width:100%; border-collapse:collapse; font-size:var(--type-support); text-align:start; }
+.rw-positions :is(th,td) { border-top:1px solid var(--hr-border); padding:var(--space-3); text-align:start; vertical-align:middle; }
+.rw-positions thead { background:var(--hr-surface-subtle); }
+.rw-positions thead th { font-weight:550; white-space:nowrap; }
+.rw-positions th button.rw-position-open { min-width:0; min-height:32px; align-items:center; padding:0; }
+.rw-positions th .rw-position-open strong { overflow-wrap:anywhere; }
+.rw-positions th .rw-position-open svg { flex:none; }
+.recruitment-os .rw-position-title-row { display:flex; align-items:center; gap:var(--space-2); }
+.recruitment-os .rw-positions .rw-position-title-row .rw-key-star-btn {
+  width:28px; height:28px; min-height:0; flex:none; padding:0; color:var(--hr-text-tertiary);
+}
+.recruitment-os .rw-positions .rw-position-title-row .rw-key-star-btn.is-key,
+.recruitment-os .rw-positions .rw-position-title-row .rw-key-star-btn:not(:disabled):hover { color:var(--hr-warning); }
+.recruitment-os .rw-positions .rw-key-star-mark { flex:none; color:var(--hr-warning); }
+.rw-positions th small,.rw-positions td small { font-size:var(--type-label); }
+.rw-positions tbody tr:hover { background:var(--hr-surface-subtle); }
+.rw-purge-dialog .ui-overlay-body { display: grid; gap: var(--space-4); }
+.rw-purge-dialog .ui-overlay-body p { margin: 0; }
+.rw-loading,.rw-load-error { padding-block:var(--space-5); }
+.rw-loading-panels { display:grid; grid-template-columns:2fr 1fr; gap:var(--space-4); margin-top:var(--space-4); }
+.rw-loading-panels > div { display:grid; align-content:start; gap:var(--space-3); padding:var(--space-4); border:1px solid var(--hr-border); background:var(--hr-surface); }
+.rw-loading-panels i { display:block; width:75%; height:var(--space-3); background:var(--hr-surface-hover); }
+.rw-loading-panels i:first-child { width:40%; }
+.ros-offer-workspace .rw-offer-picker {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(280px, 1.5fr);
+  align-items: start;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  padding: var(--space-4);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-surface);
+  background: var(--hr-surface-subtle);
+}
+.rw-offer-filters {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: var(--line-hairline) solid var(--hr-border);
+}
+.rw-offer-picker .ui-field { margin: 0; min-width: 0; }
+.rw-offer-picker .rw-search,
+.rw-offer-picker .rw-search.ui-field__control {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--control-height-md);
+  min-height: var(--control-height-md);
+  padding: 0 var(--space-3);
+  border-color: var(--hr-control-border);
+}
+.rw-offer-picker .ui-choice-trigger {
+  box-sizing: border-box;
+  height: var(--control-height-md);
+  min-height: var(--control-height-md);
+}
+.ros-offer-workspace .rw-offer-count {
+  margin: 0 0 var(--space-2);
+  color: var(--hr-text-secondary);
+  font-size: var(--type-support);
+}
+.ros-offer-workspace .rw-offer-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ros-offer-workspace .rw-offer-row {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: var(--space-control);
+  padding: var(--space-2) var(--space-3);
+}
+.ros-offer-workspace .rw-offer-row > .ui-card-button__content {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+.ros-offer-workspace .rw-offer-row-copy { display: grid; overflow-wrap: anywhere; }
+.ros-offer-workspace .rw-offer-row-statuses {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.ros-offer-workspace .rw-offer-row-copy small,
+.ros-offer-workspace .rw-offer-row-statuses,
+.ros-offer-workspace .rw-offer-row-action {
+  color: var(--hr-text-secondary);
+  font-size: var(--type-support);
+}
+.ros-offer-workspace .rw-offer-row-action { white-space: nowrap; }
+.ros-offer-workspace .rw-offer-context {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  margin-bottom: var(--space-3);
+  padding: var(--space-3);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-surface);
+  background: var(--hr-surface-subtle);
+}
+.ros-offer-workspace .rw-offer-context p { display: grid; gap: var(--space-1); margin: 0; overflow-wrap: anywhere; }
+.ros-offer-workspace .rw-offer-context p span { color: var(--hr-text-secondary); }
+.rw-agenda :is(a,button):focus-visible,.rw-position-summary button:focus-visible,.rw-positions button:focus-visible { outline:2px solid var(--hr-focus); outline-offset:2px; }
+.ros-create-interview-dialog .rw-schedule-shell { margin: 0; padding: 0; }
+.ros-create-interview-dialog .rw-schedule-check { margin: var(--space-3) 0 0; color: var(--hr-text-secondary); }
+.ui-drawer.recruitment-os.rw-recycle-drawer {
+  position: absolute;
+  min-height: 0;
+  padding: 0;
+  background: var(--hr-surface);
+}
+.rw-recycle-drawer .ros-recycle-page { padding: 0; }
+
+@media (min-width: 1024px) and (max-width: 1399px) {
+  .recruitment-shell .recruitment-tabs { gap: var(--space-1); }
+  .recruitment-shell .recruitment-tabs > .ui-tab { gap: var(--space-1); padding-inline: var(--space-3); }
+}
+@media(max-width:1020px) {
+  .recruitment-os .rw-priority-grid { grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr); }
+}
+@media(max-width:767px) {
+  main.recruitment-shell.ui-page-shell { background: var(--hr-bg); }
+  .recruitment-shell .recruitment-os { background: transparent; }
+  .recruitment-shell .recruitment-os .ros-page { padding: var(--space-2) 0 var(--space-5); }
+  .recruitment-os .rw-dashboard .ros-today-heading {
+    padding-inline: var(--space-1);
+    margin-bottom: var(--space-3);
+    gap: var(--space-1) var(--space-2);
+  }
+  .recruitment-os .rw-dashboard .ros-my-queue {
+    background: var(--hr-surface);
+    border: 1px solid var(--hr-border);
+    border-radius: var(--radius-surface);
+    box-shadow: var(--shadow-card);
+  }
+  .recruitment-os .rw-dashboard .rw-panel:not(.ros-my-queue) {
+    background: var(--hr-surface);
+    border: 1px solid var(--hr-border);
+    border-radius: var(--radius-surface);
+    box-shadow: var(--shadow-card);
+  }
+  .recruitment-shell .ui-pagination { --pagination-control-size: var(--control-height-touch); --pagination-page-width: var(--control-height-touch); }
+  .recruitment-shell .recruitment-tabs { scrollbar-width: none; }
+  .recruitment-shell .recruitment-tabs::-webkit-scrollbar { display: none; }
+  .recruitment-shell .recruitment-tabs > .ui-tab { flex: 0 0 auto; min-width: max-content; }
+  .recruitment-shell .recruitment-tabs .ui-tab__icon { display:none; }
+  .recruitment-os .rw-priority-grid { grid-template-columns:minmax(0,1fr); gap: var(--space-3); }
+  .recruitment-os .rw-dashboard .ros-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); gap: var(--space-2); padding: 0; }
+  .recruitment-os .rw-dashboard .ros-kpis > .ui-button { min-height:var(--control-height-touch); padding:var(--space-3); background: var(--hr-surface); border: 1px solid var(--hr-border); border-radius: var(--radius-surface); }
+  .ros-kpi-copy { grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:var(--space-1) var(--space-2); }
+  .ros-kpi-copy > small { grid-column:1 / -1; }
+  .rw-job-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .recruitment-os :is(.rw-dashboard, .rw-positions, .ros-report-panel, .ros-library-page, .rcp-workspace) :is(button, .ui-button),
+  .recruitment-os :is(.ros-report-preset, .ros-record-next) .ui-button,
+  .ros-review :is(.ros-review-breadcrumb, .ros-review-records, .ros-source-panel) .ui-button,
+  .ros-interview-picker-panel :is(.ros-interview-picker-clear, .ros-interview-picker-option).ui-button {
+    min-height:var(--control-height-touch);
+  }
+  .recruitment-os .rw-dashboard .rw-queue-heading .ros-queue-filters {
+    grid-template-columns: repeat(3, minmax(0,1fr));
+  }
+  .recruitment-os .rw-dashboard .rw-queue-heading .ros-queue-filters .ui-button {
+    min-height: var(--control-height-touch);
+    white-space: nowrap;
+  }
+  .recruitment-os .rw-dashboard .rw-queue-heading .ros-queue-filters .ui-button[aria-pressed="true"] {
+    color: var(--hr-on-brand);
+    background: var(--hr-brand);
+    border-color: var(--hr-brand);
+    font-weight: 600;
+  }
+  .rw-search { flex-basis:100%; }
+  .recruitment-os .rw-position-filters { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .recruitment-os .rw-position-filters :is(.rw-search, .rw-position-classification) { grid-column:1/-1; }
+  .recruitment-os .rw-dashboard .ros-my-queue > header { align-items:stretch; }
+  .rw-position-filters select { flex:1; }
+  .ros-offer-workspace .rw-offer-picker { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .ros-offer-workspace .rw-offer-filters { flex-wrap: wrap; }
+  .ros-offer-workspace .rw-offer-row > .ui-card-button__content { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .ros-offer-workspace .rw-offer-row-statuses { grid-area: 2 / 2 / auto / -1; }
+  .rw-positions table,.rw-positions tbody,.rw-positions tbody th { display:block; }
+  .rw-positions thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+  .rw-positions tbody tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-2); padding:var(--space-4); border-top:1px solid var(--hr-border); }
+  .rw-positions :is(th,td) { padding:0; border:0; }
+  .rw-positions tbody th { grid-column:1/-1; }
+  .rw-positions tbody td::before { content:attr(data-label); display:block; font-size:var(--type-label); color:var(--hr-text-secondary); }
+  .rw-positions td small { display:inline; margin-inline-start:var(--space-1); }
+}
+.rw-position-editor .ros-position-header-switches {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+.rw-position-editor .ros-position-header-switches .ui-selection {
+  align-items: center;
+  white-space: nowrap;
+}
+.rw-position-editor .rw-position-modes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--space-1);
+  padding: var(--space-1);
+  margin-bottom: var(--space-4);
+  background: var(--hr-surface-subtle);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-control);
+}
+
+.rw-position-editor .rw-position-modes .ui-tab {
+  min-width: 0;
+  min-height: var(--control-height-touch);
+  justify-content: center;
+  padding-inline: var(--space-1);
+  text-align: center;
+  white-space: normal;
+}
+
+.rw-position-editor .rw-position-modes .ui-tab__label {
+  overflow: visible;
+  white-space: normal;
+}
+
+.ros-library-drawer.rw-position-editor .rw-position-mode-fields :is(input, select) {
+  min-height: var(--control-height-touch);
+}
+
+.ros-library-drawer.rw-position-editor .rw-position-mode-fields select {
+  height: auto;
+  padding: var(--space-2) var(--space-3);
+  appearance: auto;
+  line-height: 1.5;
+}
+
+.rw-position-editor .rw-position-mode-fields input[readonly] {
+  background: var(--hr-surface-subtle);
+}
+
+.rw-position-editor .rw-position-details { margin-top: var(--space-4); }
+
+.rw-position-editor .rw-position-level {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-control);
+  background: var(--hr-surface-subtle);
+}
+
+.rw-position-editor .rw-position-level header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.rw-position-editor .rw-position-level :is(h3, p, ul) { margin: 0; }
+.rw-position-editor .rw-position-level p { overflow-wrap: anywhere; }
+.rw-position-editor .rw-position-level header > span { color: var(--hr-text-secondary); font-size: var(--type-support); }
+.rw-position-editor .rw-position-level ul { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0; list-style: none; }
+.ros-library-position-profile .rw-position-match-basis,
+.ros-report-dialog .rw-position-match-basis { width: fit-content; white-space: normal; font-weight: 650; }
+
+.ros-offer-workspace .rw-offer-workspace-actions {
+  margin-block: var(--space-4);
+}
+
+.recruitment-os .rw-today-aside {
+  display: grid;
+  min-width: 0;
+  grid-template-rows: minmax(min-content, 1fr) auto;
+  gap: var(--space-4);
+}
+.recruitment-os .rw-dashboard .rw-today-aside .rw-panel { background: var(--tone-bg-surface); }
+.recruitment-os .rw-dashboard .rw-today-aside .ros-kpis {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  gap: var(--space-3);
+  background: transparent;
+  border: 0;
+}
+.recruitment-os .rw-dashboard .rw-today-aside .ros-kpis > .ui-button {
+  min-height: 0;
+  min-width: 0;
+  align-items: stretch;
+  padding: var(--space-4);
+  background: var(--tone-bg-surface);
+}
+.recruitment-os .rw-today-aside .ros-kpis .ui-button__label { align-self: flex-start; }
+.recruitment-os .rw-today-aside .ros-kpi-copy { gap: var(--space-2); }
+.recruitment-os .rw-today-aside .ros-kpi-copy > small { background: transparent; overflow-wrap: anywhere; text-wrap: pretty; }
+.recruitment-os .rw-today-aside .ros-kpi-copy > b { font-size: var(--tone-text-2xl); }
+.recruitment-os .rw-today-aside .rw-agenda-empty { padding-block: var(--space-3) var(--space-1); }
+.recruitment-os .rw-today-aside .rw-agenda li button > span,
+.recruitment-os .rw-position-summary li button > span { min-width: 0; overflow-wrap: anywhere; }
+.recruitment-os .rw-today-aside .rw-agenda li small,
+.recruitment-os .rw-position-summary li button b,
+.recruitment-os .rw-positions th button.rw-position-open strong,
+.recruitment-os .rw-queue-main > :is(b, small) {
+  display: -webkit-box;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-wrap: pretty;
+  line-height: 1.5;
+}
+.recruitment-os .rw-position-summary li button > svg { flex: none; }
+.recruitment-os .rw-positions th button.rw-position-open { justify-content: space-between; gap: var(--space-2); }
+.recruitment-os .rw-positions th .rw-position-title-row .rw-key-star-btn { width: 36px; height: 36px; }
+.recruitment-os .rw-positions tbody tr:is(:hover, :focus-within) { background: var(--tone-bg-hover); }
+.recruitment-os .rw-positions tbody th[scope=row] { min-width: 14em; max-width: 23em; }
+.recruitment-os .rw-positions th[scope=row] > small { overflow-wrap: anywhere; line-height: 1.5; }
+.recruitment-os .rw-dashboard .rw-queue-heading .ros-queue-filters {
+  border-radius: var(--tone-radius-lg);
+  background: var(--tone-control-track);
+}
+.recruitment-os .rw-dashboard .rw-queue-heading .ros-queue-filters .ui-button[aria-pressed=true] {
+  color: var(--tone-ink);
+  background: var(--tone-control-thumb);
+  border-color: var(--tone-control-thumb-border);
+  box-shadow: var(--tone-control-thumb-shadow);
+}
+.recruitment-os .rw-queue-list .ui-button:focus-visible .rw-queue-main > :is(b, small),
+.recruitment-os .rw-position-summary li button:focus-visible b,
+.recruitment-os .rw-positions th button.rw-position-open:focus-visible strong,
+.recruitment-os .rw-agenda li button:focus-visible small { display: block; }
+.recruitment-os .rw-queue-list :is(.ui-button[data-queue-row], .ui-disclosure__trigger) { scroll-margin-block: var(--space-5); }
+@media (min-width: 768px) and (max-width: 1100px) {
+  .recruitment-os .rw-dashboard .rw-today-aside .ros-kpis { gap: var(--space-2); }
+  .recruitment-os .rw-dashboard .rw-today-aside .ros-kpis > .ui-button { padding-inline: var(--space-3); }
+}
+@media (max-width: 767px) {
+  .recruitment-os .rw-positions th .rw-position-title-row .rw-key-star-btn { width: var(--control-height-touch); height: var(--control-height-touch); }
+  .recruitment-os .rw-positions tbody th[scope=row] { max-width: none; min-width: 0; }
+}
+
+.ros-offer-workspace .rw-offer-picker .rw-search.ui-field__control {
+  flex: none;
+}
+.ros-offer-workspace .rw-offer-picker { align-items: end; }
+.ros-offer-workspace .rw-offer-picker .rw-search input { padding-block: 0; }
+.ros-offer-workspace .rw-offer-filters .ui-button {
+  min-height: var(--tone-control-h-sm);
+  padding-inline: var(--space-3);
+}
+.ros-offer-workspace .rw-offer-filters .ui-button[aria-pressed=true] {
+  background: var(--tone-control-thumb);
+  border-color: var(--tone-control-thumb-border);
+  color: var(--tone-ink);
+  box-shadow: var(--tone-control-thumb-shadow);
+}
+.ros-interview-stage-header > .ros-interview-position-reason {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  color: var(--hr-warning);
+  background: var(--hr-warning-bg);
+  border-block-start: 1px solid var(--tone-border-subtle);
+  font-size: var(--tone-text-sm);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.recruitment-os .ros-page-title .ros-title-actions:has(.ros-add-interview) {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+.recruitment-os .ros-page-title .ros-title-actions:has(.ros-add-interview) > .ui-button {
+  min-height: var(--control-height-md);
+  margin: 0;
+}
+@media (max-width: 767px) {
+  .recruitment-os .ros-page-title .ros-title-actions:has(.ros-add-interview) > .ui-button,
+  .ros-offer-workspace .rw-offer-picker .rw-search.ui-field__control,
+  .ros-offer-workspace .rw-offer-picker .ui-choice-trigger,
+  .ros-offer-workspace .rw-offer-filters .ui-button { min-height: var(--control-height-touch); }
+}
+@media (min-width: 768px) {
+  .recruitment-os .ros-page-title.ui-section-header:has(.ros-add-interview) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .recruitment-os .ros-page-title:has(.ros-add-interview) .ui-section-header__actions {
+    width: auto;
+    justify-self: end;
+  }
+}
+@container interview-round (width < 560px) {
+  .ros-interview-card > .ros-round-heading .ros-interview-header-actions:has(> .ros-interview-action:nth-of-type(4)) {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+  .ros-round-heading > .ros-interview-header-actions .ros-interview-action {
+    min-height: var(--control-height-touch);
+    height: auto;
+    padding: var(--space-2);
+    white-space: normal;
+  }
+  .ros-round-heading .ros-interview-header-actions .ros-interview-action .ui-button__label {
+    white-space: normal;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  .ros-interview-header-actions .ros-transcript-progress { grid-column: 1 / -1; }
+}

@@ -1,0 +1,1279 @@
+.profile-shell {
+  min-height: 100vh;
+  background:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px),
+    var(--paper);
+  background-size: 54px 54px;
+}
+
+.profile-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 78px;
+  padding: 0 4.5vw;
+  border-bottom: 1px solid var(--line);
+  background: var(--color-surface-subtle);
+  backdrop-filter: blur(16px);
+}
+
+.profile-header > div {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.profile-header a:hover {
+  color: var(--forge);
+}
+
+.profile-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.4fr);
+  gap: 7vw;
+  align-items: center;
+  min-height: 470px;
+  padding: 76px 7vw;
+  border-bottom: 1px solid var(--line);
+}
+
+.profile-hero p,
+.profile-panel > header:not(.ui-section-header) > span {
+  color: var(--forge-deep);
+  font-family: var(--type-family-mono);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.profile-hero h1 {
+  margin: 24px 0;
+  font-size: clamp(58px, 8vw, 118px);
+  line-height: 0.92;
+  letter-spacing: -0.07em;
+}
+
+.profile-hero > div > span {
+  display: block;
+  max-width: 760px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.profile-hero aside {
+  display: grid;
+  gap: 12px;
+  padding: 30px;
+  border: 1px solid var(--black);
+  color: var(--white);
+  background: var(--black);
+  box-shadow: 14px 14px 0 var(--forge);
+}
+
+.profile-hero aside b {
+  font-size: 30px;
+}
+
+.profile-hero aside span,
+.profile-hero aside small {
+  color: var(--color-text-muted);
+}
+
+.profile-workspace {
+  display: grid;
+  gap: 1px;
+  padding: 1px 0;
+  background: var(--line);
+}
+
+.profile-panel {
+  padding: 68px 7vw;
+  background: var(--color-surface);
+}
+
+.profile-panel > header:not(.ui-section-header) {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) auto;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.profile-panel > header:not(.ui-section-header) h2 {
+  margin: -8px 0 10px;
+  font-size: clamp(34px, 4vw, 58px);
+  letter-spacing: -0.05em;
+}
+
+.profile-panel > header:not(.ui-section-header) p,
+.profile-message,
+.personal-center-shell .personal-library-empty,
+.personal-center-shell .personal-library-grid p,
+.personal-center-shell .personal-library-grid dd {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.profile-panel > header:not(.ui-section-header) p {
+  max-width: 760px;
+  margin: 0;
+}
+
+.profile-panel > header:not(.ui-section-header) > b {
+  color: var(--forge);
+  font-size: 58px;
+}
+
+.personal-center-shell .personal-library-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.personal-center-shell .personal-library-header-actions > b {
+  color: var(--forge);
+  font-size: 58px;
+}
+
+.personal-center-shell .personal-library-header-actions > button {
+  min-height: 50px;
+  white-space: nowrap;
+  box-shadow: 6px 6px 0 var(--forge);
+}
+
+.personal-center-shell .profile-identity-body {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 720px);
+  gap: 30px;
+  margin-left: 222px;
+}
+
+.avatar-control {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.avatar-preview {
+  display: grid;
+  width: 148px;
+  height: 148px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--black);
+  color: var(--white);
+  background: var(--black);
+  box-shadow: 9px 9px 0 var(--forge);
+}
+
+.avatar-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-preview b {
+  font-size: 58px;
+}
+
+.avatar-control input {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.avatar-control small {
+  color: var(--muted);
+}
+
+.profile-panel form {
+  display: grid;
+  gap: 16px;
+}
+
+.profile-panel label:not(.ui-field__label):not(.ui-selection) {
+  display: grid;
+  gap: 8px;
+}
+
+.profile-panel label:not(.ui-field__label):not(.ui-selection) > span {
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.profile-panel input:not(.ui-field__control),
+.profile-panel select:not(.ui-field__control),
+.profile-panel textarea:not(.ui-field__control) {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  color: var(--black);
+  background: var(--paper);
+  font: inherit;
+}
+
+.profile-panel input:not(.ui-field__control):focus,
+.profile-panel select:not(.ui-field__control):focus,
+.profile-panel textarea:not(.ui-field__control):focus {
+  outline: 2px solid var(--forge);
+  outline-offset: 1px;
+}
+
+.profile-panel button:not(.ui-button):not(.ui-disclosure__trigger) {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--black);
+  color: var(--white);
+  background: var(--black);
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.profile-panel button:not(.ui-button):not(.ui-disclosure__trigger):disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.profile-panel form > button:not(.ui-button):not(.ui-disclosure__trigger) {
+  justify-self: start;
+  box-shadow: 6px 6px 0 var(--forge);
+}
+
+.personal-center-shell .password-form,
+.personal-center-shell .personal-intake {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-left: 222px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.personal-center-shell .personal-library-group {
+  margin: 36px 0 0 222px;
+}
+
+.personal-center-shell .personal-library-group > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.personal-center-shell .personal-library-group > header > div {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.personal-center-shell .personal-library-group > header h3 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.personal-center-shell .personal-library-group > header > div > span {
+  color: var(--forge);
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.personal-center-shell .personal-library-group > header button {
+  min-height: 42px;
+  padding: 0 15px;
+  font-size: 13px;
+}
+
+.personal-center-shell .personal-library-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 1px;
+  background: var(--line);
+}
+
+.personal-center-shell .personal-library-grid > article {
+  padding: 24px;
+  background: var(--paper);
+}
+
+.personal-center-shell .personal-library-grid article > header {
+  display: flex;
+  justify-content: space-between;
+  color: var(--forge-deep);
+  font-family: var(--type-family-mono);
+  font-weight: 900;
+}
+
+.personal-center-shell .personal-library-grid h4 {
+  margin: 20px 0 12px;
+  font-size: 23px;
+}
+
+.personal-center-shell .personal-library-grid dl {
+  display: grid;
+  gap: 14px;
+}
+
+.personal-center-shell .personal-library-grid dt {
+  margin-bottom: 5px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.personal-center-shell .knowledge-status-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.personal-center-shell .knowledge-status-control .knowledge-delete-button {
+  min-width: 48px;
+  padding: 0;
+  color: var(--forge);
+  background: transparent;
+  box-shadow: none;
+}
+
+.personal-center-shell .knowledge-status-control small {
+  color: var(--forge-deep);
+}
+
+.personal-center-shell .personal-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.personal-center-shell .personal-card-actions .knowledge-status-control {
+  margin-top: 0;
+}
+
+.personal-center-shell .personal-card-actions .knowledge-promote-button {
+  min-height: 46px;
+  padding: 0 15px;
+  border-color: var(--forge);
+  color: var(--forge);
+  background: transparent;
+  font-size: 13px;
+}
+
+.personal-center-shell .personal-card-actions .knowledge-promote-button:disabled {
+  border-color: var(--line);
+  color: var(--muted);
+  background: var(--color-surface-subtle);
+  opacity: 1;
+}
+
+.my-forge-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.45fr);
+  gap: 7vw;
+  align-items: end;
+  min-height: 520px;
+  padding: 74px 7vw;
+  border-bottom: 1px solid var(--line);
+}
+
+.my-forge-hero > div > p,
+.my-forge-overview > header > span,
+.my-forge-memory > header > span,
+.my-forge-account > summary > span {
+  color: var(--forge-deep);
+  font: 900 13px/1 var(--type-family-mono);
+  letter-spacing: 0.1em;
+}
+
+.my-forge-hero h1 {
+  max-width: 950px;
+  margin: 26px 0;
+  font-size: clamp(54px, 7.4vw, 108px);
+  line-height: 0.94;
+  letter-spacing: -0.07em;
+}
+
+.my-forge-hero > div > span {
+  display: block;
+  max-width: 780px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+.my-forge-hero > aside {
+  display: grid;
+  gap: 8px;
+  padding: 30px;
+  color: var(--white);
+  background: var(--black);
+  box-shadow: 12px 12px 0 var(--forge);
+}
+
+.my-forge-hero > aside > span {
+  color: var(--forge);
+  font: 900 12px/1 var(--type-family-mono);
+  letter-spacing: 0.1em;
+}
+
+.my-forge-hero > aside b {
+  margin-top: 18px;
+  font-size: 76px;
+  line-height: 0.9;
+}
+
+.my-forge-hero > aside p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.my-forge-hero > aside small {
+  margin-top: 14px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.my-forge-dashboard {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+}
+
+.my-forge-overview,
+.my-forge-memory {
+  padding: 68px 7vw;
+  background: var(--color-surface);
+}
+
+.my-forge-overview > header,
+.my-forge-memory > header {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) auto;
+  gap: 32px;
+  align-items: start;
+  margin-bottom: 34px;
+}
+
+.my-forge-overview > header h2,
+.my-forge-memory > header h2 {
+  margin: -8px 0 10px;
+  font-size: clamp(36px, 4.6vw, 64px);
+  letter-spacing: -0.055em;
+}
+
+.my-forge-overview > header p,
+.my-forge-memory > header p {
+  max-width: 760px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.my-forge-memory > header > a {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--black);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+:where(.personal-center-shell) .my-forge-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-left: 222px;
+  border: 1px solid var(--line);
+}
+
+.my-forge-metrics article {
+  display: grid;
+  min-height: 170px;
+  align-content: space-between;
+  padding: 22px;
+  border-right: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.my-forge-metrics article:last-child {
+  border-right: 0;
+}
+
+.my-forge-metrics span,
+.my-forge-continue span,
+.my-forge-memory-grid article > header,
+.my-forge-memory-empty > span {
+  color: var(--forge-deep);
+  font: 900 12px/1 var(--type-family-mono);
+  letter-spacing: 0.08em;
+}
+
+.my-forge-metrics b {
+  color: var(--forge);
+  font-size: 54px;
+  line-height: 1;
+}
+
+.my-forge-metrics p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+:where(.personal-center-shell) .my-forge-continue {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 0.35fr);
+  gap: 38px;
+  margin: 26px 0 0 222px;
+  padding: 34px;
+  color: var(--white);
+  background: var(--black);
+  box-shadow: 10px 10px 0 var(--forge);
+}
+
+.my-forge-continue h3 {
+  margin: 18px 0 12px;
+  font-size: clamp(28px, 3vw, 44px);
+  letter-spacing: -0.035em;
+}
+
+.my-forge-continue p {
+  max-width: 720px;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.my-forge-continue aside {
+  display: grid;
+  align-content: end;
+  gap: 12px;
+  border-left: 1px solid var(--color-ink);
+  padding-left: 28px;
+}
+
+.my-forge-continue aside small {
+  color: var(--color-text-muted);
+}
+
+.my-forge-continue aside b {
+  font-size: 18px;
+}
+
+.my-forge-continue a {
+  justify-self: start;
+  margin-top: 10px;
+  padding: 13px 16px;
+  color: var(--hr-on-brand);
+  background: var(--forge);
+  font-weight: 900;
+}
+
+.my-forge-empty {
+  align-items: end;
+}
+
+.my-forge-empty > a {
+  justify-self: end;
+}
+
+:where(.personal-center-shell) .my-forge-memory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-left: 222px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+:where(.personal-center-shell) .my-forge-project-list {
+  margin-left: 222px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.my-forge-project-list > header,
+.my-forge-project-list > article {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.4fr) minmax(130px, .6fr) minmax(170px, .8fr) minmax(140px, .65fr) 130px;
+  gap: 18px;
+  align-items: center;
+  min-width: 920px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.my-forge-project-list {
+  overflow-x: auto;
+}
+
+.my-forge-project-list > header {
+  color: var(--forge-deep);
+  background: var(--color-surface-subtle);
+  font: 900 12px/1 var(--mono);
+  letter-spacing: .08em;
+}
+
+.my-forge-project-list > article:last-child {
+  border-bottom: 0;
+}
+
+.my-forge-project-list article > div {
+  display: grid;
+  gap: 6px;
+}
+
+.my-forge-project-list b {
+  font-size: 15px;
+}
+
+.my-forge-project-list p,
+.my-forge-project-list small {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.my-forge-project-list article > div:nth-child(2) > span {
+  color: var(--forge);
+  font: 900 12px/1 var(--mono);
+}
+
+.my-forge-project-list .is-risk {
+  color: var(--color-accent);
+  font-weight: 900;
+}
+
+.my-forge-project-list a {
+  justify-self: start;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--black);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.my-forge-memory-grid article {
+  display: grid;
+  align-content: start;
+  min-height: 390px;
+  padding: 26px;
+  background: var(--paper);
+}
+
+.my-forge-memory-grid article > header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.my-forge-memory-grid article > header span {
+  color: var(--forge);
+}
+
+.my-forge-memory-grid h3 {
+  margin: 25px 0 14px;
+  font-size: 24px;
+}
+
+.my-forge-memory-grid > article > p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.my-forge-memory-grid dl {
+  display: grid;
+  gap: 17px;
+  margin: 28px 0 0;
+}
+
+.my-forge-memory-grid dt {
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.my-forge-memory-grid dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+:where(.personal-center-shell) .my-forge-memory-empty {
+  margin-left: 222px;
+  padding: 38px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.my-forge-memory-empty h3 {
+  margin: 20px 0 10px;
+  font-size: 20px;
+}
+
+.my-forge-memory-empty p,
+.my-forge-memory-more {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.my-forge-memory-empty a {
+  display: inline-block;
+  margin-top: 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--black);
+  font-weight: 900;
+}
+
+:where(.personal-center-shell) .my-forge-memory-more {
+  margin: 20px 0 0 222px;
+}
+
+.my-forge-account {
+  background: var(--color-surface);
+}
+
+.my-forge-account > summary {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) auto;
+  gap: 32px;
+  align-items: center;
+  padding: 28px 7vw;
+  cursor: pointer;
+  list-style: none;
+}
+
+.my-forge-account > summary::-webkit-details-marker {
+  display: none;
+}
+
+.my-forge-account > summary > div {
+  display: grid;
+  gap: 5px;
+}
+
+.my-forge-account > summary b {
+  font-size: 24px;
+}
+
+.my-forge-account > summary small {
+  color: var(--muted);
+}
+
+.my-forge-account > summary i {
+  font-size: 30px;
+  font-style: normal;
+  transition: transform 180ms ease;
+}
+
+.my-forge-account[open] > summary i {
+  transform: rotate(45deg);
+}
+
+.my-forge-account > .profile-workspace {
+  border-top: 1px solid var(--line);
+}
+
+.owner-center-governance {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  margin: 0 28px 28px;
+  padding: 22px 24px;
+  border: 1px solid var(--black);
+  background: var(--color-surface);
+}
+
+.owner-center-governance > span { color: var(--forge); font: 900 12px/1 var(--type-family-mono); letter-spacing: .12em; }
+.owner-center-governance h3 { margin: 0 0 6px; font-size: 20px; }
+.owner-center-governance p { margin: 0; color: var(--muted); font-size: 13px; }
+.owner-center-governance a { padding: 11px 14px; border: 1px solid var(--black); color: var(--white); background: var(--black); font-size: 12px; font-weight: 900; white-space: nowrap; }
+.owner-center-governance a:hover { border-color: var(--forge); background: var(--forge); }
+
+@media (max-width: 900px) {
+  .profile-header {
+    align-items: flex-start;
+    gap: 16px;
+    padding-block: 16px;
+  }
+
+  .profile-header > div {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .profile-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .my-forge-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .my-forge-overview > header,
+  .my-forge-memory > header,
+  .my-forge-account > summary {
+    grid-template-columns: 1fr;
+  }
+
+  .my-forge-metrics,
+  .my-forge-memory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :where(.personal-center-shell) .my-forge-metrics,
+  :where(.personal-center-shell) .my-forge-project-list,
+  :where(.personal-center-shell) .my-forge-continue,
+  :where(.personal-center-shell) .my-forge-memory-grid,
+  :where(.personal-center-shell) .my-forge-memory-empty,
+  :where(.personal-center-shell) .my-forge-memory-more {
+    margin-left: 0;
+  }
+
+  .my-forge-metrics article:nth-child(2) {
+    border-right: 0;
+  }
+
+  .my-forge-metrics article:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .my-forge-continue {
+    grid-template-columns: 1fr;
+  }
+
+  .my-forge-continue aside {
+    border-top: 1px solid var(--color-ink);
+    border-left: 0;
+    padding-top: 24px;
+    padding-left: 0;
+  }
+
+  .profile-panel > header {
+    grid-template-columns: 1fr;
+  }
+
+  .personal-center-shell .personal-library-header-actions {
+    justify-content: space-between;
+  }
+
+  .personal-center-shell .profile-identity-body,
+  .personal-center-shell .password-form,
+  .personal-center-shell .personal-intake,
+  .profile-message,
+  .personal-center-shell .personal-library-group {
+    margin-left: 0;
+  }
+
+  .personal-center-shell .profile-identity-body,
+  .personal-center-shell .personal-library-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .owner-center-governance {
+    grid-template-columns: 1fr;
+    margin: 0 18px 18px;
+  }
+
+  .owner-center-governance a { justify-self: start; }
+
+  .personal-center-shell .password-form,
+  .personal-center-shell .personal-intake {
+    grid-template-columns: 1fr;
+  }
+
+  .personal-center-shell .personal-intake-notes,
+  .personal-center-shell .personal-intake button,
+  .personal-center-shell .password-form button {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .my-forge-hero {
+    min-height: auto;
+    padding-block: 52px;
+  }
+
+  .my-forge-metrics,
+  .my-forge-memory-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .my-forge-metrics article {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .my-forge-metrics article:last-child {
+    border-bottom: 0;
+  }
+
+  .my-forge-memory-grid article {
+    min-height: auto;
+  }
+}
+
+.unified-today-dashboard .my-forge-overview > header > a,
+.unified-today-dashboard .my-forge-memory > header > a {
+  align-self: start;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ink);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+:where(.personal-center-shell) .today-work-list,
+:where(.personal-center-shell) .today-project-grid {
+  margin-left: 222px;
+}
+
+.today-work-list {
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.today-work-list article {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.today-work-list article:last-child { border-bottom: 0; }
+.today-work-list article > div { display: grid; gap: 5px; }
+.today-work-list p { margin: 0; color: var(--muted); line-height: 1.55; }
+.today-work-list small { color: var(--muted); font-size: 12px; }
+.today-work-list article > a { min-width: 76px; font-size: 13px; font-weight: 900; text-align: right; }
+
+.today-project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 360px));
+  gap: 12px;
+  border: 0;
+  background: transparent;
+}
+
+.today-project-grid > article { display: flex; min-height: 178px; overflow: hidden; flex-direction: column; padding: 20px; border: 1px solid var(--line); background: var(--white); }
+.today-project-grid article > header, .today-project-grid article > footer { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.today-project-grid article > header span { color: var(--forge-deep); font: 900 12px/1 var(--mono); }
+.today-project-grid article > header small { font-size: 12px; }
+.today-project-grid h3 { margin: 22px 0 8px; overflow: hidden; font-size: 20px; text-overflow: ellipsis; white-space: nowrap; }
+.today-project-grid p { margin: 0; color: var(--muted); line-height: 1.7; }
+.today-project-grid footer {
+  min-height: 0;
+  margin-top: auto;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 12px;
+}
+.today-project-grid footer a { color: var(--ink); font-size: 13px; font-weight: 900; }
+
+@media (max-width: 900px) {
+  :where(.personal-center-shell) .today-work-list,
+  :where(.personal-center-shell) .today-project-grid { margin-left: 0; }
+}
+
+@media (max-width: 680px) {
+  .today-project-grid { grid-template-columns: 1fr; }
+  .today-work-list article { grid-template-columns: 44px minmax(0, 1fr); }
+  .today-work-list article > a { grid-column: 2; text-align: left; }
+}
+
+/* Shared Swiss route grammar: /today and /profile. Desktop is the supported canvas. */
+.people-route-stack,
+.personal-center-shell .profile-workspace {
+  display: grid;
+  gap: var(--space-12);
+  padding: 0;
+  background: transparent;
+}
+
+.people-section,
+.personal-center-shell .profile-panel {
+  display: grid;
+  gap: var(--space-5);
+  padding: 0;
+  background: transparent;
+}
+
+.people-section-title,
+.profile-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.people-section-title > svg,
+.profile-section-title > svg {
+  flex: 0 0 auto;
+  color: var(--color-accent);
+}
+
+.today-page .people-route-stack { gap: clamp(20px, 3vw, 36px); }
+.today-page .people-section {
+  min-width: 0;
+  gap: 0;
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--hr-border);
+  border-radius: var(--radius-surface);
+  background: var(--hr-surface);
+  box-shadow: var(--shadow-card);
+}
+.today-page .people-section > .ui-section-header { margin: 0 0 16px; border: 0; padding: 0; }
+.today-page .people-section-title > svg { color: var(--hr-text-secondary); }
+.today-task-summary { display: grid; min-width: 0; gap: 4px; color: var(--hr-text); line-height: 1.55; }
+.today-task-summary strong { font-size: 15px; font-weight: 600; }
+.today-task-summary > span { color: var(--hr-text-secondary); font-size: 14px; }
+.today-priority {
+  display: inline-flex;
+  min-width: max-content;
+  white-space: nowrap;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-control);
+  color: var(--hr-text-secondary);
+  background: var(--hr-surface-subtle);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.6;
+}
+.today-priority.is-urgent { color: var(--hr-danger); background: var(--hr-danger-bg); }
+.today-priority.is-high { color: var(--hr-warning); background: var(--hr-warning-bg); }
+.today-empty { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.today-empty > .ui-inline-notice { max-width: 100%; }
+.today-page .today-project-grid, .today-knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(250px,100%),1fr));
+  gap: 16px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+.today-page .today-project-grid > article, .today-knowledge-grid > article {
+  display: flex; min-width: 0; min-height: 0; flex-direction: column; gap: 9px;
+  padding: 16px 18px; border: 1px solid var(--hr-border); border-radius: var(--radius-control); background: var(--hr-surface);
+}
+.today-page .today-project-grid article > header, .today-page .today-project-grid article > footer, .today-knowledge-grid article > header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  color: var(--hr-text-secondary); font-size: 13px; line-height: 1.5;
+}
+.today-page .today-project-grid article > header span { color: var(--hr-text-secondary); font: inherit; }
+.today-page .today-project-grid h3, .today-knowledge-grid h3 {
+  margin: 0; overflow-wrap: anywhere; white-space: normal; color: var(--hr-text); font-size: 18px; font-weight: 600; line-height: 1.5;
+}
+.today-page .today-project-grid p, .today-knowledge-grid p, .today-knowledge-grid dd {
+  margin: 0; color: var(--hr-text-secondary); font-size: 14px; line-height: 1.7;
+}
+.today-page .today-project-grid footer { margin: auto 0 0; padding-top: 8px; border: 0; background: transparent; }
+.today-knowledge-grid dl { display: grid; gap: 8px; margin: 0; }
+.today-knowledge-grid dt { color: var(--hr-text); font-weight: 550; }
+.personal-center-shell .profile-identity-body {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 680px);
+  gap: var(--space-8);
+  margin: 0;
+  padding: var(--space-6);
+  border: var(--line-hairline) solid var(--color-ink);
+  background: var(--color-surface);
+}
+
+.personal-center-shell .avatar-control {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  cursor: pointer;
+}
+
+.personal-center-shell .avatar-preview {
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.personal-center-shell .avatar-control small {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--type-micro);
+  line-height: 1.5;
+}
+
+.personal-center-shell .profile-form,
+.personal-center-shell .password-form,
+.personal-center-shell .personal-intake {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-6);
+  border: var(--line-hairline) solid var(--color-ink);
+  background: var(--color-surface);
+}
+
+.personal-center-shell .profile-form {
+  grid-template-columns: 1fr;
+  padding: 0;
+  border: 0;
+}
+
+.personal-center-shell .profile-form .ui-action-bar,
+.personal-center-shell .password-form .ui-action-bar,
+.personal-center-shell .personal-intake .ui-action-bar {
+  grid-column: 1 / -1;
+}
+
+.personal-center-shell .personal-intake-notes {
+  grid-column: 1 / -1;
+}
+
+.personal-center-shell .profile-message {
+  margin: 0;
+}
+
+.profile-section-count {
+  min-width: 56px;
+  color: var(--color-accent);
+  font: 800 var(--type-title)/1 var(--type-family-mono);
+  text-align: right;
+}
+
+.personal-center-shell .feishu-content { display: grid; gap: var(--space-3); }
+.personal-center-shell .feishu-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  color: var(--hr-text-secondary);
+  font-size: var(--type-support);
+}
+.personal-center-shell .feishu-summary:empty { display: none; }
+.personal-center-shell .feishu-connection {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.personal-center-shell .feishu-connection > span {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-round);
+  background: var(--hr-surface-hover);
+  color: var(--hr-text-secondary);
+  font-size: var(--type-support);
+}
+.personal-center-shell .feishu-help { color: var(--hr-text-secondary); font-size: var(--type-support); }
+.feishu-error { color: var(--color-project-urgent); }
+.feishu-setup { border-top: 1px solid var(--line); padding-top: var(--space-4); }
+.feishu-setup summary { cursor: pointer; font-size: 14px; }
+.feishu-setup li { margin-block: var(--space-3); line-height: 1.7; }
+.feishu-setup code { overflow-wrap: anywhere; }
+.profile-assessment,.feishu-history { --type-label:var(--type-body); --type-support:var(--type-body); }
+.feishu-history ul { color:var(--color-ink); list-style: none; padding: 0; margin: 0; }
+.feishu-history li { display: grid; grid-template-columns: 100px 100px minmax(0,1fr); gap: var(--space-3); padding-block: var(--space-3); border-bottom: 1px solid var(--line); font-size: 13px; }
+.feishu-history small { grid-column: 1 / -1; }
+
+.feishu-setup ol { list-style: decimal; padding-left: var(--space-6); font-size: 14px; }
+
+/* HR 9.0: compact settings, retaining security and notification explanations. */
+.personal-center-shell .profile-workspace { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); overflow-wrap: anywhere; }
+.personal-center-shell .profile-panel { padding: var(--space-5); border: 1px solid var(--hr-border); border-radius: var(--radius-surface); background: var(--hr-surface); box-shadow: var(--shadow-card); }
+.personal-center-shell .profile-identity-body { grid-template-columns: 176px minmax(0, 540px); padding: var(--space-4) 0 0; gap: var(--space-6); border: 0; }
+.personal-center-shell .avatar-control { position: relative; justify-items: center; text-align: center; gap: var(--space-3); }
+.personal-center-shell .avatar-control input { position: absolute; inset: 0; width: 1px; height: 1px; pointer-events: none; }
+.personal-center-shell .avatar-upload-trigger { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--hr-border); border-radius: var(--radius-control); background: var(--hr-surface-subtle); color: var(--hr-text); font-size: 13px; font-weight: 500; white-space: nowrap; }
+.personal-center-shell .avatar-control:hover .avatar-upload-trigger { border-color: var(--hr-control-border); background: var(--hr-surface-hover); }
+.personal-center-shell .avatar-upload-hint { display: block; font-size: 12px; line-height: 1.4; color: var(--hr-text-tertiary); text-align: center; white-space: nowrap; }
+.personal-center-shell .avatar-preview { width: 80px; height: 80px; border-radius: var(--radius-round); box-shadow: none; }
+.personal-center-shell .avatar-preview .ui-person-avatar { width: 100%; height: 100%; font-size: var(--type-title); }
+.personal-center-shell .avatar-preview { border-color: var(--color-line); color: var(--color-ink); background: var(--color-surface-subtle); }
+.personal-center-shell .avatar-control:focus-within .avatar-preview { outline: var(--line-focus) solid var(--color-accent); outline-offset: var(--space-1); }
+.personal-center-shell .password-form, .personal-center-shell .personal-intake { padding: var(--space-4); gap: var(--space-3); border-color: var(--hr-border); border-radius: var(--radius-surface); background: var(--hr-surface-subtle); }
+.personal-center-shell .avatar-control small { font-size: var(--type-support); }
+.profile-password-dialog .password-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); margin: var(--space-4) 0 0; padding: 0; border: 0; background: var(--color-surface); }
+.profile-password-dialog .forge-dialog-actions { margin-top: var(--space-1); }
+.personal-center-shell .profile-panel > .ui-section-header { padding: 0; border: 0; }
+
+.personal-center-shell .profile-section-title > svg { width: 20px; height: 20px; color: var(--color-text-muted); }
+.personal-center-shell .profile-panel :is(input:not([type="file"]), textarea, select) { max-width: 100%; }
+.personal-center-shell .profile-panel :is(input:not([type="file"]), textarea, select):not(.tone-field-surface) { border-radius: var(--radius-control); }
+.personal-center-shell summary:focus-visible, .my-forge-account > summary:focus-visible { outline: 2px solid var(--hr-focus); outline-offset: 2px; }
+@media (max-width: 767px) {
+  .personal-center-shell .profile-identity-body, .personal-center-shell .password-form { grid-template-columns: minmax(0, 1fr); }
+  .my-forge-account > summary, .feishu-setup > summary,
+  .personal-center-shell .profile-panel :is(button, input:not([type="file"]), textarea, select, a),
+  .profile-password-dialog :is(button, input) { min-height: var(--control-height-touch); }
+  .feishu-setup > summary { align-content: center; }
+  .personal-center-shell .profile-panel a { display: inline-flex; align-items: center; }
+  .personal-center-shell .feishu-history li { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .personal-center-shell .feishu-history li > :nth-child(n+3) { grid-column: 1 / -1; }
+}
+
+@media (max-width: 1023px) {
+  .today-page .people-route-stack > section { min-width: 0; }
+  .today-page .today-project-grid, .today-page .today-knowledge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .today-page .today-task-table { min-width: 0; }
+  .today-page .today-task-summary { min-width: 0; overflow-wrap: anywhere; }
+  .today-page .today-project-grid article > header, .today-page .today-project-grid article > footer,
+  .today-page .today-knowledge-grid article > header { flex-wrap: wrap; }
+  .today-page .today-project-grid h3, .today-page .today-knowledge-grid h3 { white-space: normal; overflow-wrap: anywhere; }
+  .today-page .ui-button { min-height: 40px; }
+}
+@media (max-width: 600px) {
+  .today-page .today-project-grid, .today-page .today-knowledge-grid, .today-page .today-empty { grid-template-columns: minmax(0, 1fr); }
+  .today-page .today-project-grid > article, .today-page .today-knowledge-grid > article { min-height: 0; padding: var(--space-4); }
+}
+
+@media (max-width: 680px) {
+  .today-task-table thead, .today-task-table caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .today-task-table tbody, .today-task-table { display: block; }
+  .today-task-table tbody tr { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px 10px; padding: 14px 12px; border-bottom: 1px solid var(--hr-border); }
+  .today-task-table tbody tr:last-child { border-bottom: 0; }
+  .today-task-table tbody td { min-width: 0; border: 0; padding: 0; text-align: start; white-space: normal; }
+  .today-task-table tbody td:nth-child(1) { grid-area: 1 / 2; justify-self: end; }
+  .today-task-table tbody td:nth-child(2) { grid-area: 1 / 1; }
+  .today-task-table tbody td:nth-child(3), .today-task-table tbody td:nth-child(4) { grid-column: 1; color: var(--hr-text-secondary); font-size: 13px; }
+  .today-task-table tbody td:last-child { grid-column: 2; grid-row: 2 / 4; align-self: end; }
+}
+
+.personal-center-shell .profile-library { container: profile-library / inline-size; }
+.personal-center-shell .profile-library .personal-intake {
+  grid-template-columns: minmax(140px, .75fr) minmax(0, 1.6fr);
+  gap: var(--space-4);
+  padding: var(--space-4);
+  margin-block-start: var(--space-4);
+  border: 1px solid var(--tone-border);
+  border-radius: var(--tone-radius-lg);
+  background: var(--hr-surface-subtle);
+}
+.personal-center-shell .personal-intake > * { min-width: 0; }
+.personal-center-shell .personal-intake .ui-action-bar { justify-content: flex-end; }
+.personal-center-shell .profile-library .profile-section-count {
+  font: var(--tone-weight-semibold) var(--tone-text-lg)/1.4 var(--tone-font-sans);
+  color: var(--tone-ink-muted);
+}
+@container profile-library (width < 620px) {
+  .personal-center-shell .profile-library .personal-intake {
+    grid-template-columns: minmax(0,1fr);
+    padding: var(--space-3);
+    gap: var(--space-3);
+  }
+  .personal-center-shell .profile-library .personal-intake :is(.ui-action-bar__actions, .ui-action-bar .ui-button) { width: 100%; }
+}

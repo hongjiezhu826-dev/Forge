@@ -1,0 +1,30 @@
+/* Audited route scope also reaches portal content. Business state remains immediate. */
+html[data-site-motion="smooth"] :where(.ui-tab, .ui-menu-trigger, a):active { transform: none; }
+
+.ui-menu-surface[data-site-motion="smooth"] {
+  animation: none;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 160ms var(--ease-swiss-snap), transform 160ms var(--ease-swiss-snap);
+}
+.ui-menu-surface[data-site-motion="smooth"][data-side="top"] { transform-origin: bottom right; }
+.ui-menu-surface[data-site-motion="smooth"][data-side="top"][data-align="start"] { transform-origin: bottom left; }
+@starting-style {
+  .ui-menu-surface[data-site-motion="smooth"] { opacity: 0; transform: translateY(-4px) scale(.97); }
+  .ui-menu-surface[data-site-motion="smooth"][data-side="top"] { opacity: 0; transform: translateY(4px) scale(.97); }
+}
+.ui-menu-surface[data-site-motion="smooth"][data-motion="none"] { transition: none; }
+
+.ui-disclosure[data-site-motion="smooth"] { transition: none; }
+.ui-disclosure[data-site-motion="smooth"] > .ui-disclosure__region { opacity: 1; transition: opacity 160ms var(--ease-swiss-snap); }
+@starting-style {
+  .ui-disclosure[data-site-motion="smooth"][data-motion="transition"] > .ui-disclosure__region:not([hidden]) { opacity: 0; }
+}
+.ui-disclosure[data-site-motion="smooth"][data-motion="none"] > .ui-disclosure__region,
+.ui-disclosure[data-site-motion="smooth"][data-motion="none"] .ui-disclosure__mark { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-menu-surface[data-site-motion="smooth"] { transform: none; transition: none; }
+  .ui-disclosure[data-site-motion="smooth"] > .ui-disclosure__region,
+  .ui-disclosure[data-site-motion="smooth"] .ui-disclosure__mark { transition: none; }
+}

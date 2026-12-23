@@ -1,0 +1,13 @@
+import { env } from 'cloudflare:workers';
+import { NextRequest, NextResponse } from 'next/server';
+import { viewPublicOffer } from '../../../../../db/recruitment/offerDelivery';
+import { errorResponse, expectedHttpError } from '../../../../../lib/server/httpErrors';
+export const runtime = 'edge';
+export async function POST(request: NextRequest) {
+  try {
+    const body: unknown = await request.json().catch(() => null);
+    if (!body || typeof body !== 'object' || Array.isArray(body) || Object.keys(body).some(key => key !== 'token')) throw expectedHttpError('invalid_request');
+    const data = await viewPublicOffer(env.DB, (body as { token: string }).token);
+    return NextResponse.json({ ok: true, data }, { headers: { 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer' } });
+  } catch (error) { return errorResponse({ request, route: '/api/public/offers/view', error, fallbackCode: 'OFFER_LINK_UNAVAILABLE', fallbackMessage: '此 Offer 链接暂时不可用。' }); }
+}

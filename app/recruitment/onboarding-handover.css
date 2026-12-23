@@ -1,0 +1,429 @@
+.ui-dialog.ros-handover-dialog {
+  width: min(1080px, calc(100vw - var(--space-6)));
+  max-height: min(92vh, 920px);
+}
+
+.ros-handover-dialog .ui-overlay-body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+}
+
+.ros-handover-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-control);
+  background: var(--hr-surface-subtle);
+  font-size: var(--type-support);
+  color: var(--hr-text-secondary);
+}
+
+.ros-handover-banner.is-warning {
+  border-color: color-mix(in srgb, var(--hr-warning) 35%, transparent);
+  background: color-mix(in srgb, var(--hr-warning) 9%, var(--hr-surface));
+  color: var(--hr-text);
+}
+
+.ros-handover-banner.is-danger {
+  border-color: color-mix(in srgb, var(--hr-danger) 35%, transparent);
+  background: color-mix(in srgb, var(--hr-danger) 8%, var(--hr-surface));
+  color: var(--hr-danger);
+}
+
+.ros-handover-banner.is-success {
+  border-color: color-mix(in srgb, var(--hr-success) 35%, transparent);
+  background: color-mix(in srgb, var(--hr-success) 9%, var(--hr-surface));
+  color: var(--hr-success);
+}
+
+.ros-handover-banner__copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ros-handover-banner__copy strong {
+  color: var(--hr-text);
+  font-size: var(--type-label);
+}
+
+.ros-handover-section {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-surface);
+  background: var(--hr-surface);
+}
+
+.ros-handover-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.ros-handover-section__head h3 {
+  margin: 0;
+  color: var(--hr-text);
+  font-size: var(--type-title-sm);
+  font-weight: 700;
+}
+
+.ros-handover-section__head p {
+  margin: 0;
+  color: var(--hr-text-muted);
+  font-size: var(--type-support);
+}
+
+.ros-handover-track-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ros-handover-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.ros-handover-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ros-handover-span-all {
+  grid-column: 1 / -1;
+}
+
+.ros-handover-dialog textarea {
+  width: 100%;
+  min-height: 76px;
+  padding: var(--space-2) var(--space-3);
+  border: var(--line-hairline) solid var(--hr-border-strong);
+  border-radius: var(--radius-control);
+  background: var(--hr-surface);
+  color: var(--hr-text);
+  font: inherit;
+  font-size: var(--type-label);
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.ros-handover-check-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.ros-handover-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--hr-text);
+  font-size: var(--type-label);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ros-handover-checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--hr-brand);
+}
+
+.ros-handover-files {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.ros-handover-file-box {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: var(--line-hairline) dashed var(--hr-border-strong);
+  border-radius: var(--radius-control);
+  background: var(--hr-surface-subtle);
+}
+
+.ros-handover-file-box strong {
+  color: var(--hr-text);
+  font-size: var(--type-label);
+}
+
+.ros-handover-file-box small {
+  color: var(--hr-text-muted);
+  font-size: var(--type-micro);
+}
+
+.ros-handover-file-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ros-handover-file-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-round);
+  background: var(--hr-surface);
+  color: var(--hr-text);
+  font-size: var(--type-micro);
+}
+
+.ros-handover-recipients {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.ros-handover-card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-surface);
+  background: var(--hr-surface-subtle);
+}
+
+.ros-handover-card.is-selected {
+  border-color: color-mix(in srgb, var(--hr-brand) 45%, var(--hr-border));
+  background: var(--hr-surface);
+}
+
+.ros-handover-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.ros-handover-card__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.ros-handover-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+
+.ros-handover-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-2);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-round);
+  background: var(--hr-surface-subtle);
+  color: var(--hr-text-secondary);
+  font-size: var(--type-micro);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ros-handover-tag.is-brand {
+  border-color: color-mix(in srgb, var(--hr-brand) 30%, transparent);
+  background: color-mix(in srgb, var(--hr-brand) 10%, var(--hr-surface));
+  color: var(--hr-brand);
+}
+
+.ros-handover-tag.is-success {
+  border-color: color-mix(in srgb, var(--hr-success) 30%, transparent);
+  background: color-mix(in srgb, var(--hr-success) 10%, var(--hr-surface));
+  color: var(--hr-success);
+}
+
+.ros-handover-tag.is-warning {
+  border-color: color-mix(in srgb, var(--hr-warning) 35%, transparent);
+  background: color-mix(in srgb, var(--hr-warning) 10%, var(--hr-surface));
+  color: var(--hr-warning);
+}
+
+.ros-handover-tag.is-danger {
+  border-color: color-mix(in srgb, var(--hr-danger) 35%, transparent);
+  background: color-mix(in srgb, var(--hr-danger) 10%, var(--hr-surface));
+  color: var(--hr-danger);
+}
+
+.ros-handover-card__scope {
+  margin: 0;
+  color: var(--hr-text-muted);
+  font-size: var(--type-micro);
+  line-height: 1.5;
+}
+
+.ros-handover-card__inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  gap: var(--space-2);
+}
+
+.ros-handover-dialog .ros-handover-card__directory {
+  grid-column: 1 / -1;
+}
+
+.ros-handover-card__missing {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--hr-warning) 10%, var(--hr-surface));
+  color: var(--hr-warning);
+  font-size: var(--type-micro);
+  line-height: 1.45;
+}
+
+.ros-handover-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.ros-handover-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ros-handover-preview {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-control);
+  background: var(--hr-surface-subtle);
+}
+
+.ros-handover-preview__subject {
+  margin: 0;
+  color: var(--hr-text);
+  font-size: var(--type-support);
+  font-weight: 700;
+}
+
+.ros-handover-preview pre {
+  margin: 0;
+  max-height: 220px;
+  overflow: auto;
+  color: var(--hr-text-secondary);
+  font-family: inherit;
+  font-size: var(--type-micro);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ros-handover-standards {
+  margin: 0;
+  padding: var(--space-3);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-control);
+  background: var(--hr-surface-subtle);
+  color: var(--hr-text-secondary);
+  font-size: var(--type-micro);
+  line-height: 1.6;
+}
+
+.ros-handover-standards summary {
+  color: var(--hr-text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ros-handover-standards p {
+  margin: var(--space-2) 0 0;
+  white-space: pre-wrap;
+}
+
+.ros-handover-confirm {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--line-hairline) solid color-mix(in srgb, var(--hr-brand) 35%, var(--hr-border));
+  border-radius: var(--radius-surface);
+  background: color-mix(in srgb, var(--hr-brand) 5%, var(--hr-surface));
+}
+
+.ros-handover-confirm h4 {
+  margin: 0;
+  color: var(--hr-text);
+  font-size: var(--type-title-sm);
+}
+
+.ros-handover-confirm ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ros-handover-confirm li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-control);
+  background: var(--hr-surface);
+  font-size: var(--type-support);
+}
+
+.ros-handover-footer-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+@media (max-width: 900px) {
+  .ros-handover-grid,
+  .ros-handover-files,
+  .ros-handover-recipients {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ros-handover-card__inputs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px), (max-width: 1023px) and (pointer: coarse) {
+  .ros-handover-dialog .ros-handover-card__directory,
+  [data-accessible-overlay-host]:has(.ros-handover-dialog) .ui-choice-item {
+    min-height: var(--control-height-touch);
+  }
+}
+
+@media (max-width: 480px) {
+  .ros-handover-dialog .ui-overlay-footer .ui-action-bar__actions {
+    flex-wrap: wrap;
+  }
+
+  .ros-handover-dialog .ros-handover-footer-left {
+    flex-basis: 100%;
+  }
+}

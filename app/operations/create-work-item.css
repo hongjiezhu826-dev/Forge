@@ -1,0 +1,79 @@
+.work-create-form > .ui-overlay-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 18px;
+  container: work-form / inline-size;
+}
+
+.work-create-deadline {
+  display: grid;
+  align-items: start;
+  gap: var(--space-3);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.work-create-form .ui-field { gap: 6px; }
+.work-create-form .tone-field-surface { min-width: 0; }
+.work-create-form > .ui-overlay-body:has(.work-create-notice) { padding-bottom: var(--space-4); }
+.work-create-notice { scroll-margin-block: var(--space-4); }
+.work-create-notice .ui-inline-notice__copy > div {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+@container work-form (width < 26em) {
+  .work-create-deadline { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px), (pointer: coarse) {
+  .work-create-form textarea {
+    max-height: max(44px, calc(var(--ui-form-visible-height, 100dvh) - 188px));
+    overflow-y: auto;
+  }
+  .ui-dialog[data-compact-keyboard] .work-create-form textarea {
+    line-height: 1.5;
+    padding-block: 0;
+    border: 10px solid transparent;
+    outline: 1px solid var(--hr-control-border);
+    outline-offset: -1px;
+    max-height: calc(1lh + 20px);
+  }
+  .ui-dialog[data-compact-keyboard] .work-create-form textarea:focus-visible {
+    outline-color: var(--hr-focus);
+  }
+  .work-create-form .tone-field-trigger { min-height: calc(var(--control-height-touch) + 2px); }
+  .work-create-form .ui-date-input [aria-haspopup="dialog"] { padding-block: 4px; }
+  /* Seven calendar columns still fit the 320px portrait viewport. */
+  body:has(.work-create-form) .tone-drawer-motion .tone-scrollbar:has([role="grid"]) {
+    padding-inline: clamp(5px, (100vw - 310px) / 2, 20px);
+  }
+  body:has(.work-create-form) .tone-drawer-motion [role="group"]:has([role="grid"]) { max-width: 336px; }
+  body:has(.work-create-form) .tone-drawer-motion [role="grid"] [role="row"] { column-gap: 0; }
+}
+
+@media (max-width: 349px) {
+  body:has(.work-create-form) .tone-drawer-motion [role="group"]:has([role="grid"]) > :is(:first-child, :last-child) {
+    padding-inline: var(--space-3);
+  }
+}
+
+@media (min-width: 520px) and (max-height: 530px) {
+  /* Keep the four presets beside the two time wheels so confirmation stays visible. */
+  body:has(.work-create-form) .tone-drawer-motion:has([role="listbox"].tone-scrollbar) {
+    max-height: calc(100dvh - var(--tone-keyboard-inset) - max(12px, var(--tone-safe-top)));
+  }
+  body:has(.work-create-form) .tone-drawer-motion .tone-scrollbar:has([role="listbox"].tone-scrollbar) {
+    padding-block: var(--space-2);
+  }
+  body:has(.work-create-form) .tone-drawer-motion div:has(> div > div > [role="listbox"].tone-scrollbar) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    > div { margin: 0; }
+    > :first-child { grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+    > :last-child { grid-column: 1 / -1; }
+    /* Three 44px rows, two gaps, and the wheel padding. */
+    [role="listbox"] { max-height: clamp(52px, 100dvh - 216px, 144px); }
+  }
+}

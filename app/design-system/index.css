@@ -1,0 +1,12 @@
+@layer theme, base, reset, tokens, foundations, components, patterns, pages, legacy, utilities;
+
+@import "../../vendor/tone/tokens.css" layer(components);
+@import "../../vendor/tone/fonts.css";
+@import "./tokens.css" layer(tokens);
+@import "./foundations.css" layer(foundations);
+@import "./motion.css" layer(foundations);
+@import "./components.css" layer(components);
+@import "./patterns.css" layer(patterns);
+@import "./legacy.css" layer(legacy);
+@import "./mobile-layout.css";
+@import "./hr-workflow-accents.css";

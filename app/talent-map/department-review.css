@@ -1,0 +1,38 @@
+.tm-review-scoring-dialog .tm-review-scoring form,
+.tm-review-scoring-dialog .tm-review-scoring fieldset,
+.tm-review-scoring-dialog .tm-review-scoring fieldset > div,
+.tm-review-scoring-dialog .tm-review-scoring label {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.tm-review-scoring-dialog .tm-review-scoring fieldset {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tm-review-scoring-dialog .tm-review-scoring :is(select, textarea) {
+  width: 100%;
+  min-height: var(--control-height-touch);
+}
+
+.tm-review-scoring-dialog .tm-review-scoring label {
+  margin: 0;
+  padding: 0;
+}
+
+.tm-review-scoring-dialog .tm-review-scoring textarea {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--hr-control-border);
+  border-radius: var(--radius-control);
+  background: var(--hr-surface);
+  resize: vertical;
+}
+
+@media (max-width: 540px) {
+  .tm-review-scoring-dialog .tm-review-scoring fieldset { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,166 @@
+.m-hold-confirm {
+  --m-hold-fill: var(--m-brand);
+  --m-hold-seal: var(--m-positive);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  height: 52px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--m-radius-pill);
+  background: transparent;
+  color: var(--m-ink);
+  font-family: var(--m-font-sans);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.m-hold-confirm[data-tone="danger"] {
+  --m-hold-fill: var(--m-danger);
+  --m-hold-seal: var(--m-danger);
+}
+
+.m-hold-confirm[data-tone="positive"] {
+  --m-hold-fill: var(--m-positive);
+}
+
+.m-hold-confirm:focus-visible {
+  outline: 2px solid var(--m-brand);
+  outline-offset: 3px;
+}
+
+.m-hold-confirm[aria-disabled="true"] {
+  cursor: default;
+}
+
+.m-hold-confirm:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.m-hold-confirm::before,
+.m-hold-confirm::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  block-size: 70%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.m-hold-confirm::before {
+  inset: calc(15% - 9px) 0 auto;
+  background: var(--m-hold-fill);
+  filter: blur(18px);
+  opacity: calc(var(--m-hold-charge, 0) * 0.62);
+  transform: scaleX(var(--m-hold-charge, 0));
+  transform-origin: left;
+}
+
+.m-hold-confirm::after {
+  inset: calc(15% - 4px) 20% auto;
+  background: var(--m-hold-seal);
+  filter: blur(22px);
+  opacity: 0;
+  transition: opacity 0.12s ease-out;
+}
+
+.m-hold-confirm[data-phase="confirmed"]::after {
+  opacity: 0.42;
+}
+
+.m-hold-confirm .m-hold-confirm__surface {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: linear-gradient(var(--m-surface), var(--m-surface-tile));
+  box-shadow: inset 0 0 0 1px var(--m-hairline), 0 6px 10px color-mix(in srgb, var(--m-ink) 22%, transparent);
+  pointer-events: none;
+}
+
+.m-hold-confirm[data-phase="charging"] .m-hold-confirm__surface {
+  box-shadow: inset 0 0 0 1px var(--m-hairline), 0 2px 4px color-mix(in srgb, var(--m-ink) 22%, transparent);
+}
+
+.m-hold-confirm[data-phase="confirmed"] .m-hold-confirm__surface {
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--m-on-brand) 28%, transparent), transparent 50%) var(--m-hold-seal);
+  color: var(--m-on-brand);
+  font-weight: 700;
+}
+
+.m-hold-confirm .m-hold-confirm__liquid,
+.m-hold-confirm .m-hold-confirm__label {
+  position: absolute;
+  inset: 0;
+}
+
+.m-hold-confirm .m-hold-confirm__liquid {
+  width: 100%;
+  height: 100%;
+}
+
+.m-hold-confirm .m-hold-confirm__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding-inline: 18px;
+  white-space: nowrap;
+}
+
+.m-hold-confirm[data-phase="charging"] .m-hold-confirm__label,
+.m-hold-confirm[data-phase="confirming"] .m-hold-confirm__label {
+  justify-content: space-between;
+  padding-inline: 26px;
+}
+
+.m-hold-confirm .m-hold-confirm__label--filled {
+  color: var(--m-on-brand);
+}
+
+.m-hold-confirm .m-hold-confirm__label:not(.m-hold-confirm__label--filled) .m-hold-confirm__hand {
+  color: var(--m-warning);
+}
+
+.m-hold-confirm .m-hold-confirm__label svg {
+  flex: none;
+}
+
+.m-hold-confirm .m-hold-confirm__percent { flex: none; }
+
+.m-hold-confirm .m-hold-confirm__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m-hold-confirm .m-hold-confirm__percent::before {
+  content: var(--m-hold-percent, "0%");
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.m-hold-confirm[data-reduced-motion="false"] .m-hold-confirm__check {
+  animation: m-hold-confirm-draw-check 0.40s ease-out 0.16s both;
+}
+
+@keyframes m-hold-confirm-draw-check {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.m-hold-confirm[data-reduced-motion="true"]::before,
+.m-hold-confirm[data-reduced-motion="true"]::after,
+.m-hold-confirm[data-reduced-motion="true"] .m-hold-confirm__sheen {
+  display: none;
+}

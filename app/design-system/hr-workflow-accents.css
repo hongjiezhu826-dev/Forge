@@ -1,0 +1,71 @@
+/* Workflow colors apply to a labelled measure, status, or source. */
+[data-workflow-accent="evidence"] { --workflow-accent: var(--hr-evidence); }
+[data-workflow-accent="performance"] { --workflow-accent: var(--hr-performance); }
+[data-workflow-accent="active"] { --workflow-accent: var(--hr-info); }
+[data-workflow-accent="complete"] { --workflow-accent: var(--hr-success); }
+[data-workflow-accent="pending"] { --workflow-accent: var(--hr-warning); }
+[data-workflow-accent="risk"] { --workflow-accent: var(--hr-danger); }
+
+.recruitment-os .ros-queue-copy[data-queue-kind] > strong > svg { color: var(--hr-info); }
+.recruitment-os .ros-queue-copy:is([data-queue-kind="document"],[data-queue-kind="resume"]) > strong > svg { color: var(--hr-evidence); }
+.recruitment-os .ros-queue-copy:is([data-queue-kind="feedback"],[data-queue-kind="aging"]) > strong > svg { color: var(--hr-warning); }
+.recruitment-os .ros-queue-copy[data-queue-kind="analysis"] > strong > svg { color: var(--hr-danger); }
+.recruitment-os .ros-library-source > .ui-section-header .ui-section-header__title,
+.recruitment-os .ros-talent-review--decision h4,
+.pb-shell .pb-review-basis > h2 {
+  padding-inline-start: var(--space-2);
+  border-inline-start: var(--line-emphasis) solid color-mix(in srgb, var(--hr-brand) 45%, var(--hr-border));
+}
+.recruitment-os .ros-talent-review--decision h4 { border-inline-start-color: color-mix(in srgb, var(--hr-warning) 45%, var(--hr-border)); }
+.recruitment-os .ros-library-source .ros-ai-action .ui-button__icon,
+.recruitment-os .ros-match-rating-heading > span { color: var(--hr-evidence); }
+.recruitment-os .ros-analytics-report .ros-report-metric[data-workflow-accent] > dt svg,
+.recruitment-os .ros-analytics-report .ros-report-metric[data-measured="true"] .ros-report-metric__value {
+  color: var(--workflow-accent);
+}
+.recruitment-os .ros-cohort-funnel tr[data-funnel-stage] { --funnel-ink: var(--hr-info); }
+.recruitment-os .ros-cohort-funnel tr[data-funnel-stage="application"] { --funnel-ink: var(--hr-brand); }
+.recruitment-os .ros-cohort-funnel tr:is([data-funnel-stage="completed"],[data-funnel-stage="accepted"],[data-funnel-stage="hired"]) { --funnel-ink: var(--hr-success); }
+.recruitment-os .ros-cohort-funnel tbody tr[data-funnel-stage] .ros-cohort-track i { background-color: var(--funnel-ink); }
+.recruitment-os .ros-report-durations .ros-report-durations__track i { background-color: var(--hr-performance); }
+
+.qualification-shell .q-development-metrics [data-metric="info"] { --q-metric-ink: var(--hr-evidence); }
+.qualification-shell .q-development-metrics [data-metric="development"] { --q-metric-ink: var(--hr-info); }
+.qualification-shell .qr-case-heading .qr-status:is(.is-awaiting_ai_pre_review,.is-awaiting_distribution,.is-ready_for_synthesis,.is-recommended) {
+  color: var(--hr-warning); background-color: var(--hr-warning-bg);
+}
+.qualification-shell .qr-review-material-group > b { color: var(--hr-evidence); }
+.qualification-shell .q-development-analysis .q-bar-chart [data-level] > b { color: var(--q-level-ink, var(--hr-text-secondary)); }
+.qualification-shell .q-development-analysis .q-bar-chart [data-level] > i > span { background-color: var(--q-level-ink, var(--hr-text-secondary)); }
+.qualification-shell .q-outcome-rates [data-workflow-accent] > dt + dd { color: var(--workflow-accent); }
+.qualification-shell .q-outcome-rates [data-workflow-accent] .q-rate-track i { background-color: var(--workflow-accent); }
+
+.pb-shell .pb-metrics > [data-workflow-accent] > dt > svg,
+.pb-shell .pb-metrics > [data-workflow-accent] > dt + dd { color: var(--workflow-accent); }
+.pb-shell .pb-due[data-tone="overdue"] { color: var(--hr-danger); }
+.pb-shell .pb-due[data-tone="pending"] { color: var(--hr-warning); }
+.pb-shell .pb-stage-label[data-stage] { color: var(--hr-info); }
+.pb-shell .pb-stage-label[data-stage="archived"] { color: var(--hr-success); }
+.pb-shell .pb-stage-track:not(.pb-stage-track--labelled) > li[data-before] { background-color: var(--hr-success); }
+.pb-shell .pb-stage-track:not(.pb-stage-track--labelled) > li[aria-current="step"] { background-color: var(--hr-info); }
+.pb-shell .pb-stage-track--labelled > li[data-before] { border-top-color: var(--hr-success); }
+.pb-shell .pb-stage-track--labelled > li[aria-current="step"] { border-top-color: var(--hr-info); color: var(--hr-info); }
+
+.tm-atlas-shell .tm-succession-board {
+  --bench-ready: var(--hr-success);
+  --bench-developing: var(--hr-info);
+  --bench-pending: var(--hr-warning);
+}
+.tm-atlas-shell .tm-succession-board [data-tone="conflict"] { --bench-tone: var(--hr-danger); }
+.tm-atlas-shell .tm-succession-board .tm-successor-proof .tm-field-caption,
+.tm-atlas-shell .tm-sourcing-brief > header > svg,
+.tm-atlas-shell .tm-analysis-cycle details summary,
+.tm-atlas-shell .tm-skill-records dt { color: var(--hr-evidence); }
+.tm-atlas-shell .tm-sourcing-brief dl > div:has(.tm-sourcing-jd-text) > dt,
+.tm-atlas-shell .tm-record-standard > summary { color: var(--hr-evidence); }
+
+@media (forced-colors: active) {
+  .recruitment-os .ros-cohort-track i, .recruitment-os .ros-report-durations__track i, .qualification-shell .q-rate-track i {
+    border-block-end: 2px solid CanvasText;
+  }
+}

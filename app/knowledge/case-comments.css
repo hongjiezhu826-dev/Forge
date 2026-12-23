@@ -1,0 +1,83 @@
+.case-comments {
+  margin-top: var(--space-4);
+}
+
+.case-comments-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.case-comments-panel {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-top: var(--line-hairline) solid var(--color-line);
+  background: var(--color-surface-subtle);
+}
+
+.case-comments-panel > header {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.case-comments-panel > header small {
+  color: var(--color-text-muted);
+}
+
+.case-comments .case-comments-panel article {
+  position: relative;
+  min-width: 0;
+  padding: var(--space-4);
+  border: var(--line-hairline) solid var(--hr-border);
+  border-radius: var(--radius-surface);
+  background: var(--hr-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.case-comments .case-comments-panel article:has(.case-comment-delete) .case-comment-byline {
+  padding-inline-end: var(--control-height-touch);
+}
+
+.case-comments .case-comment-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+.case-comments .case-comment-byline time {
+  color: var(--hr-text-secondary);
+  font-size: var(--type-support);
+  font-variant-numeric: tabular-nums;
+}
+
+.case-comments .case-comments-panel article p {
+  margin: var(--space-3) 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.case-comments-panel article .case-comment-delete {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+.case-comments-panel article .case-comment-action {
+  margin-top: var(--space-3);
+}
+
+.case-comments-panel form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.case-comments-panel form .ui-action-bar {
+  margin: 0;
+}
+
+.case-comments-error {
+  margin: 0;
+}

@@ -1,0 +1,21 @@
+.project-plan-import.ui-dialog{width:min(1280px,100%);font-family:var(--type-family-sans)}
+.project-plan-import > .ui-overlay-body{display:grid;gap:var(--space-5);align-content:start}
+.project-plan-import__preview{display:grid;gap:var(--space-5);min-width:0;margin:0;padding:0;border:0}
+.project-plan-import__notes{padding:var(--space-4);background:var(--color-surface-muted);border-left:var(--line-emphasis) solid var(--color-accent)}
+.project-plan-import__notes h3{margin:0;font-size:var(--type-body)}
+.project-plan-import__notes ul{margin-bottom:0;padding-left:var(--space-5)}
+.project-plan-import__group{border:var(--line-hairline) solid var(--color-ink);min-width:0;border-radius:var(--radius-surface)}
+.project-plan-import__group>.ui-section-header{border-bottom:var(--line-hairline) solid var(--color-ink);background:var(--color-surface-muted)}
+.project-plan-import__row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.25fr) 152px 152px 44px;gap:var(--space-4);padding:var(--space-5);align-items:start}
+.project-plan-import__row+.project-plan-import__row{border-top:var(--line-hairline) solid var(--color-line)}
+.project-plan-import__row>.ui-icon-button{align-self:end}
+.project-plan-import__deliverable{grid-column:1/3}
+.project-plan-import__milestone{grid-column:3/5}
+.project-plan-import__dependencies{grid-column:1/-1}
+.project-plan-import .ui-field{align-content:start}
+.project-plan-import .ui-field__label,.project-plan-import .ui-field__helper{font-family:var(--type-family-sans);letter-spacing:0}
+@media(max-width:1100px){.project-plan-import__row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.project-plan-import__row>.ui-icon-button{grid-column:3;grid-row:1}.project-plan-import__deliverable,.project-plan-import__milestone{grid-column:1/3}}
+
+.project-plan-import__progress { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); padding: var(--space-4); border-left: var(--line-emphasis) solid var(--color-accent); background: var(--color-surface-subtle); }
+.project-plan-import__progress ol { display: flex; gap: var(--space-5); padding-left: var(--space-5); margin: 0; }
+.project-plan-import__progress [aria-current="step"] { color: var(--color-accent); font-weight: 700; }

@@ -1,0 +1,308 @@
+.tm-shell {
+  --tm-line: var(--hr-border);
+  --tm-muted: var(--hr-text-secondary);
+  --tm-accent: var(--hr-brand);
+  color: var(--hr-text);
+}
+.tm-shell h2,
+.tm-shell h3,
+.tm-shell h4 {
+  margin: 0;
+  color: inherit;
+  line-height: 1.35;
+}
+.tm-shell h2 {
+  font-size: 1.32rem;
+}
+.tm-shell h3 {
+  font-size: 1.08rem;
+}
+.tm-shell h4 {
+  font-size: 0.98rem;
+}
+.tm-shell p {
+  line-height: 1.6;
+  margin: 0.4rem 0;
+}
+.tm-card,
+.tm-sourcing {
+  border: 1px solid var(--tm-line);
+  background: var(--hr-surface);
+  border-radius: var(--radius-surface);
+  box-shadow: var(--shadow-card);
+  max-width: 76rem;
+  padding: clamp(16px, 2vw, 24px);
+  margin-block: 16px;
+}
+.tm-card-head,
+.tm-overview-head,
+.tm-role-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.tm-overview-head,
+.tm-role-head {
+  border-bottom: 1px solid var(--tm-line);
+  padding: clamp(12px, 2vw, 24px) 0;
+}
+.tm-card-head p,
+.tm-overview-head p,
+.tm-role-head p,
+.tm-facts dt,
+.tm-table small,
+.tm-event small,
+.tm-people small {
+  color: var(--tm-muted);
+}
+.tm-coverage {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+.tm-coverage strong {
+  font-size: 1.45rem;
+  font-variant-numeric: tabular-nums;
+}
+.tm-coverage small {
+  grid-column: 1/-1;
+  color: var(--tm-muted);
+}
+.tm-filters,
+.tm-form,
+.tm-picker {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin: 14px 0;
+}
+.tm-field {
+  display: grid;
+  gap: 5px;
+  font-size: 0.92rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.tm-field > span,
+.tm-facts dt {
+  font-weight: 600;
+}
+:where(.tm-form, .tm-field, .tm-picker) :is(input:not([type="checkbox"]), select, textarea):not(.ui-field__control) {
+  border: 1px solid var(--tm-line);
+  border-radius: var(--radius-control);
+  background: var(--hr-surface);
+  color: inherit;
+  font: inherit;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 6px 8px;
+}
+.tm-field textarea {
+  min-width: min(320px, 70vw);
+  resize: vertical;
+}
+.tm-shell fieldset {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--tm-line);
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+}
+.tm-shell fieldset label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 14px 4px 0;
+}
+.tm-form-actions {
+  align-self: end;
+}
+.tm-form label:has(> input[type="checkbox"]) {
+  font-size: 0.92rem;
+}
+.tm-disclosure {
+  border-block-start: 1px solid var(--tm-line);
+  padding: 12px 0;
+  margin-top: 8px;
+}
+.tm-form { max-width:58rem; }
+.tm-disclosure summary {
+  font-weight: 600;
+  cursor: pointer;
+  width: fit-content;
+}
+.tm-shell button:focus-visible,
+.tm-shell summary:focus-visible,
+.tm-shell a:focus-visible {
+  outline: 2px solid var(--tm-accent);
+  outline-offset: 3px;
+}
+.tm-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.tm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+  text-align: left;
+}
+.tm-table caption {
+  text-align: left;
+  font-weight: 650;
+  padding: 6px 0 12px;
+}
+.tm-table th,
+.tm-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid var(--tm-line);
+  vertical-align: middle;
+  text-align: left;
+}
+.tm-table thead {
+  background: var(--hr-surface-subtle);
+  color:var(--hr-text-secondary);
+  font-size: 0.86rem;
+}
+.tm-table svg {
+  vertical-align: middle;
+}
+.tm-table tbody th {
+  font-weight: 600;
+}
+.tm-table tbody tr:hover { background:var(--hr-surface-hover); }
+.tm-table small,
+.tm-people small,
+.tm-table th > small {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 400;
+  margin-top: 3px;
+}
+.tm-table button,
+.tm-back,
+.tm-error button {
+  padding: 2px 0;
+  color: var(--tm-accent);
+  font: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.tm-table button:hover,
+.tm-back:hover {
+  text-decoration: underline;
+}
+.tm-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tm-error {
+  color: var(--hr-danger);
+  background: var(--hr-danger-bg);
+  padding: 10px;
+  border: 1px solid var(--hr-danger);
+  border-radius: var(--radius-control);
+}
+.tm-empty {
+  padding: 30px 18px;
+  border: 1px solid var(--hr-border);
+  border-radius: var(--radius-surface);
+  background: var(--hr-surface-subtle);
+}
+.tm-empty button {
+  margin-top: 12px;
+}
+.tm-notice {
+  color: var(--hr-success);
+}
+.tm-notice:empty {
+  display: none;
+}
+.tm-people {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.tm-people button {
+  border: 1px solid var(--tm-line);
+  padding: 8px 12px;
+  background: var(--hr-surface);
+  border-radius: var(--radius-control);
+  text-align: left;
+  cursor: pointer;
+}
+.tm-people button[aria-pressed="true"] {
+  border-color: var(--tm-accent);
+  background: var(--hr-selected-bg);
+}
+.tm-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.tm-facts div {
+  min-width: 0;
+}
+.tm-facts dd {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+.tm-state {
+  font-size: 0.85rem;
+  color: var(--hr-text-secondary);
+  background: var(--hr-bg);
+  padding: 4px 8px;
+  border-radius: var(--radius-control);
+}
+.tm-history article,
+.tm-event {
+  border-left: 2px solid var(--tm-line);
+  padding-left: 12px;
+  margin-block: 12px;
+}
+.tm-history small {
+  color: var(--tm-muted);
+}
+.tm-shell a {
+  color: var(--tm-accent);
+}
+@media (max-width: 680px) {
+  .tm-shell .tm-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tm-field textarea {
+    min-width: 0;
+  }
+  .tm-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .tm-filters > .tm-field:last-child {
+    grid-column: 1/-1;
+  }
+  .tm-table {
+    min-width: 520px;
+  }
+  .tm-card {
+    padding: 14px;
+  }
+  .tm-role-head {
+    align-items: start;
+  }
+  .tm-coverage strong {
+    font-size: 1.15rem;
+  }
+}
+
+:is(.tc-map-page,.tm-record-dialog,.tm-role-setup) .ui-card-button > .ui-card-button__content { display:contents; }

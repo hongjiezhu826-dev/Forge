@@ -1,0 +1,6 @@
+.project-create-dialog .project-create-form { display: flex; flex-direction: column; min-height: 0; gap: 0; }
+.project-create-dialog .project-create-fields { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; }
+.project-create-error { margin: 12px 0 0; color: var(--hr-danger); line-height: 1.6; }
+@media (max-width: 767px) {
+  .project-create-dialog :is(button, input) { min-height: 44px; }
+}

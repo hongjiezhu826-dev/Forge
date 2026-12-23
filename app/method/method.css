@@ -1,0 +1,38 @@
+main.method-page .section-shell {
+  padding: var(--space-8) 0;
+}
+
+main.method-page.ui-page-shell[data-density] { background: var(--hr-bg); }
+main.method-page .method.section-shell { padding-top: 0; }
+main.method-page .ui-page-shell__description { margin: var(--space-2) 0 0; color: var(--hr-text-secondary); }
+
+main.method-page .section-heading,
+main.method-page .section-heading.horizontal {
+  gap: var(--space-5) var(--space-8);
+  margin-bottom: var(--space-6);
+}
+
+main.method-page .section-heading h2,
+main.method-page .start h2 { font-size: var(--type-title); }
+main.method-page :is(.loop-grid, .route-grid) { gap: var(--space-4); border: 0; background: transparent; }
+main.method-page :is(.loop-card, .route-card) { min-width: 0; border: 1px solid var(--hr-border); border-radius: var(--radius-surface); background: var(--hr-surface); box-shadow: var(--shadow-card); overflow-wrap: anywhere; }
+main.method-page .loop-card { min-height: 0; padding: var(--space-4); color: var(--hr-text); }
+main.method-page .loop-card h3 { margin-top: var(--space-5); font-size: var(--type-body); }
+main.method-page .loop-card p { font-size: var(--type-body); color: var(--hr-text-secondary); }
+main.method-page .loop-card > i { position: static; display: block; margin-top: var(--space-3); text-align: right; }
+main.method-page .formula { flex-wrap: wrap; margin-top: var(--space-6); border-color: var(--hr-border); border-radius: var(--radius-surface); }
+main.method-page .route-card { min-height: 0; padding: var(--space-5); background: var(--hr-surface-subtle); }
+main.method-page .route-card h3 { margin-top: var(--space-5); font-size: var(--type-title-sm); }
+main.method-page .principles { color: var(--color-ink); background: var(--color-surface); border-block: var(--line-hairline) solid var(--color-line); }
+main.method-page .principles .principles-inner { padding-inline: var(--space-4); }
+main.method-page blockquote { margin-top: var(--space-5); font-size: var(--type-title); }
+main.method-page .principle-statement > p:last-child,
+main.method-page .do-dont li { color: var(--color-text-muted); }
+main.method-page .do-dont .dont { background: var(--color-surface-subtle); }
+main.method-page .do-dont > div { padding: var(--space-5); }
+main.method-page .do-dont h3 { margin-top: var(--space-5); font-size: var(--type-body); }
+main.method-page .start-list li { padding-block: var(--space-4); }
+@media (max-width: 767px) {
+  main.method-page :is(a, button) { display: inline-flex; align-items: center; min-height: var(--control-height-touch); }
+  main.method-page :is(.section-heading, .loop-grid, .route-grid, .principles-inner, .do-dont, .start) { grid-template-columns: minmax(0, 1fr); }
+}

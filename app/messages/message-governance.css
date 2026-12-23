@@ -1,0 +1,64 @@
+.conversation-clear {
+  flex: 0 0 var(--space-control);
+}
+
+.message-bubble-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0 var(--space-3) var(--space-2);
+}
+
+.message-bubble-meta {
+  min-width: 0;
+  color: var(--color-text-muted);
+  font: 400 var(--type-micro)/1.5 var(--type-family-sans);
+  overflow-wrap: anywhere;
+}
+
+.message-action-menu {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.message-action-menu > .ui-menu-trigger {
+  display: grid;
+  place-items: center;
+  width: var(--space-8);
+  min-height: var(--space-8);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  color: var(--color-text-muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.message-action-menu > .ui-menu-trigger:hover,
+.message-action-menu[data-state="open"] > .ui-menu-trigger {
+  color: var(--color-ink);
+  background: var(--hr-surface-subtle);
+}
+
+.message-action-menu > .ui-menu-trigger:active { transform: none; }
+.message-action-menu > .ui-menu-trigger:focus-visible {
+  outline: var(--line-focus) solid var(--hr-focus);
+  outline-offset: var(--space-1);
+}
+
+.message-action-menu-surface .ui-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--type-body);
+  white-space: nowrap;
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .message-action-menu > .ui-menu-trigger {
+    width: var(--control-height-touch);
+    min-height: var(--control-height-touch);
+  }
+  .message-action-menu-surface .ui-menu-item { min-height:var(--control-height-touch); }
+}

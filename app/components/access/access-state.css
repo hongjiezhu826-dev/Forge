@@ -1,0 +1,119 @@
+.access-state {
+  min-height: calc(100dvh - 52px);
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 6vw, 72px);
+  color: var(--hr-text);
+  background: var(--hr-bg);
+}
+
+.access-state.desktop-only-state {
+  display: none;
+}
+
+.access-state .access-state-card {
+  width: min(100%, 680px);
+  min-width: 0;
+  padding: clamp(28px, 6vw, 64px);
+  border: 1px solid var(--hr-border);
+  background: var(--hr-surface-subtle);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow-card);
+  overflow-wrap: anywhere;
+}
+
+.access-state .access-state-card > span,
+.access-read-only-banner > strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-round);
+  color: var(--hr-warning);
+  background: var(--hr-warning-bg);
+  font: 600 var(--type-support)/1.5 var(--type-family-sans);
+}
+.access-state-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-surface);
+  color: var(--hr-warning);
+  background: var(--hr-warning-bg);
+  border: 1px solid color-mix(in srgb, var(--hr-warning) 24%, var(--hr-border));
+}
+.access-state-emblem[data-variant="permission"] {
+  color: var(--hr-danger);
+  background: var(--hr-danger-bg);
+  border-color: color-mix(in srgb, var(--hr-danger) 24%, var(--hr-border));
+}
+.access-readonly-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-round);
+  background: var(--hr-warning);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--hr-warning) 24%, transparent);
+  animation: access-amber-breathe 2.4s ease-in-out infinite;
+}
+@keyframes access-amber-breathe {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.24); opacity: 0.62; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .access-readonly-dot { animation: none; }
+}
+
+.access-state-permission .access-state-card > span { color: var(--hr-danger); background: var(--hr-danger-bg); }
+.access-state-card h1 {
+  margin: var(--space-2) 0 0;
+  font-size: var(--type-title-xl);
+  line-height: 1.35;
+}
+
+.access-state-card h2 {
+  margin: var(--space-3) 0 0;
+  font-size: var(--type-title-sm);
+}
+
+.access-state-card p {
+  margin: 14px 0 0;
+  color: var(--hr-text-secondary);
+  font-size: var(--type-body);
+  line-height: 1.7;
+}
+
+.access-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+
+.access-read-only-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px clamp(16px, 4vw, 40px);
+  border-block: 1px solid var(--hr-border);
+  color: var(--hr-text);
+  background: var(--hr-surface-subtle);
+}
+
+.access-read-only-banner span {
+  color: var(--hr-text-secondary);
+  font-size: var(--type-support);
+}
+
+@media (max-width: 640px) {
+  .access-state .access-state-card { padding: var(--space-5); }
+  .access-read-only-banner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+}

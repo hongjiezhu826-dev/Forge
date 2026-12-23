@@ -1,0 +1,31 @@
+.administration-dialog.item-import-dialog{width:min(960px,calc(100vw - 32px))}
+.item-import-dialog .ui-overlay-header__description{max-width:64ch}
+.item-import-dialog > .ui-overlay-body{padding-block-start:0}
+.item-import-dialog .item-import-hint{margin:0;color:var(--hr-text-secondary);font-size:14px;line-height:1.7}
+.item-import-dialog .item-import-actions{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;padding-block-start:var(--space-4)}
+.item-import-dialog .item-import-filename{display:inline-flex;align-items:center;gap:var(--space-2);max-width:min(36ch,100%);color:var(--hr-text-secondary);font-size:14px;overflow-wrap:anywhere}
+.item-import-dialog .item-import-result{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap}
+.item-import-dialog .item-import-summary{flex:1;min-width:min(24ch,100%);margin:0;color:var(--hr-text-secondary);font-size:14px}
+.item-import-dialog .item-import-summary strong{color:var(--hr-text);font-weight:600}
+.item-import-dialog .item-import-table-wrap{min-width:0}
+.item-import-dialog .item-import-table-wrap table{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;font-size:14px}
+.item-import-dialog .item-import-table-wrap :is(th,td){padding:var(--space-3);text-align:start;border-bottom:1px solid var(--hr-border);vertical-align:top;overflow-wrap:anywhere}
+.item-import-dialog .item-import-table-wrap thead th{position:sticky;inset-block-start:0;z-index:1;background:var(--hr-surface-subtle);color:var(--hr-text-secondary);font-weight:500;white-space:nowrap}
+.item-import-dialog .item-import-table-wrap tbody th{font-weight:500;color:var(--hr-text-secondary);font-variant-numeric:tabular-nums}
+.item-import-dialog .item-import-table-wrap tbody tr:last-child :is(td,th){border-bottom:0}
+.item-import-dialog .item-import-table-wrap td[data-empty=true]{color:var(--hr-text-secondary)}
+.item-import-dialog .item-import-status{min-width:180px}
+.item-import-dialog .item-import-table-wrap tr:is([data-state=invalid],[data-state=failed]) :is(td,th){background:var(--hr-danger-bg)}
+.item-import-dialog .item-import-table-wrap tr[data-state=saved] .item-import-status{color:var(--hr-success)}
+.item-import-dialog .item-import-table-wrap tr[data-state=skipped] .item-import-status{color:var(--hr-text-secondary)}
+.item-import-dialog .item-import-caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.item-import-dialog .item-import-error{margin:0;padding:var(--space-3) var(--space-4);border-radius:var(--radius-control);font-size:14px;color:var(--hr-danger);background:var(--hr-danger-bg)}
+.item-import-dialog .ui-overlay-footer .item-import-hint{margin-inline-end:auto}
+@media (max-width: 767px) {
+  .administration-dialog.item-import-dialog .item-import-table-wrap table { min-width:0; }
+  .item-import-dialog .item-import-table-wrap tbody .item-import-status { grid-column:1/-1; min-width:0; }
+  .item-import-dialog .item-import-table-wrap tbody tr:is([data-state=invalid], [data-state=failed]) {
+    border-color:color-mix(in srgb, var(--hr-danger) 22%, var(--hr-border));
+    background:var(--hr-danger-bg);
+  }
+}

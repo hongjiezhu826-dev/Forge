@@ -1,0 +1,10 @@
+import type {GoalLevel} from './alignment';
+export type EntityRef=Readonly<{id:string;version:number}>;
+export type CommandMeta=Readonly<{expectedVersion:number;requestId:string}>;
+export type Subject={type:'company'}|{type:'org';centerId:string;departmentId:string|null}|{type:'employee';employeeId:string};
+export type PerformanceAction='read'|'goal.write'|'goal.publish'|'process.write'|'rule.manage'|'cycle.manage'|'self.submit'|'manager.submit'|'feedback.submit'|'calibrate'|'result.publish'|'result.apply'|'rawFeedback.read'|'govern';
+export type CommandResult=EntityRef&{replayed:boolean};
+export type Issue={field:string;code:string;message:string};
+export type SourceRef=EntityRef&{type:'goal'|'update'|'coaching'|'feedback'|'review'|'result'|'rule'|'survey'|'application'};
+export type GoalMetric={id:string;kind:'numeric'|'milestone'|'binary';unit:string;baseline:number|null;target:number|null;current:number|null;direction:'increase'|'decrease';calculationBasis:string;additive:boolean;weight:number;deliverable:string;acceptance:string;done:boolean|null};
+export type GoalInput=CommandMeta&{id:string;level:GoalLevel;subject:Subject;title:string;description:string;goalType:'KPI'|'OKR'|'behavior'|'project';bscDimension:'financial'|'customer'|'internal_process'|'learning_growth'|null;period:string;startDate:string|null;endDate:string|null;parentId:string|null;alignType:'direct'|'support';weight:number;ownerUserId:string|null;managerUserId:string|null;health:'on_track'|'at_risk'|'off_track'|'done'|'dropped';dropReason:string;metrics:GoalMetric[]};

@@ -1,0 +1,42 @@
+.ui-file-upload {
+  container: upload / inline-size;
+  position: relative;
+  display: grid;
+  min-width: 0;
+  gap: var(--space-2);
+}
+.ui-file-upload__label { font-size: var(--tone-text-caption); font-weight: 500; }
+.ui-file-upload .tone-dropzone { min-width: 0; overflow-wrap: anywhere; }
+.ui-file-upload .tone-dropzone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.ui-file-upload .tone-dropzone input[type="file"]:disabled { cursor: not-allowed; }
+.ui-file-upload .tone-dropzone:has(input:focus-visible) { box-shadow: var(--tone-shadow-focus); }
+.ui-file-upload .tone-dropzone:has(input:disabled) { cursor: not-allowed; }
+.ui-file-upload > div { min-width: 0; }
+.ui-file-upload [role="alert"] { overflow-wrap: anywhere; }
+
+@container upload (max-width: 360px) {
+  .ui-file-upload .tone-upload-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: var(--space-2);
+    row-gap: var(--space-1);
+  }
+  .ui-file-upload :is(.tone-upload-info, .tone-upload-meta) { display: contents; }
+  .ui-file-upload .tone-upload-name {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .ui-file-upload .tone-upload-actions button {
+    min-width: var(--control-height-touch);
+    min-height: var(--control-height-touch);
+  }
+}

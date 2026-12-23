@@ -1,0 +1,19 @@
+.tm-internal { min-width: 0; margin-block: 1rem; line-height: 1.55; }
+.tm-internal-content { min-width: 0; padding: 0; border: 0; margin: 0; }
+.tm-internal-detail { max-width:70rem; padding:1rem; border:1px solid var(--hr-border); border-radius:var(--radius-surface); background:var(--hr-surface); }
+.tm-internal details,.tm-internal article { padding:.75rem 0; border-top:1px solid var(--hr-border); margin-block:.5rem; }
+.tm-internal summary { cursor: pointer; font-weight: 600; }
+.tm-internal form,.tm-internal details[open] > label { display: grid; gap: .6rem; margin-top: .75rem; }
+.tm-internal form { grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); align-items: end; }
+.tm-internal form p,.tm-internal form strong { grid-column: 1/-1; }
+.tm-internal label { display: grid; gap:.25rem; font-size: .95rem; min-width: 0; }
+.tm-internal label:has(input[type=checkbox]) { display:flex; align-items:center; gap:.4rem; }
+.tm-internal input,.tm-internal select,.tm-internal textarea { color:inherit; font:inherit; border:1px solid var(--hr-control-border); background:var(--hr-surface); border-radius:var(--radius-control); padding:.35rem; max-width:100%; min-width:0; }
+.tm-internal button:not(.ui-button):not(.ui-tab):not(:where(.ui-disclosure__trigger,.tc-map-graph button)) { border:1px solid var(--hr-control-border); background:var(--hr-surface); color:var(--hr-text); cursor:pointer; border-radius:var(--radius-control); padding:.35rem .65rem; margin:.12rem; }
+.tm-internal :focus-visible { outline:2px solid var(--hr-focus); outline-offset:2px; }
+.tm-internal-filters,.tm-internal-footer { display:flex; flex-wrap:wrap; gap:.65rem; margin-block:.75rem; }
+.tm-internal-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.35rem; }
+.tm-internal-grid > div { min-height:4.5rem; padding:.5rem; background:var(--hr-bg); border:1px solid var(--hr-border); border-radius:var(--radius-surface); overflow-wrap:anywhere; }
+.tm-internal-grid strong { display:block; font-size:.9rem; }
+.tm-internal [role=alert] { color:var(--hr-danger); }
+.tm-internal button:disabled { opacity:.55; cursor:default; }

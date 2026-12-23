@@ -1,0 +1,21 @@
+.delivery-role-badge {
+  display: inline-grid;
+  place-items: center;
+  min-height: var(--space-control);
+  padding: 0 var(--space-4);
+  border: var(--line-hairline) solid var(--color-line);
+  color: var(--color-text-muted);
+  background: var(--color-surface-subtle);
+  font: 800 var(--type-micro)/1 var(--type-family-mono);
+  letter-spacing: .08em;
+  border-radius: var(--radius-control);
+}
+
+.delivery-layout .project-hub-sidebar > div:not(.project-hub-sidebar-top) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.delivery-layout .project-card-open small {
+  color: inherit;
+  opacity: .68;
+}

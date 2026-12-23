@@ -1,0 +1,34 @@
+.ui-dialog.forge-dialog {
+  width: min(100%, 480px);
+}
+
+.forge-dialog .ui-overlay-header { gap: var(--space-3); }
+.forge-dialog .ui-overlay-header__description { font-size: var(--type-support); }
+
+.forge-dialog p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--type-body);
+  line-height: 1.65;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.forge-dialog .forge-dialog-error {
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--hr-danger);
+  background: var(--hr-danger-bg);
+}
+
+.forge-dialog .forge-dialog-input { margin-top: var(--space-5); }
+
+@media (max-width: 767px) {
+  .forge-dialog :is(.ui-overlay-header, .ui-overlay-body, .ui-overlay-footer) { padding-inline: var(--space-4); }
+  .forge-dialog .ui-overlay-footer > button {
+    flex: 1 1 0;
+    min-width: max-content;
+    min-height: var(--control-height-touch);
+  }
+}

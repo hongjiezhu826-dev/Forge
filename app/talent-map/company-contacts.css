@@ -1,0 +1,15 @@
+.tm-company-contact-fields { min-width: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; border: 0; border-top: 1px solid var(--hr-border); padding: 14px 0 0; margin: 4px 0 0; }
+.tm-company-contact-fields legend { padding: 0 8px 0 0; font-size: 14px; font-weight: 600; color: var(--hr-text); }
+.tm-company-contact-fields label { display: grid; gap: 5px; font: 500 14px/1.5 var(--type-family-sans); }
+.tm-company-contact-fields label input { width: 100%; min-width: 0; min-height: 38px; padding: 6px 9px; font: inherit; color: var(--hr-text); background: var(--hr-surface); border: 1px solid var(--hr-control-border); border-radius: var(--radius-control); }
+.tm-company-contacts-dialog.ui-dialog { width: min(540px,calc(100vw - 24px)); max-height: 85dvh; overflow: hidden; padding: 0; background: var(--hr-surface); color: var(--hr-text); }
+.tm-company-contacts-dialog > header, .tm-company-contacts-dialog li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tm-company-contacts-dialog header p, .tm-company-contacts-dialog li small { margin: 0; font-size: 13px; color: var(--hr-text-secondary); }
+.tm-company-contacts-dialog h2 { margin: 4px 0 12px; font-size: 20px; }
+.tm-company-contacts-dialog ul { padding: 0; list-style: none; }
+.tm-company-contacts-dialog li { padding: 10px 0; border-bottom: 1px solid var(--hr-border); }
+.tm-company-contacts-dialog li > div { display: grid; min-width: 0; gap: 4px; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .tm-company-contact-fields { grid-template-columns: minmax(0,1fr); }
+  .tm-company-contacts-dialog .tm-record-body { padding: 16px; }
+}

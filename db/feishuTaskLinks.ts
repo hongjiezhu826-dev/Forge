@@ -1,0 +1,13 @@
+export type TaskLinkIdentity={accountGroupId:string;actionItemId:string;appId:string;tenantKey:string;bindingId:string;openId:string;sourceVersion:number;generation:number};
+export type TaskLinkRow={account_group_id:string;id:string;action_item_id:string;app_id:string;tenant_key:string;binding_id:string;binding_updated_at:string;actor_user_id:string;open_id:string;generation:number;is_current:number;remote_guid:string;create_payload:string;client_token:string;first_sent_at:string;source_version:number;synced_version:number;target_hash:string;synced_hash:string;observed_hash:string;observed_at:string;observed_payload:string;state:string;error_code:string;retry_at:string;lease_token:string;lease_until:string;needs_reconcile:number;last_event_id:string;last_checked_at:string;selected_at:string;selected_by:string;remote_mode:string;removed_member:number;tombstoned_at:string;created_at:string;updated_at:string};
+export async function reserveTaskLink(db:D1Database,key:TaskLinkIdentity,payload:Record<string,unknown>):Promise<{id:string;clientToken:string;created:boolean}> {
+ if(!Number.isSafeInteger(key.generation)||key.generation<1||!Number.isSafeInteger(key.sourceVersion)||key.sourceVersion<1)throw new Error('TASK_IDENTITY_INVALID');
+ const id=crypto.randomUUID(), token=crypto.randomUUID(), now=new Date().toISOString();
+ const created=await db.prepare(`INSERT INTO feishu_task_links(account_group_id,id,action_item_id,app_id,tenant_key,binding_id,open_id,generation,source_version,create_payload,client_token,selected_at,created_at,updated_at)
+ VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING RETURNING id`).bind(key.accountGroupId,id,key.actionItemId,key.appId,key.tenantKey,key.bindingId,key.openId,key.generation,key.sourceVersion,JSON.stringify(payload),token,now,now,now).first();
+ const row=await db.prepare('SELECT * FROM feishu_task_links WHERE account_group_id=? AND action_item_id=? AND app_id=? AND tenant_key=? AND is_current=1').bind(key.accountGroupId,key.actionItemId,key.appId,key.tenantKey).first<TaskLinkRow>();
+ if(!row)throw new Error('TASK_LINK_CONFLICT');
+ if(row.binding_id!==key.bindingId||row.open_id!==key.openId){await db.prepare("UPDATE feishu_task_links SET state='retire_pending',updated_at=? WHERE account_group_id=? AND id=?").bind(now,key.accountGroupId,row.id).run();throw new Error('TASK_BINDING_CHANGED');}
+ return {id:row.id,clientToken:row.client_token,created:Boolean(created)};
+}
+export async function taskDigest(value:unknown) {return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value)))),b=>b.toString(16).padStart(2,'0')).join('');}

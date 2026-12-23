@@ -1,0 +1,89 @@
+.deliverable-lens-dialog.ui-dialog { width: min(100%, calc(var(--space-20) * 12)); min-width: 0; min-height: min(60dvh, calc(var(--space-20) * 6)); }
+.deliverable-lens-dialog.ui-dialog:has(.lens-empty-state) { width: min(100%, calc(var(--space-20) * 9)); min-height: calc(var(--space-20) * 4); }
+.deliverable-lens-dialog .deliverable-lens-content { display: grid; gap: var(--space-4); min-width: 0; }
+.deliverable-lens-dialog .lens-empty-state { display: grid; align-content: center; gap: var(--space-3); padding-block: var(--space-6); }
+.deliverable-lens-dialog .lens-empty-state :is(h3, p) { margin: 0; }
+.deliverable-lens-dialog .ui-field { min-width: 0; }
+.deliverable-lens-dialog .lens-ai-overview:not([hidden]) { display: grid; min-width: 0; gap: var(--space-3); }
+.deliverable-lens-dialog .lens-ai-overview > .ui-button { justify-self: start; }
+.deliverable-lens-dialog .lens-evidence-link { max-width: 100%; min-width: 0; text-align: start; }
+.deliverable-lens-dialog .lens-evidence-link .ui-button__label { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.lens-ai > .ui-button, .lens-checklist > .ui-button, .lens-grouping > .ui-button, .lens-opinions > .ui-button { justify-self: start; }
+.lens-local, .lens-grouping, .lens-checklist, .lens-opinions, .lens-ai { display: grid; min-width: 0; gap: var(--space-3); }
+.lens-grouping, .lens-checklist, .lens-opinions, .lens-ai { padding-top: var(--space-4); border-top: var(--line-hairline) solid var(--color-line); }
+.lens-local h4, .lens-grouping h3, .lens-checklist h4, .lens-opinions h3, .lens-ai h3 { margin: 0; font-size: var(--type-body); }
+.lens-version-selectors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.lens-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.lens-controls > span, .lens-support { margin: 0; color: var(--color-ink); font-size: var(--type-support); overflow-wrap: anywhere; }
+.lens-check-items { display: grid; gap: var(--space-2); }
+.lens-checklist-meter {
+  display: grid;
+  gap: 6px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--hr-border);
+  border-radius: var(--radius-control);
+  background: var(--hr-surface-subtle);
+}
+.lens-checklist-meter__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--type-label);
+  color: var(--hr-text-secondary);
+}
+.lens-checklist-meter__head strong { color: var(--hr-brand-hover); font-variant-numeric: tabular-nums; }
+.lens-checklist-meter__track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-round);
+  background: var(--hr-border);
+}
+.lens-checklist-meter__fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  border-radius: var(--radius-round);
+  background: var(--hr-brand);
+}
+.lens-checklist-meter__fill[data-complete="true"] { background: var(--hr-success); }
+.lens-check-items > label, .lens-confirm { display: flex; min-height: var(--space-control); align-items: center; gap: var(--space-3); overflow-wrap: anywhere; }
+.lens-check-item__text { position: relative; transition: color var(--motion-feedback) var(--ease-ui), opacity var(--motion-feedback) var(--ease-ui); }
+.lens-check-item__text::after {
+  position: absolute;
+  top: 52%;
+  right: 0;
+  left: 0;
+  height: 2px;
+  border-radius: var(--radius-round);
+  background: var(--hr-brand);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms var(--ease-ui);
+  content: "";
+}
+.lens-check-item[data-checked="true"] .lens-check-item__text { color: var(--hr-text-tertiary); }
+.lens-check-item[data-checked="true"] .lens-check-item__text::after { opacity: 0.78; transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  .lens-check-item__text, .lens-check-item__text::after { transition: none; }
+}
+.lens-check-items input, .lens-confirm input, .lens-diff-block input { flex: 0 0 auto; accent-color: var(--color-accent); }
+.lens-diff-list { display: grid; gap: var(--space-4); }
+.deliverable-lens-dialog .lens-diff-block { min-width: 0; border: var(--line-hairline) solid var(--hr-border); scroll-margin-top: var(--space-4); border-radius: var(--radius-surface); background: var(--hr-surface-subtle); box-shadow: var(--shadow-card); }
+.lens-diff-block:focus { outline: var(--line-emphasis) solid var(--color-accent); outline-offset: var(--space-1); }
+.deliverable-lens-dialog .lens-diff-block > header { display: flex; flex-wrap: wrap; min-height: var(--space-control); justify-content: space-between; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); overflow-wrap: anywhere; }
+.lens-diff-block > header label { display: flex; align-items: center; gap: var(--space-2); }
+.deliverable-lens-dialog .lens-diff-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.deliverable-lens-dialog .lens-diff-block .lens-diff-columns { margin: 0 var(--space-2) var(--space-2); }
+.deliverable-lens-dialog .lens-diff-columns > section { min-width: 0; padding: var(--space-3); border-radius: var(--radius-control); color: var(--hr-text); background: var(--hr-surface-hover); }
+.deliverable-lens-dialog .lens-diff-columns[data-changed="true"] > :first-child:not([data-empty]) { background: var(--hr-danger-bg); }
+.deliverable-lens-dialog .lens-diff-columns[data-changed="true"] > :last-child:not([data-empty]) { background: var(--hr-success-bg); }
+.deliverable-lens-dialog .lens-diff-columns h4 { margin: 0; color: var(--hr-text-secondary); font-size: var(--type-support); overflow-wrap: anywhere; }
+.deliverable-lens-dialog .lens-diff-columns pre { margin: var(--space-2) 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: var(--type-body)/var(--type-leading-body) var(--type-family-sans); }
+.lens-ai-check { display: grid; gap: var(--space-2); padding: var(--space-3) 0; border-top: var(--line-hairline) solid var(--color-line); }
+.lens-ai-check p { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .deliverable-lens-dialog :is(.lens-diff-columns, .lens-version-selectors) { grid-template-columns: minmax(0, 1fr); }
+  .deliverable-lens-dialog .lens-diff-block > header label { min-height: var(--control-height-touch); }
+}

@@ -1,0 +1,10 @@
+import type {Coverage,EvidenceBlock,Verdict} from './types';
+import type {AiRunRef} from '../../../features/ai/runTypes';
+export type ComparisonCapabilities={canRead:boolean;canDecide:boolean;canCancel:boolean;canRetry:boolean;canExecute:boolean};
+export type ComparisonView={centralRunRef?:AiRunRef|null;id:string;groupId:string;baselineId:string;targetId:string;status:'queued'|'running'|'completed'|'failed'|'canceled';revision:number;attempt:number;groupRevision:number;currentGroupRevision:number;coverage:Coverage;model:string;promptVersion:string;parserVersion:string;diffVersion:string;baselineSha256:string;targetSha256:string;createdAt:string;updatedAt:string;error:string|null;phase:string;progress:number|null;capabilities:ComparisonCapabilities};
+export type AcceptanceCheckView={id:string;comparisonId:string;commentId:string;commentContent:string;commentRevision:number;status:'pending'|'completed'|'failed';aiVerdict:Verdict|null;evidence:Array<{blockId:string;quote:string}>;aiReason:string;error:string|null;finalVerdict:Verdict|null;revision:number};
+export type AcceptanceCheckEventView={id:string;checkId:string;verdict:Verdict;reason:string;actorId:string;actorLabel:string;createdAt:string;revision:number};
+export type ComparisonDetail={run:ComparisonView;checks:AcceptanceCheckView[];events:AcceptanceCheckEventView[];blocks:EvidenceBlock[];capabilities:ComparisonCapabilities};
+export type CreateComparisonInput={groupId:string;baselineId:string;targetId:string;groupRevision:number;commentRevisions:Array<{id:string;revision:number}>;blocks:EvidenceBlock[];coverage:Coverage;baselineSha256:string;targetSha256:string;parserVersion:string;diffVersion:string;requestKey:string};
+export type UpdateComparisonInput={id:string;action:'cancel'|'retry';revision:number;requestKey:string};
+export type OverrideAcceptanceCheckInput={id:string;revision:number;verdict:Verdict;reason:string;requestKey:string};

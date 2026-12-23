@@ -1,0 +1,96 @@
+.m-me .m-me-panel,
+.m-me .m-me-questions,
+.m-me .m-me-thread,
+.m-me .m-me-answer {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-3);
+}
+.m-me .m-me-panel[hidden] { display: none; }
+.m-me .m-me-assistant-hero { padding: 6px 2px 8px; }
+.m-me .m-me-orb,
+.m-me .m-me-icon,
+.m-me .m-me-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 42px; height: 42px;
+  background: var(--m-surface-tile);
+  border-radius: var(--m-radius-tile);
+  color: var(--m-brand);
+}
+.m-me .m-me-orb {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: var(--m-card-glaze); border: 1px solid var(--m-hairline);
+  box-shadow: var(--m-shadow-card); margin-bottom: 14px;
+}
+.m-me .m-me-assistant-hero h2 {
+  font-size: var(--tone-text-xl-plus); font-weight: var(--tone-weight-semibold); line-height: 1.32; letter-spacing: var(--tone-tracking-tight); margin: 0;
+}
+.m-me .m-me-assistant-hero h2 span { color: var(--m-ink-2); }
+.m-me .m-me-assistant-hero p,
+.m-me .m-me-note,
+.m-me .m-me-notice,
+.m-me .m-me-copy small,
+.m-me .m-me-question small {
+  color: var(--m-ink-2); font-size: var(--type-support); line-height: 1.5; margin: 0;
+}
+.m-me .m-me-assistant-hero p { margin-top: 6px; }
+.m-me .m-me-question,
+.m-me .m-me-head,
+.m-me .m-me-row,
+.m-me .m-me-composer,
+.m-me .m-me-notice {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+}
+.m-me .m-me-question,
+.m-me .m-me-row { min-height: 50px; color: var(--m-ink); text-align: left; text-decoration: none; }
+.m-me .m-me-question { width: 100%; text-wrap: balance; }
+.m-me .m-me-question > span,
+.m-me .m-me-copy { min-width: 0; flex: 1; display: grid; gap: 3px; }
+.m-me .m-me-question > svg { color: var(--m-brand); }
+.m-me .m-me-question strong,
+.m-me .m-me-row strong { font-size: var(--type-body); }
+.m-me .m-me-composer {
+  padding: 5px 6px 5px 14px;
+  background: var(--m-surface); border: 1px solid var(--m-hairline);
+  border-radius: var(--m-radius-pill); box-shadow: var(--m-shadow-card);
+}
+.m-me .m-me-thread ~ .m-me-composer {
+  position: sticky;
+  bottom: var(--m-dock-clearance);
+}
+.m-me .m-me-thread :is(article, button, summary) {
+  scroll-margin-block-end: calc(var(--m-dock-clearance) + 72px);
+}
+.m-me .m-me-composer input {
+  flex: 1; width: 100%; min-width: 0; min-height: var(--control-height-touch);
+  color: var(--m-ink); border: 0; background: transparent; font: inherit; font-size: 16px;
+}
+.m-me .m-me-composer button { background: var(--m-brand); color: var(--hr-on-brand); }
+.m-me .m-me-thread article { display: grid; gap: var(--space-2); }
+.m-me .m-me-user { justify-self: end; max-width: 88%; padding: 10px 14px; margin: 0; color: var(--m-ink); background: var(--m-brand-soft); border-radius: var(--m-radius-tile); }
+.m-me .m-me-answer,
+.m-me .m-me-user { white-space: pre-wrap; overflow-wrap: anywhere; }
+.m-me .m-me-answer p,
+.m-me .m-me-answer ul { margin: 0; line-height: 1.65; }
+.m-me .m-me-answer summary { min-height: 44px; align-content: center; color: var(--m-ink-2); }
+.m-me .m-me-answer button { width: fit-content; max-width: 100%; white-space: normal; height: auto; }
+.m-me .m-me-answer .m-button__label { white-space: normal; }
+.m-me .m-me-modules { padding-block: 3px; }
+.m-me .m-me-modules > a { padding-block: 8px; }
+.m-me .m-me-modules > a + a,
+.m-me .m-me-fields > div + div { border-top: 1px solid var(--m-hairline); }
+.m-me .m-me-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--m-brand-soft); font-weight: 700; font-size: 19px; }
+.m-me .m-me-fields { margin: var(--space-2) 0 0; }
+.m-me .m-me-fields > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; padding-block: 10px; gap: var(--space-1) var(--space-3); }
+.m-me .m-me-fields dt { color: var(--m-ink-2); flex: none; }
+.m-me .m-me-fields dd { min-width: 0; max-width: 100%; margin: 0; text-align: start; overflow-wrap: anywhere; }
+
+.m-me .m-me-panel[aria-label="我的账号"] > .m-card.m-me-row { flex-wrap: wrap; }
+.m-me .m-me-panel[aria-label="我的账号"] .m-me-copy { flex-basis: 8em; }
+.m-me .m-me-copy :is(strong,small) { overflow-wrap: anywhere; line-height: 1.5; }
+.m-me .m-me-panel .m-me-row > svg { flex: none; }
+.m-me .m-me-fields > div { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: baseline; }
+.m-me .m-me-fields dd { justify-self: end; }
+.m-me .m-me-panel[aria-label="我的账号"] > .m-card.m-me-row .m-badge { margin-inline-start: auto; }

@@ -1,0 +1,46 @@
+.administration-purchases{display:grid;gap:var(--space-3);min-width:0}
+.administration-purchases-toolbar{padding-block:0;align-items:flex-end;justify-content:space-between}
+.administration-purchases-toolbar>p{flex:1 1 280px;font-size:13px;line-height:1.5;color:var(--hr-text-secondary)}
+.administration-purchases-filters{display:flex;align-items:flex-end;gap:var(--space-2);flex-wrap:wrap}
+.administration-purchases-filters .ui-field{min-width:132px}
+.administration-purchase-list{display:grid;gap:var(--space-2);min-width:0}
+.administration-purchases :is(.administration-purchase, .administration-purchase-receipt){display:grid;gap:var(--space-2);padding:var(--space-3) var(--space-4);border:1px solid var(--hr-border);border-radius:var(--radius-control);background:var(--hr-surface);min-width:0}
+.administration-purchase-receipt{background:var(--hr-surface-subtle)}
+.administration-purchase-heading{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap}
+.administration-purchase-title{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;min-width:0;flex:1 1 260px}
+.administration-purchase-heading h2{font-size:15px;font-weight:650;line-height:1.35;margin:0;min-width:0;overflow-wrap:anywhere;color:var(--hr-text)}
+.administration-purchase-chip{display:inline-flex;align-items:center;padding:2px var(--space-2);border-radius:var(--radius-tag);background:var(--hr-surface-subtle);border:1px solid var(--hr-border);font-size:12px;font-weight:600;line-height:1.35;color:var(--hr-text);white-space:nowrap}
+.administration-purchase-chip--muted{font-weight:500;color:var(--hr-text-secondary)}
+.administration-purchase-head-end{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;flex-shrink:0}
+.administration-purchase-heading .administration-status{flex-shrink:0}
+.administration-purchase-saved{margin:0;color:var(--hr-text-secondary);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.administration-purchase-details{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-1) var(--space-5);margin:0;font-size:13px;line-height:1.5}
+.administration-purchase-decision{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-1) var(--space-4);margin:0;padding:var(--space-2) var(--space-3);border-radius:var(--radius-tag);background:var(--hr-surface-subtle);font-size:12px;line-height:1.5}
+.administration-purchase-meta-item,.administration-purchase-reason{display:inline-flex;align-items:baseline;gap:var(--space-1);min-width:0;max-width:100%}
+.administration-purchase-details dt,.administration-purchase-decision dt{margin:0;color:var(--hr-text-secondary);font-weight:500;flex-shrink:0}
+.administration-purchase-details dt::after,.administration-purchase-decision dt::after{content:"："}
+.administration-purchase-details dd,.administration-purchase-decision dd{display:inline-flex;align-items:baseline;gap:var(--space-1);flex-wrap:wrap;margin:0;color:var(--hr-text);overflow-wrap:anywhere;white-space:pre-wrap}
+.administration-purchase-username{color:var(--hr-text-secondary);font-size:12px}
+.administration-purchases :is(.administration-purchase-purpose, .administration-purchase-reason) {
+  display: grid;
+  flex: 1 1 100%;
+  gap: var(--space-1);
+}
+.administration-purchases :is(.administration-purchase-purpose, .administration-purchase-reason) dd { display: block; }
+.administration-purchases :is(.administration-purchase-purpose, .administration-purchase-reason) dt::after { content: none; }
+.administration-purchase-actions{display:inline-flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}
+.administration-purchases .administration-status[data-purchase-state=accepted]{color:var(--hr-success);background:var(--hr-success-bg)}
+.administration-purchases .administration-status[data-purchase-state=rejected]{color:var(--hr-danger);background:var(--hr-danger-bg)}
+.administration-purchases .administration-status[data-purchase-state=pending]{color:var(--hr-warning);background:var(--hr-warning-bg)}
+.administration-purchase-decision dd[data-notification=failed]{color:var(--hr-danger)}
+.administration-purchase-uncertain{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);flex-wrap:wrap;padding:var(--space-2) var(--space-3);border:1px solid var(--hr-border);border-radius:var(--radius-control);background:var(--hr-warning-bg);color:var(--hr-warning);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.administration-purchases>.administration-pagination{padding:0;min-height:0;overflow:visible}
+.administration-purchases>.administration-hint{margin:0}
+.administration-purchase-dialog textarea{resize:vertical;min-height:120px;max-height:40dvh;font:inherit;line-height:1.7}
+.administration-purchase-dialog textarea[readonly]{background:var(--hr-bg)}
+@media(max-width:600px){
+ .administration-purchases :is(.administration-purchase, .administration-purchase-receipt){padding:var(--space-3)}
+ .administration-purchase-head-end{width:100%;justify-content:space-between}
+ .administration-purchases-filters{width:100%}
+ .administration-purchases-filters .ui-field{flex:1}
+}
